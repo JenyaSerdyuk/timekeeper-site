@@ -1,4 +1,33 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="canonical" href="https://time.whytfnot.studio/ja/"><link rel="alternate" hreflang="en" href="https://time.whytfnot.studio/"><link rel="alternate" hreflang="ru" href="https://xn--b1agvo1f.art/"><link rel="alternate" hreflang="zh" href="https://time.whytfnot.studio/zh/"><link rel="alternate" hreflang="es" href="https://time.whytfnot.studio/es/"><link rel="alternate" hreflang="ar" href="https://time.whytfnot.studio/ar/"><link rel="alternate" hreflang="hi" href="https://time.whytfnot.studio/hi/"><link rel="alternate" hreflang="fr" href="https://time.whytfnot.studio/fr/"><link rel="alternate" hreflang="it" href="https://time.whytfnot.studio/it/"><link rel="alternate" hreflang="ko" href="https://time.whytfnot.studio/ko/"><link rel="alternate" hreflang="ja" href="https://time.whytfnot.studio/ja/"><link rel="alternate" hreflang="pt" href="https://time.whytfnot.studio/pt/"><link rel="alternate" hreflang="de" href="https://time.whytfnot.studio/de/"><link rel="alternate" hreflang="x-default" href="https://time.whytfnot.studio/"><meta name="description" content="Time Keeper — あなたの瞬間をブロックチェーンに刻み、時間の1秒1秒を数え続けるアートオブジェ。"><meta property="og:title" content="Time · Time Keeper"><meta property="og:description" content="あなたより何百年も長く残る、あなただけのアートオブジェ。"><meta property="og:image" content="/img/w/scene.webp"><meta property="og:type" content="website"><link rel="icon" href="/tk-icon.ico?v=3" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/tk-icon-32.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="/tk-icon-192.png?v=3"><link rel="apple-touch-icon" href="/tk-icon-180.png?v=3"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style><script>window.TK_LEADS="https://functions.yandexcloud.net/d4edaakn8obmp1ic8uaj"</script></head><body><title>Time · Time Keeper — あなたの時間を守るもの</title><script>/* phone: the browser bar showing or hiding never moves the page or the text: the screen height the scenes are built on stays fixed (only a turn of the phone or a new width re-fits it) */(function(){try{var o=window,ds;while(o&&!(ds=Object.getOwnPropertyDescriptor(o,'innerHeight')))o=Object.getPrototypeOf(o);if(!ds||!ds.get||!(('ontouchstart' in window)||navigator.maxTouchPoints>0))return;var g=ds.get,H=0,W=0,pr=null;function sv(){try{if(!pr){pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';(document.body||document.documentElement).appendChild(pr)}return pr.offsetHeight||0}catch(e){return 0}}function upd(){var w=document.documentElement.clientWidth;if(w!==W||!H){W=w;H=sv()||g.call(window)}}Object.defineProperty(window,'innerHeight',{configurable:true,get:function(){upd();return H||g.call(window)}});window.addEventListener('resize',function(e){var w=document.documentElement.clientWidth;if(w===W&&H){e.stopImmediatePropagation()}else{H=0;upd()}},true)}catch(e){}})()</script><script>document.documentElement.lang='ja'</script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="canonical" href="https://time.whytfnot.studio/ja/"><link rel="alternate" hreflang="en" href="https://time.whytfnot.studio/"><link rel="alternate" hreflang="ru" href="https://xn--b1agvo1f.art/"><link rel="alternate" hreflang="zh" href="https://time.whytfnot.studio/zh/"><link rel="alternate" hreflang="es" href="https://time.whytfnot.studio/es/"><link rel="alternate" hreflang="ar" href="https://time.whytfnot.studio/ar/"><link rel="alternate" hreflang="hi" href="https://time.whytfnot.studio/hi/"><link rel="alternate" hreflang="fr" href="https://time.whytfnot.studio/fr/"><link rel="alternate" hreflang="it" href="https://time.whytfnot.studio/it/"><link rel="alternate" hreflang="ko" href="https://time.whytfnot.studio/ko/"><link rel="alternate" hreflang="ja" href="https://time.whytfnot.studio/ja/"><link rel="alternate" hreflang="pt" href="https://time.whytfnot.studio/pt/"><link rel="alternate" hreflang="de" href="https://time.whytfnot.studio/de/"><link rel="alternate" hreflang="x-default" href="https://time.whytfnot.studio/"><meta name="description" content="Time Keeper — あなたの瞬間をブロックチェーンに刻み、時間の1秒1秒を数え続けるアートオブジェ。"><meta property="og:title" content="Time · Time Keeper"><meta property="og:description" content="あなたより何百年も長く残る、あなただけのアートオブジェ。"><meta property="og:image" content="/img/w/scene.webp"><meta property="og:type" content="website"><link rel="icon" href="/tk-icon.ico?v=3" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/tk-icon-32.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="/tk-icon-192.png?v=3"><link rel="apple-touch-icon" href="/tk-icon-180.png?v=3"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style><script>(function(){
+  const pending=new Map();
+  const retries=new Map();
+  window.saveRequest=async function(payload){
+    const body=JSON.stringify(payload);
+    if(pending.has(body)) return pending.get(body);
+    const task=(async()=>{
+      const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body));
+      const key='reservation:'+Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
+      let id=retries.get(key);
+      try{id=id||sessionStorage.getItem(key)}catch{}
+      id=id||crypto.randomUUID();
+      retries.set(key,id);
+      try{sessionStorage.setItem(key,id)}catch{}
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),12000);
+      try{
+        const response=await fetch('/api/requests',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':id},body,signal:controller.signal,redirect:'error'});
+        if(!response.ok)throw Error('http');
+        const receipt=await response.json();
+        if(receipt.saved!==true||receipt.id!==id)throw Error('receipt');
+        retries.delete(key);
+        try{sessionStorage.removeItem(key)}catch{}
+        return id;
+      }finally{clearTimeout(timer)}
+    })();
+    pending.set(body,task);
+    try{return await task}finally{pending.delete(body)}
+  };
+})();</script></head><body><title>Time · Time Keeper — あなたの時間を守るもの</title><script>/* phone: the browser bar showing or hiding never moves the page or the text: the screen height the scenes are built on stays fixed (only a turn of the phone or a new width re-fits it) */(function(){try{var o=window,ds;while(o&&!(ds=Object.getOwnPropertyDescriptor(o,'innerHeight')))o=Object.getPrototypeOf(o);if(!ds||!ds.get||!(('ontouchstart' in window)||navigator.maxTouchPoints>0))return;var g=ds.get,H=0,W=0,pr=null;function sv(){try{if(!pr){pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';(document.body||document.documentElement).appendChild(pr)}return pr.offsetHeight||0}catch(e){return 0}}function upd(){var w=document.documentElement.clientWidth;if(w!==W||!H){W=w;H=sv()||g.call(window)}}Object.defineProperty(window,'innerHeight',{configurable:true,get:function(){upd();return H||g.call(window)}});window.addEventListener('resize',function(e){var w=document.documentElement.clientWidth;if(w===W&&H){e.stopImmediatePropagation()}else{H=0;upd()}},true)}catch(e){}})()</script><script>document.documentElement.lang='ja'</script>
 <script>/* languages: the site always opens in English; a choice made in the switcher only switches the page */(function(){ try{ var SUP=['en','ru','es','pt','fr','de','it','zh','ja','ko','hi','ar'], h=location.hostname;
   var main=/(^|\.)time\.whytfnot\.studio$/.test(h), ru=/xn--b1agvo1f\.art$/.test(h)||h.indexOf('время')>=0; if(!main&&!ru) return;
   var url=function(c){ return (c==='ru'?'https://xn--b1agvo1f.art/':'https://time.whytfnot.studio/'+(c==='en'?'':c+'/'))+'?lang='+c };
@@ -1874,22 +1903,23 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   }
   // ---------- reservations (db capability; falls back to this browser) ----------
   const okEmail=v=>/^\S+@\S+\.\S+$/.test(v);
-  async function reserve(email, format, extra){
-    if(!tkStart){ tkStart=Date.now(); try{ localStorage.setItem('tk_start',String(tkStart)) }catch(e){} }
-    try{ localStorage.setItem('tk_email',email) }catch(e){}
-    if(window.TK_LEADS){ try{ fetch(window.TK_LEADS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({email,format:format||'',start:tkStart,page:location.href,ua:navigator.userAgent,at:new Date().toISOString()},extra||{}))}) }catch(e){} return 'saved' }
+  async function reserve(email,format,extra){
     try{
-      const C=window.claude; if(!C||!C.use) return 'local';
-      const [db,user]=await Promise.all([C.use('db'),C.use('user')]);
-      if(!db||!user) return 'local';
-      const id=await user.id(); if(!id) return 'local';
-      await db.doc('reservations/'+id).set(Object.assign({email, start:tkStart, format:format||'', reservedAt:Date.now()}, extra||{}));
-      return 'saved';
-    }catch(e){ return 'local' }
+      if(!tkStart)tkStart=Date.now();
+      const order=extra?.order;
+      if(order)delete order.at;
+      await window.saveRequest({type:order?'order':'reservation',email,format,start:tkStart,order,lang:'ja'});
+      try{localStorage.setItem('tk_email',email)}catch{}
+      return true;
+    }catch{
+      if(extra?.order)$('coErr').textContent='確認できませんでした。再試行してください。';
+      else window.alert('確認できませんでした。再試行してください。');
+      return false;
+    }
   }
   const startStr=()=>dateL(tkStart)+', '+timeL(tkStart);
   try{ const em=localStorage.getItem('tk_email'); if(em){ $('rsvEmail').value=em; $('pEmail').value=em } }catch(e){}
-  const sentTo=inp=>{ inp.value=''; inp.placeholder='招待を送信しました'; inp.classList.add('sent'); inp.blur() };
+  const sentTo=inp=>{ inp.value=''; inp.placeholder='リクエストを保存しました'; inp.classList.add('sent'); inp.blur() };
 
   // "Reserve your start now" sits inside the email field; on click it gives way to the email hint
   (()=>{ const w=$('rsvIn'), i=$('rsvEmail'); if(!w||!i) return;
@@ -1899,7 +1929,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     e.preventDefault(); const inp=$('rsvEmail'), v=inp.value.trim();
     if(!okEmail(v)){ inp.classList.add('bad'); inp.value=''; inp.placeholder='有効なメールアドレスを入力してください'; inp.focus(); return }
     inp.classList.remove('bad'); $('rsvBtn').disabled=true; $('rsvBtn').textContent='予約中…';
-    const r=await reserve(v,'');
+    if(!await reserve(v,'')){ $('rsvBtn').disabled=false; $('rsvBtn').textContent='予約する'; return }
     $('rsvBtn').disabled=false; $('rsvBtn').textContent='予約済み'; sentTo(inp);
     $('rsvMsg').classList.add('ok');
     $('rsvMsg').textContent='';
@@ -1909,9 +1939,9 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     if(!okEmail(v)){ inp.classList.add('bad'); inp.focus(); return }
     inp.classList.remove('bad');
     const D=P[dev], f=[NK[D.k]].concat(D.vars?[D.vars[D.vi||0].n]:[]).concat([EDS[dev][D.ed||0]]).join(' · ');
-    const r=await reserve(v,f); sentTo(inp);
+    if(!await reserve(v,f))return; sentTo(inp);
     const held=()=>{ const left=Math.max(0,Math.round(tkStart/1000+1e7-Date.now()/1000)); return left.toLocaleString('ja-JP') };
-    const msg=()=>{ $('pOk').textContent='予約完了：'+f+'。あなたの瞬間：'+startStr()+'。あと'+held()+'秒間保持されます。確認メールをお送りしました' };
+    const msg=()=>{ $('pOk').textContent='リクエストを保存しました · '+startStr() };
     msg(); $('pOk').hidden=false; clearInterval(window._holdT); window._holdT=setInterval(()=>{ if($('pOk').hidden){ clearInterval(window._holdT); return } msg() },1000);
   });
 
@@ -1919,8 +1949,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   if($('mForm')) $('mForm').addEventListener('submit',async e=>{
     e.preventDefault(); const inp=$('mEmail'), v=inp.value.trim();
     if(!okEmail(v)){ inp.classList.add('bad'); inp.focus(); return }
-    inp.classList.remove('bad'); await reserve(v,'seconds'); sentTo(inp);
-    const msg=()=>{ const left=Math.max(0,Math.round(tkStart/1000+1e7-Date.now()/1000)); $('mOk').textContent='予約完了。あなたの瞬間：'+startStr()+'。あと'+left.toLocaleString('ja-JP')+'秒間保持されます。確認メールをお送りしました' };
+    inp.classList.remove('bad'); if(!await reserve(v,'seconds'))return; sentTo(inp);
+    const msg=()=>{ $('mOk').textContent='リクエストを保存しました · '+startStr() };
     msg(); $('mOk').hidden=false; clearInterval(window._holdM); window._holdM=setInterval(msg,1000);
   });
 
@@ -1930,7 +1960,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     ['focus','blur','input'].forEach(e=>i.addEventListener(e,upd)); new MutationObserver(upd).observe(i,{attributes:true,attributeFilter:['class']}); upd() });
   (()=>{ const i=$('tlEmail'); if(!i) return;
     $('tlForm').addEventListener('submit',async e=>{ e.preventDefault(); const v=i.value.trim(); if(!okEmail(v)){ i.classList.add('bad'); i.focus(); return } i.classList.remove('bad');
-      await reserve(v,'Timeless series'); sentTo(i); $('tlOk').textContent='予約完了：Timelessシリーズ。確認メールをお送りしました'; $('tlOk').hidden=false }) })();
+      if(!await reserve(v,'Timeless series'))return; sentTo(i); $('tlOk').textContent='リクエストを保存しました · Timeless'; $('tlOk').hidden=false }) })();
 
   // computer: the watch versions sit with the product info; phone: under the 4 pictures
   (()=>{ const vt=$('vtabs'), home=vt&&vt.parentNode, mq=matchMedia('(min-width:861px)');
@@ -2043,11 +2073,12 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       const gift=$('coGift').checked, items=cart.map(l=>({product:P[l.i].k,version:P[l.i].vars?P[l.i].vars[l.v].n:'',qty:l.q,price:P[l.i].p}));
       const item=cart.map(l=>lname(l)+' × '+l.q).join(', ')+(gift?' · ギフト':''), total=$('coTot').textContent.replace('合計','');
       $('coSend').disabled=true;
-      await reserve(email,item,{order:{item,items,total,gift,name,comment:$('coMsg').value.trim(),country:$('coCountry').value.trim(),chat:$('coChat').value.trim(),at:Date.now()}});
-      $('coSend').disabled=false; $('coForm').hidden=true; cart=[]; save(); badge();
+      const snapshot=JSON.stringify(cart); $('coErr').textContent='';
+      if(!await reserve(email,item,{order:{item,items,total,gift,name,comment:$('coMsg').value.trim(),country:$('coCountry').value.trim(),chat:$('coChat').value.trim(),at:Date.now()}})){ $('coSend').disabled=false; return }
+      $('coSend').disabled=false; $('coForm').hidden=true; if(JSON.stringify(cart)===snapshot)cart=[]; save(); badge();
       [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='none'); $('coTitle').textContent='リクエストを送信しました';
       const d=$('coDone'); d.hidden=false; d.innerHTML='';
-      const t=document.createElement('p'); t.textContent=name+'様、ありがとうございます。リクエストを受け付けました：'+item+'。最終価格、配送、安全なお支払いリンクを'+email+'にお送りします。'; d.appendChild(t);
+      const t=document.createElement('p'); t.textContent='リクエストを保存しました · '+item+'. 決済は行われていません。'; d.appendChild(t);
       const ok=document.createElement('button'); ok.type='button'; ok.className='btn'; ok.textContent='完了'; ok.onclick=close; d.appendChild(ok) });
     badge(); window._syncAdd();
   })();
@@ -2419,7 +2450,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     $('llReg').addEventListener('submit',async e=>{
       e.preventDefault(); const inp=$('llRegEmail'), v=inp.value.trim();
       if(!/^\S+@\S+\.\S+$/.test(v)){ inp.classList.add('bad'); $('llRegMsg').textContent='有効なメールアドレスを入力してください（例：name@mail.com）'; return }
-      inp.classList.remove('bad'); await reserve(v,'life line'); regEmail=v; showMine();
+      inp.classList.remove('bad'); if(!await reserve(v,'life line'))return; regEmail=v; showMine();
     });
     if(regEmail) showMine();
 

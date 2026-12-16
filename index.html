@@ -1407,7 +1407,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     <div class="co-done" id="coDone" hidden></div>
   </div>
 </div>
-<script src="js/lenis.min.js"></script>
+
 <script>
 (function(){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1426,13 +1426,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   });
 
   let lenis=null;
-  if(window.Lenis && !reduce){
-    lenis=new Lenis({lerp:0.1}); window._lenis=lenis;
-    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
-      const id=a.getAttribute('href'); const t=document.querySelector(id); if(!t) return; e.preventDefault();
-      window._navJump=true; lenis.scrollTo(t,{force:true,offset:id==='#top'?0:-58,onComplete:()=>{ window._navJump=false }}); setTimeout(()=>{ window._navJump=false },3500);
-    }));
-  } else {
+  {
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
       const id=a.getAttribute('href'); let t=null; try{ t=document.querySelector(id) }catch(_){} if(!t) return; e.preventDefault();
       window._navJump=true; scrollTo(0,id==='#top'?0:t.getBoundingClientRect().top+scrollY-58); setTimeout(()=>{ window._navJump=false },700);
@@ -1475,7 +1469,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   measure(); addEventListener('resize',measure); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure); addEventListener('load',measure);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);
 
-  const prog=el=>{const r=el.getBoundingClientRect(); const d=r.height-innerHeight; return d<=0?0:clamp(-r.top/d)};
+  const prog=el=>{const r=el.getBoundingClientRect(); const d=r.height-(el.querySelector(".stick")?.offsetHeight||innerHeight); return d<=0?0:clamp(-r.top/d)};
 
 
   // ---------- launch scenes: painting / keychain / pendant / watch with live digits ----------
@@ -1829,7 +1823,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   const sqMq=matchMedia('(min-width:861px)'); let dImgJ=0;
   (sqMq.addEventListener?sqMq.addEventListener('change',()=>setDImg(dImgJ)):sqMq.addListener(()=>setDImg(dImgJ)));
   function setDImg(j){
-    const f=P[dev]; dImgJ=j;
+    const f=P[dev]; if(f.imgs.length&&!f.imgs[j]) return; dImgJ=j;
     if(f.imgs.length){ $('dImg').hidden=false; swapImg($('dImg'),(sqMq.matches&&f.imgs[j][2])||f.imgs[j][0]); $('dImg').alt=f.imgs[j][1]; $('dCap').textContent=f.imgs[j][1]; $('dCap').hidden=false; $('dSoon').hidden=true }
     else { $('dImg').hidden=true; $('dCap').hidden=true; $('dSoon').hidden=false }
     [...$('dThumbs').children].forEach((t,k)=>t.setAttribute('aria-pressed',k===j));
@@ -1846,7 +1840,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     setDImg(0);
     $('pName').textContent=f.k; $('pPrice').innerHTML=PR(f.p); $('pText').innerHTML=f.t.replace(/\.$/,''); $('pText').hidden=!f.t; pTextFit(); $('pDevN').hidden=true; $('pExtra').innerHTML=f.extra||''; $('pExtra').hidden=!f.extra;
     $('pBtn').textContent='Reserve the '+f.k.toLowerCase(); $('pBuy').textContent=(f.dev?'Pre-order the ':'Buy the ')+f.k.toLowerCase(); $('pOk').hidden=true; drawEds(); drawNote(); if(window._syncAdd) window._syncAdd();
-    const vt=$('vtabs'); vt.hidden=!f.vars;
+    const vt=$('vtabs'); vt.hidden=!f.vars; if(!f.vars) vt.replaceChildren();
     if(window.XV) XV.tab(f.k);
     if(f.vars){ vt.innerHTML=f.vars.map((v,j)=>'<button type="button" class="vtab mono" aria-pressed="'+(j===(f.vi||0))+'">'+v.n+'</button>').join(''); [...vt.children].forEach((b,j)=>b.onclick=()=>setVar(j)); setVar(f.vi||0); return }
     if(window.TK3D) TK3D.show(i);
@@ -1865,30 +1859,47 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   const T_FREE="Reserving is free and not binding. We send a message to your email, and the moment counting on this page becomes yours. It is held for 10,000,000 seconds, about 116 days: buy and connect your Time Keeper before then, or the moment disappears.", T_DEL="Standard delivery. We will email you the dates before shipping.", T_BAT="One charge lasts about a month. When you charge it, it syncs with your moment, so no second is lost. Water protection is minimal, so keep it away from water.";
   function QB(t){ return '<button type="button" class="q" data-q="'+t.replace(/"/g,'&quot;')+'" aria-label="More about this" aria-expanded="false">?</button>' }
   function setVar(j){
-    const f=P[dev]; f.vi=j; const v=f.vars[j];
+    const f=P[dev]; if(!f.vars?.[j]) return; f.vi=j; const v=f.vars[j];
     [...$('vtabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
     $('pName').textContent=f.k; setDImg(v.img); if(window._syncAdd) window._syncAdd();
     if(window.TK3D) TK3D.show(dev);
     if(window.XV) XV.tab(f.k+':'+v.key);
   }
   // ---------- reservations (db capability; falls back to this browser) ----------
-  const okEmail=v=>/^\S+@\S+\.\S+$/.test(v);
-  async function reserve(email, format, extra){
-    if(!tkStart){ tkStart=Date.now(); try{ localStorage.setItem('tk_start',String(tkStart)) }catch(e){} }
-    try{ localStorage.setItem('tk_email',email) }catch(e){}
-    if(window.TK_LEADS){ try{ fetch(window.TK_LEADS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({email,format:format||'',start:tkStart,page:location.href,ua:navigator.userAgent,at:new Date().toISOString()},extra||{}))}) }catch(e){} return 'saved' }
+  const okEmail=v=>/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(v);
+  async function reserve(form,email,format,extra){
+    if(form.dataset.busy) return false;
+    form.dataset.busy='1';
+    const order=form.id==='coForm';
+    const controls=[...(order?$('co'):form).querySelectorAll('button,input,select,textarea')].filter(x=>!x.disabled);
+    controls.forEach(x=>x.disabled=true);
+    if(form.id==='pForm') clearInterval(window._holdT);
+    if(form.id==='mForm') clearInterval(window._holdM);
+    const msgId={pForm:'pOk',tlForm:'tlOk',mForm:'mOk',llReg:'llRegMsg',rsvForm:'rsvMsg',coForm:'coErr'}[form.id];
+    const msg=$(msgId);
+    if(msg){ msg.setAttribute('role','status'); msg.hidden=false; msg.textContent='Sending…' }
+
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),10000);
     try{
-      const C=window.claude; if(!C||!C.use) return 'local';
-      const [db,user]=await Promise.all([C.use('db'),C.use('user')]);
-      if(!db||!user) return 'local';
-      const id=await user.id(); if(!id) return 'local';
-      await db.doc('reservations/'+id).set(Object.assign({email, start:tkStart, format:format||'', reservedAt:Date.now()}, extra||{}));
-      return 'saved';
-    }catch(e){ return 'local' }
+      if(!tkStart) tkStart=Date.now();
+      if(!window.TK_LEADS) throw Error();
+      const response=await fetch(window.TK_LEADS,{method:'POST',signal:controller.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({email,format,start:tkStart,page:location.origin+location.pathname,ua:navigator.userAgent,at:new Date().toISOString(),...extra})});
+      if(!response.ok) throw Error();
+      const data=await response.json();
+      if(data?.ok!==true && data?.success!==true) throw Error();
+      try{localStorage.setItem('tk_start',String(tkStart));localStorage.setItem('tk_email',email)}catch{}
+      if(msg) msg.textContent='';
+      return true;
+    }catch{
+      if(msg){msg.classList.remove('ok');msg.textContent='Delivery unconfirmed. Your details are still here.'}
+      return false;
+    }finally{
+      clearTimeout(timer);delete form.dataset.busy;controls.forEach(x=>x.disabled=false);
+    }
   }
   const startStr=()=>dateL(tkStart)+', '+timeL(tkStart);
   try{ const em=localStorage.getItem('tk_email'); if(em){ $('rsvEmail').value=em; $('pEmail').value=em } }catch(e){}
-  const sentTo=inp=>{ inp.value=''; inp.placeholder='Invitation sent'; inp.classList.add('sent'); inp.blur() };
+  const sentTo=inp=>{ inp.value=''; inp.placeholder='Request received'; inp.classList.add('sent'); inp.blur() };
 
   // "Reserve your start now" sits inside the email field; on click it gives way to the email hint
   (()=>{ const w=$('rsvIn'), i=$('rsvEmail'); if(!w||!i) return;
@@ -1896,9 +1907,9 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     ['focus','blur','input'].forEach(e=>i.addEventListener(e,upd)); new MutationObserver(upd).observe(i,{attributes:true,attributeFilter:['class']}); upd() })();
   if($('rsvForm')) $('rsvForm').addEventListener('submit',async e=>{
     e.preventDefault(); const inp=$('rsvEmail'), v=inp.value.trim();
-    if(!okEmail(v)){ inp.classList.add('bad'); inp.value=''; inp.placeholder='Enter a valid email'; inp.focus(); return }
-    inp.classList.remove('bad'); $('rsvBtn').disabled=true; $('rsvBtn').textContent='Reserving…';
-    const r=await reserve(v,'');
+    if(!okEmail(v)){ inp.classList.add('bad'); inp.setCustomValidity('Enter a valid email'); inp.reportValidity(); inp.setCustomValidity(''); inp.focus(); return }
+    inp.classList.remove('bad');
+    if(!await reserve(e.currentTarget,v,'')) return;
     $('rsvBtn').disabled=false; $('rsvBtn').textContent='Reserved'; sentTo(inp);
     $('rsvMsg').classList.add('ok');
     $('rsvMsg').textContent='';
@@ -1908,9 +1919,9 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     if(!okEmail(v)){ inp.classList.add('bad'); inp.focus(); return }
     inp.classList.remove('bad');
     const D=P[dev], f=[D.k].concat(D.vars?[D.vars[D.vi||0].n]:[]).concat([EDS[dev][D.ed||0]]).join(' · ');
-    const r=await reserve(v,f); sentTo(inp);
+    if(!await reserve(e.currentTarget,v,f)) return; sentTo(inp);
     const held=()=>{ const left=Math.max(0,Math.round(tkStart/1000+1e7-Date.now()/1000)); return left.toLocaleString('en-US') };
-    const msg=()=>{ $('pOk').textContent='Reserved: '+f+'. Your moment: '+startStr()+'. It is held for '+held()+' more seconds. A message is on its way to your email' };
+    const msg=()=>{ $('pOk').textContent='Reserved: '+f+'. Your moment: '+startStr()+'. It is held for '+held()+' more seconds. Request received' };
     msg(); $('pOk').hidden=false; clearInterval(window._holdT); window._holdT=setInterval(()=>{ if($('pOk').hidden){ clearInterval(window._holdT); return } msg() },1000);
   });
 
@@ -1918,8 +1929,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   if($('mForm')) $('mForm').addEventListener('submit',async e=>{
     e.preventDefault(); const inp=$('mEmail'), v=inp.value.trim();
     if(!okEmail(v)){ inp.classList.add('bad'); inp.focus(); return }
-    inp.classList.remove('bad'); await reserve(v,'seconds'); sentTo(inp);
-    const msg=()=>{ const left=Math.max(0,Math.round(tkStart/1000+1e7-Date.now()/1000)); $('mOk').textContent='Reserved. Your moment: '+startStr()+'. It is held for '+left.toLocaleString('en-US')+' more seconds. A message is on its way to your email' };
+    inp.classList.remove('bad'); if(!await reserve(e.currentTarget,v,'seconds')) return; sentTo(inp);
+    const msg=()=>{ const left=Math.max(0,Math.round(tkStart/1000+1e7-Date.now()/1000)); $('mOk').textContent='Reserved. Your moment: '+startStr()+'. It is held for '+left.toLocaleString('en-US')+' more seconds. Request received' };
     msg(); $('mOk').hidden=false; clearInterval(window._holdM); window._holdM=setInterval(msg,1000);
   });
 
@@ -1929,7 +1940,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     ['focus','blur','input'].forEach(e=>i.addEventListener(e,upd)); new MutationObserver(upd).observe(i,{attributes:true,attributeFilter:['class']}); upd() });
   (()=>{ const i=$('tlEmail'); if(!i) return;
     $('tlForm').addEventListener('submit',async e=>{ e.preventDefault(); const v=i.value.trim(); if(!okEmail(v)){ i.classList.add('bad'); i.focus(); return } i.classList.remove('bad');
-      await reserve(v,'Timeless series'); sentTo(i); $('tlOk').textContent='Reserved: Timeless series. A message is on its way to your email'; $('tlOk').hidden=false }) })();
+      if(!await reserve(e.currentTarget,v,'Timeless series')) return; sentTo(i); $('tlOk').textContent='Reserved: Timeless series. Request received'; $('tlOk').hidden=false }) })();
 
   // computer: the watch versions sit with the product info; phone: under the 4 pictures
   (()=>{ const vt=$('vtabs'), home=vt&&vt.parentNode, mq=matchMedia('(min-width:861px)');
@@ -1992,7 +2003,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     b.animate([{scale:'1'},{scale:'.94'},{scale:'1'}],{duration:280,easing:'cubic-bezier(.2,.7,.2,1)'}) },{passive:true});
   // ---------- cart: add products, change quantity, send one request ----------
   (()=>{ const co=$('co'), ORD=[3,0,2,1]; let cart=[];
-    try{ cart=JSON.parse(localStorage.getItem('tk_cart')||'[]').filter(l=>P[l.i]&&l.q>0) }catch(e){ cart=[] }
+    try{ cart=JSON.parse(localStorage.getItem('tk_cart')||'[]').filter(l=>l&&Number.isInteger(l.i)&&P[l.i]&&Number.isSafeInteger(l.q)&&l.q>0&&Number.isInteger(l.v)&&(P[l.i].vars?P[l.i].vars[l.v]:l.v===0)) }catch(e){ cart=[] }
     const save=()=>{ try{ localStorage.setItem('tk_cart',JSON.stringify(cart)) }catch(e){} if(window._syncAdd) window._syncAdd() };
     const rng=p=>{ const m=String(p).match(/\d[\d,]*/g)||['0']; const a=+m[0].replace(/,/g,''), b=+(m[1]||m[0]).replace(/,/g,''); return [a,b] };
     const money=([a,b])=>'$'+a.toLocaleString('en-US')+(b!==a?'–'+b.toLocaleString('en-US'):'');
@@ -2018,12 +2029,17 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       $('coPs').innerHTML=ORD.map(i=>{ const f=P[i]; return '<button type="button"'+(f.dev?' class="dev"':'')+' aria-label="Add '+f.k+'"><img class="fi" src="'+TH(f.imgs[0][0])+'" alt="">'+'<b>'+f.k+'</b><span>'+PR(f.p)+'</span><i><span class="pm pl"></span></i></button>' }).join('');
       [...$('coPs').children].forEach((b,k)=>b.onclick=()=>{ add(ORD[k]); draw() });
       markLd(co); $('coSend').disabled=!cart.length }
-    function open(){ $('coChat').placeholder=innerWidth<=480?'WhatsApp / TG':'WhatsApp or Telegram'; draw();
+    let closing, opening, restoreOverflow;
+    function open(){
+      clearTimeout(closing);
+      if(restoreOverflow===undefined) restoreOverflow=document.documentElement.style.overflow;
+      document.documentElement.style.overflow='hidden';
+      $('coChat').placeholder=innerWidth<=480?'WhatsApp / TG':'WhatsApp or Telegram'; draw();
       $('coForm').hidden=false; $('coDone').hidden=true; $('coErr').textContent='';
       [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='');
       try{ const em=localStorage.getItem('tk_email'); if(em&&!$('coEmail').value) $('coEmail').value=em }catch(e){}
-      co.hidden=false; requestAnimationFrame(()=>co.classList.add('on')); if(window._lenis) window._lenis.stop(); co.querySelector('.co-in').scrollTop=0 }
-    function close(){ co.classList.remove('on'); setTimeout(()=>{ co.hidden=true },250); if(window._lenis) window._lenis.start() }
+      co.hidden=false; opening=requestAnimationFrame(()=>co.classList.add('on')); if(window._lenis) window._lenis.stop(); co.querySelector('.co-in').scrollTop=0 }
+    function close(){ if($('coForm').dataset.busy) return; cancelAnimationFrame(opening); clearTimeout(closing); document.documentElement.style.overflow=restoreOverflow||''; restoreOverflow=undefined; co.classList.remove('on'); closing=setTimeout(()=>{ co.hidden=true },250); if(window._lenis) window._lenis.start() }
     $('pBuy').addEventListener('click',()=>{ add(dev); open() });
     // the Add to cart button turns into − n + for the product on screen
     const curV=()=>P[dev].vars?(P[dev].vi||0):0;
@@ -2041,8 +2057,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       if(bad){ $('coErr').textContent=!okEmail(email)&&email?'Enter a valid email, like name@mail.com':'Please enter your email and name'; return }
       const gift=$('coGift').checked, items=cart.map(l=>({product:P[l.i].k,version:P[l.i].vars?P[l.i].vars[l.v].n:'',qty:l.q,price:P[l.i].p}));
       const item=cart.map(l=>lname(l)+' × '+l.q).join(', ')+(gift?' · Gift':''), total=$('coTot').textContent.replace('Total','');
-      $('coSend').disabled=true;
-      await reserve(email,item,{order:{item,items,total,gift,name,comment:$('coMsg').value.trim(),country:$('coCountry').value.trim(),chat:$('coChat').value.trim(),at:Date.now()}});
+
+      if(!await reserve(e.currentTarget,email,item,{order:{item,items,total,gift,name,comment:$('coMsg').value.trim(),country:$('coCountry').value.trim(),chat:$('coChat').value.trim(),at:Date.now()}})) return;
       $('coSend').disabled=false; $('coForm').hidden=true; cart=[]; save(); badge();
       [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='none'); $('coTitle').textContent='Request sent';
       const d=$('coDone'); d.hidden=false; d.innerHTML='';
@@ -2417,8 +2433,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     let regEmail=null; try{ regEmail=localStorage.getItem('tk_email') }catch(e){}
     $('llReg').addEventListener('submit',async e=>{
       e.preventDefault(); const inp=$('llRegEmail'), v=inp.value.trim();
-      if(!/^\S+@\S+\.\S+$/.test(v)){ inp.classList.add('bad'); $('llRegMsg').textContent='Enter a valid email, like name@mail.com'; return }
-      inp.classList.remove('bad'); await reserve(v,'life line'); regEmail=v; showMine();
+      if(!okEmail(v)){ inp.classList.add('bad'); $('llRegMsg').textContent='Enter a valid email, like name@mail.com'; return }
+      inp.classList.remove('bad'); if(!await reserve(e.currentTarget,v,'life line')) return; regEmail=v; showMine();
     });
     if(regEmail) showMine();
 
@@ -2462,149 +2478,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   })();
 
 
-  // ---------- paced split screens: the reveal plays at its own speed, scroll waits ----------
-  let locked=false;
-  const lockKeys=[' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'];
-  addEventListener('wheel',e=>{ if(locked&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
-  addEventListener('touchmove',e=>{ if(locked&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
-  const isField=t=>t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||''));
-  addEventListener('keydown',e=>{ if(locked&&lockKeys.includes(e.key)&&!isField(e.target)) e.preventDefault() });
-  function jumpTo(y){ if(lenis) lenis.scrollTo(y,{immediate:true,force:true}); else window.scrollTo(0,y) }
-  function lockOn(){ locked=true; if(lenis) lenis.stop() }
-  function lockOff(){ locked=false; if(lenis) lenis.start() }
-  const sm=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-  function mkGate(el){ return {el, st:null, anim:null, v:0} }
-  const GI=mkGate(document.getElementById('top')), GO=mkGate(document.getElementById('outro'));
-  function secY(g,pv){ const d=g.el.offsetHeight-innerHeight; return g.el.offsetTop+pv*d }
-  function play(g,kf,endP,onDone){ g.anim={kf,t0:performance.now(),from:g.v,done:onDone}; lockOn(); jumpTo(secY(g,endP)) }
-  function stepAnim(g,now){ const a=g.anim; let t=(now-a.t0)/1000, prev=a.from;
-    for(const [to,d0] of a.kf){ const dur=d0/1.5; if(t<dur){ g.v=prev+(to-prev)*sm(dur>0?t/dur:1); return } t-=dur; prev=to }
-    g.v=prev; g.anim=null; lockOff(); a.done&&a.done() }
-  function pinned(g){ const r=g.el.getBoundingClientRect(); return r.top<=2 && r.bottom>=innerHeight-2 }
-  // intro: TIME splits (1.6s) · black + seconds (1.8s) · painting appears (2s)
-  const KI_F=[[0.45,1.6],[0.6,0.9],[0.74,1.0],[0.8,0.3]], KI_B=[[0.6,0.9],[0.45,0.5],[0,1.3]];
-  // outro: painting holds · fades to black · Value your time · halves close
-  const KO_D=0.56, KO_F=[[0.1,1.0],[0.32,1.125],[0.44,0.56],[KO_D,0.4]], KO_B=[[0.1,0.9],[0,0.15]];
-  // both split screens follow the scroll, but at a limited pace: a fast flick still plays slowly and smoothly,
-  // and the page is held back so the scene cannot be skipped. Nothing moves without the visitor scrolling.
-  function paced(g,now,rate){ const real=prog(g.el); const dt=Math.min(0.05,(now-(g.lt||now))/1000); g.lt=now;
-    if(window._navJump||g.st===null){ g.st='s'; g.v=real; return real }
-    const mx=rate*dt; let st=(real-g.v)*(1-Math.exp(-dt*6)); if(st>mx) st=mx; if(st<-mx) st=-mx; g.v+=st; if(Math.abs(real-g.v)<0.0008) g.v=real;
-    const lead=0.1; if(pinned(g)||Math.abs(real-g.v)>lead){ if(real-g.v>lead) jumpTo(secY(g,g.v+lead)); else if(g.v-real>lead) jumpTo(secY(g,g.v-lead)) }
-    return g.v }
-  // black screen with the counter: if the visitor does nothing for 1 s, the painting comes in by itself
-  let lastIn=performance.now(), autoGo=null;
-  let lastDir=1, tY=null;
-  ['wheel','touchmove','keydown','pointerdown'].forEach(ev=>addEventListener(ev,e=>{ lastIn=performance.now(); if(autoGo){ autoGo=null; window._navJump=false }
-    if(e.type==='wheel'&&e.deltaY) lastDir=e.deltaY>0?1:-1;
-    if(e.type==='keydown'){ if(['ArrowDown','PageDown',' ','End'].includes(e.key)) lastDir=1; if(['ArrowUp','PageUp','Home'].includes(e.key)) lastDir=-1 }
-    if(e.type==='touchmove'&&e.touches[0]){ const y=e.touches[0].clientY; if(tY!=null&&Math.abs(y-tY)>2) lastDir=y<tY?1:-1; tY=y } },{passive:true}));
-  addEventListener('touchstart',e=>{ tY=e.touches[0]?e.touches[0].clientY:null },{passive:true});
-  function autoIntro(now){
-    if(autoGo){ const k=Math.min(1,(now-autoGo.t0)/autoGo.dur), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; jumpTo(autoGo.y0+(autoGo.y1-autoGo.y0)*e); if(k>=1){ autoGo=null; setTimeout(()=>{ window._navJump=false },60) } return }
-    const v=GI.v;
-    // once the curtains start moving, they finish opening (or closing) at the same pace and never stop halfway
-    if(v!=null && v>0.003 && v<0.45 && now-lastIn>220){
-      if(lastDir>0){ const y=secY(GI,Math.min(0.46,v+0.1)); if(y>scrollY+1) jumpTo(y) }
-      else { const y=secY(GI,Math.max(0,v-0.1)); if(y<scrollY-1) jumpTo(y) }
-      return }
-    if(v==null||v<0.44){ autoIntro.bk=null; return } if(autoIntro.bk==null) autoIntro.bk=now;
-    if(v>0.8||now-Math.max(lastIn,autoIntro.bk)<1000) return; /* black screen: after 1 s without touching anything, the painting comes in by itself */
-    const y0=scrollY, y1=secY(GI,1); if(y1<=y0+4) return;
-    window._navJump=true; autoGo={t0:now,dur:1800,y0,y1} }
-  // first screen: one scroll gesture plays one whole scene, smoothly and to the end:
-  // TIME opens → black with the counter → the painting → the next section. Nothing ever stops halfway.
-  const IS={a:null,z:null,lastW:0,lastAbs:0,arr:0,td:false,ty0:null};
-  // three stops while the first screen is pinned: TIME (0) · black with the counter (0.46) · the painting with its text (1 = the very end
-  // of the pinned part, so right after the painting the page scrolls on to the next block at once, with no dead zone)
-  // stops a finger fling at once (phones keep scrolling by inertia otherwise)
-  function killFling(){ const h=document.documentElement; h.style.overflow='hidden'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ h.style.overflow='' })) }
-  function iTo(y1,dur){ window._navJump=true; if(lenis) lenis.stop(); IS.a={t0:performance.now(),dur,y0:scrollY,y1} }
-  // the next block arrives with its top right under the fixed header, so its title is fully visible
-  const iNext=()=>{ const nx=GI.el.nextElementSibling, nv=$('nav'); const y=nx?nx.getBoundingClientRect().top+scrollY:GI.el.offsetTop+GI.el.offsetHeight; return Math.round(y-(nv?nv.offsetHeight:0)) };
-  let iDone=false;
-  // the opening waits (a moment at most) until the fonts are in and the screen has its final layout, so nothing moves while it plays
-  if(!window.__tkSettled){ const set=()=>{ if(window.__tkSettled) return; window.__tkSettled=true; try{ sceneLayout() }catch(e){} if(iGo.p!=null){ const d=iGo.p; iGo.p=null; requestAnimationFrame(()=>iGo(d)) } };
-    const ld=new Promise(r=>{ if(document.readyState==='complete') r(); else addEventListener('load',()=>r()) }); Promise.all([document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve(),ld]).then(()=>setTimeout(set,250)); setTimeout(set,3000) }
-  function iGo(dir){ if(IS.a) return; if(!window.__tkSettled){ iGo.p=dir; return } const v=prog(GI.el);
-    // after the painting has appeared once: one gesture up closes TIME straight over the painting, one gesture down opens it again
-    if(iDone){ if(dir>0){ IS.back=false; if(v<0.995) iTo(secY(GI,1),2200) } else if(v>0.005){ IS.back=true; iTo(secY(GI,0),1500) } return }
-    if(dir>0){ if(v<0.44) iTo(secY(GI,0.46),1500); else if(v<0.995) iTo(secY(GI,1),1190) }
-    else { if(v>0.5) iTo(secY(GI,0.46),1500); else if(v>0.005) iTo(secY(GI,0),1500) } }
-  function stepIntro(now){
-    if(IS.a){ if(IS.a.y0==null) IS.a.y0=scrollY; const k=Math.min(1,(now-IS.a.t0)/IS.a.dur); jumpTo(IS.a.y0+(IS.a.y1-IS.a.y0)*sm(k)); if(k>=1){ IS.blk=Math.abs(IS.a.y1-secY(GI,0.46))<2; IS.a=null; IS.arr=now; IS.ga=true; setTimeout(()=>{ if(!IS.a) window._navJump=false },60) } }
-    // black screen with the counter: 1 s after it settles, if nothing was touched, the painting and its texts come in by themselves
-    if(!IS.a&&IS.blk&&!iDone){ if(Math.abs(scrollY-secY(GI,0.46))>4) IS.blk=false; else if(now-Math.max(IS.arr,lastIn)>=150){ IS.blk=false; iGo(1) } /* the painting starts to show 1 s after the black screen settles */ }
-    // coming back up from the page below: however fast the flick, the page stops exactly on the painting (it never flies on to black or TIME)
-    // and before that it stops on the white block right under the painting, fully white (never half painting, half text)
-    { const yN=iNext(); if(!IS.a&&!window._navJump&&IS.py!=null&&IS.py>=yN-1&&scrollY<yN-1&&scrollY>secY(GI,1)+2){ killFling(); jumpTo(yN); IS.ga=true; IS.td=true; IS.arr=now; IS.py=yN; if(lenis) lenis.stop() } }
-    { const P1=secY(GI,1); if(!IS.a&&!window._navJump&&IS.py!=null&&IS.py>=P1-1&&scrollY<P1-1){ killFling(); jumpTo(P1); IS.ga=true; IS.td=true; IS.arr=now }
-      // between the painting and the next block the page never rests half and half: once it gets there it glides on to the whole scene
-      else if(!IS.a&&!window._navJump&&IS.py!=null&&scrollY>P1+3&&scrollY<iNext()-3&&Math.abs(scrollY-IS.py)>0.5){ killFling(); IS.z=true; lockOn(); IS.td=true; iTo(scrollY<IS.py?P1:iNext(),1300) }
-      IS.py=scrollY }
-    // after a scene the rest of the same swipe (trackpad / wheel inertia) is ignored; a new movement works at once
-    if(IS.ga&&now-IS.lastW>180) IS.ga=false;
-    const z=!!IS.a||IS.ga||(!window._navJump&&scrollY<secY(GI,1)-1);
-    if(z!==IS.z){ IS.z=z; if(z) lockOn(); else lockOff() } else if(z&&lenis&&!lenis.isStopped) lenis.stop();
-    if(IS.a||!z||IS.ga) return; const v=prog(GI.el), idle=now-Math.max(lastIn,IS.arr);
-    // never left between two scenes (e.g. after a reload or a finger drag): settle on the nearest one
-    if(idle>300&&v<0.995&&Math.abs(v)>0.004&&(iDone||Math.abs(v-0.46)>0.004)){ const t=iDone?(v<0.5?0:1):(v<0.23?0:(v<0.73?0.46:1)); iTo(secY(GI,t),900) } }
-  addEventListener('wheel',e=>{ const n=performance.now(), a=Math.abs(e.deltaY); const sg=Math.sign(e.deltaY), fresh=n-IS.lastW>180||(a>=3&&a>IS.lastAbs*1.25+1)||(sg&&IS.sg&&sg!==IS.sg); IS.lastW=n; IS.lastAbs=a; if(sg) IS.sg=sg;
-    if(e.ctrlKey) return; const atP=Math.abs(scrollY-secY(GI,1))<=3;
-    // standing on the painting: up = the painting goes back (a scene), down = the page simply scrolls on
-    if(fresh&&!IS.a&&atP&&e.deltaY<0){ IS.ga=false; IS.z=true; lockOn(); iGo(-1); return }
-    // scene 4: from the painting one movement down glides to the next block ("What it is"); from the top of that block one movement up glides back
-    { const P1=secY(GI,1), yN=iNext(), inR=scrollY>=P1-3&&scrollY<=yN+3;
-      if(fresh&&!IS.a&&inR&&e.deltaY>0&&scrollY<yN-3){ IS.ga=false; IS.z=true; lockOn(); iTo(yN,1500); return }
-      if(fresh&&!IS.a&&inR&&e.deltaY<0&&scrollY>P1+3){ IS.ga=false; IS.z=true; lockOn(); iTo(P1,1500); return } }
-    if(fresh&&IS.ga&&!IS.a){ IS.ga=false; if(!(scrollY<secY(GI,1)-1)){ IS.z=false; lockOff(); if(lenis&&e.deltaY>0) lenis.scrollTo(scrollY+e.deltaY); return } }
-    if(!IS.z) return; if(fresh&&a>0&&!IS.a) iGo(e.deltaY>0?1:-1) },{passive:true});
-  addEventListener('touchstart',e=>{ IS.ty0=e.touches[0]?e.touches[0].clientY:null; IS.td=false },{passive:true});
-  addEventListener('touchmove',e=>{ if(IS.td||IS.ty0==null||!e.touches[0]) return; const d=IS.ty0-e.touches[0].clientY; if(!IS.z){ if(IS.a||Math.abs(d)<=14) return; const P1=secY(GI,1), yN=iNext(), atP=Math.abs(scrollY-P1)<=3, inR=scrollY>=P1-3&&scrollY<=yN+3;
-      if(atP&&d<0){ IS.td=true; IS.z=true; lockOn(); iGo(-1) } else if(inR&&d>0&&scrollY<yN-3){ IS.td=true; IS.z=true; lockOn(); iTo(yN,1500) } else if(inR&&d<0&&scrollY>P1+3){ IS.td=true; IS.z=true; lockOn(); iTo(P1,1500) } return } if(Math.abs(d)>14){ IS.td=true; if(!IS.a) iGo(d>0?1:-1) } },{passive:true});
-  // while a scene plays (or the first screen is held) the finger does not drag the page: it only starts the next scene
-  addEventListener('touchmove',e=>{ if((IS.a||IS.z||OS.a||OS.z)&&e.cancelable&&!isField(e.target)) e.preventDefault() },{passive:false});
-  addEventListener('keydown',e=>{ if(!IS.z||IS.a||isField(e.target)) return; if(['ArrowDown','PageDown',' '].includes(e.key)) iGo(1); else if(['ArrowUp','PageUp'].includes(e.key)) iGo(-1) });
-  function gateIntro(now){ if(!reduce) stepIntro(now); const v=paced(GI,now,0.2); gateIntro.v=v; return v<=0.46?v:0.46+(v-0.46)*(0.38/0.54) }
-  // last screen: the painting waits for the visitor. Arriving scroll (and its inertia) stops on the painting;
-  // the dark scene starts only with a new scroll gesture
-  const OH=0.03; const oHold={on:false,armed:true,t:0}; let oLastEvt=0;
-  let oGo=null;
-  let oLastAbs=0;
-  // last screen, like the first: arriving scroll stops on the painting; then ONE gesture (a swipe, one wheel turn, a key) plays
-  // one whole scene to the end: painting → dark "Value your time" → TIME closes; the same gesture up plays it back
-  const OS={a:null,z:null,lastW:0,lastAbs:0,ty0:null,td:false};
-  function oTo(y1,dur){ window._navJump=true; if(lenis) lenis.stop(); OS.a={t0:performance.now(),dur,y0:scrollY,y1} }
-  // a hard flick never drives the page through the first or the last screen: inside them (and while a scene plays) the wheel
-  // only starts the next scene; the smooth scroller never gets the movement, so nothing is skipped or played fast
-  addEventListener('wheel',e=>{ if(e.ctrlKey||reduce) return; const P1=secY(GI,1), yN=iNext(), inI=scrollY<=yN+3&&scrollY>=GI.el.offsetTop-3&&!(scrollY>=yN-3&&e.deltaY>0), inO=(typeof oZone==='function'&&oZone())&&!(prog(GO.el)<OH+0.004&&e.deltaY<0);
-    if(IS.a||OS.a||inI||inO){ if(lenis&&!lenis.isStopped) lenis.stop(); if(e.cancelable) e.preventDefault() } },{passive:false,capture:true});
-  function oStep(dir){ if(OS.a){ if(performance.now()-OS.a.t0>350) OS.q=dir; return } OS.q=0; const q=prog(GO.el); if(q<OH-0.006) return;
-    if(dir>0){ if(q<0.3) oTo(secY(GO,0.6),2200); else if(q<0.985){ OS.back=true; oTo(secY(GO,1),1725) } }
-    else { if(q>0.8){ OS.back=false; oTo(secY(GO,0.6),2000) } else if(q>0.3) oTo(secY(GO,OH),2200); else { OS.rel=performance.now(); OS.z=false; if(!IS.z) lockOff(); if(lenis) lenis.scrollTo(Math.max(0,scrollY-120)) } } }
-  // the white screen right before the last scene: the block above fills the whole screen, nothing of the dark scene shows
-  const oW=()=>Math.max(0,GO.el.offsetTop-innerHeight);
-  function oZone(){ if(OS.rel&&performance.now()-OS.rel<900) return false; const q=prog(GO.el); return q>=OH-0.004 && scrollY<=secY(GO,1)+2 }
-  addEventListener('wheel',e=>{ const n=performance.now(), a=Math.abs(e.deltaY); const sg=Math.sign(e.deltaY), fresh=n-OS.lastW>180||(a>=3&&a>OS.lastAbs*1.25+1)||(sg&&OS.sg&&sg!==OS.sg); OS.lastW=n; OS.lastAbs=a; if(sg) OS.sg=sg; if(fresh) OS.ga=false; if(!OS.z||e.ctrlKey) return; if(fresh&&a>0) oStep(e.deltaY>0?1:-1) },{passive:true});
-  addEventListener('touchstart',e=>{ OS.ty0=e.touches[0]?e.touches[0].clientY:null; OS.td=false },{passive:true});
-  addEventListener('touchmove',e=>{ if(!OS.z||OS.td||OS.ty0==null||!e.touches[0]) return; const d=OS.ty0-e.touches[0].clientY; if(Math.abs(d)>14){ OS.td=true; oStep(d>0?1:-1) } },{passive:true});
-  addEventListener('keydown',e=>{ if(!OS.z||OS.a||isField(e.target)) return; if(['ArrowDown','PageDown',' '].includes(e.key)) oStep(1); else if(['ArrowUp','PageUp'].includes(e.key)) oStep(-1) });
-  function outroHold(now){
-    if(OS.a){ const k=Math.min(1,(now-OS.a.t0)/OS.a.dur); jumpTo(OS.a.y0+(OS.a.y1-OS.a.y0)*sm(k)); if(k>=1){ OS.a=null; if(OS.out){ OS.out=false; OS.q=0 } OS.ga=true; if(OS.q){ const d=OS.q; OS.q=0; oStep(d) } if(!OS.a) setTimeout(()=>{ if(!OS.a) window._navJump=false },60) } }
-    // safety: the scroll is never left locked when no scene is playing
-    if(window._navJump&&!OS.a&&!IS.a){ OS.njt=OS.njt||now; if(now-OS.njt>4000){ window._navJump=false; OS.njt=0 } } else OS.njt=0;
-    if(OS.ga&&now-(OS.lastW||0)>200) OS.ga=false;
-    const z=!!OS.a||OS.ga||(!window._navJump&&oZone());
-    if(z!==OS.z){ OS.z=z; if(z) lockOn(); else if(!IS.z) lockOff() } else if(z&&lenis&&!lenis.isStopped) lenis.stop();
-    // safety: outside the first and last scenes the page always scrolls (the scroller is never left stopped)
-    if(!z&&!IS.z&&!IS.a&&!window._navJump&&lenis&&lenis.isStopped) lenis.start();
-    if(OS.a||window._navJump) return; const real=prog(GO.el);
-    // arriving from above: the scroll (and its inertia) stops exactly on the painting
-    if(real<OH-0.015){ oHold.armed=true; return }
-    if(oHold.armed && real>OH+0.001 && real<0.3){ oHold.armed=false; jumpTo(secY(GO,OH)); GO.v=OH; OS.td=true; return }
-    // never left between two scenes: settle on the nearest one
-    if(real>OH+0.004 && Math.abs(real-0.6)>0.004 && real<0.985 && performance.now()-lastIn>300){ const t=real<0.3?OH:(real<0.8?0.6:1); oTo(secY(GO,t),700) } }
-  function gateOutro(now){ if(!reduce) outroHold(now); return paced(GO,now,0.2) }
+  // Native scroll is the only clock for the split scenes.
   const intro=$('top'), outro=$('outro'), nav=$('nav'), b160=$('b160')||document.createElement('div');
   const t0=performance.now();
 
@@ -2620,17 +2494,21 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   function revealIntro(ty){ const want=rvOn?ty>0.3:ty>=0.6; if(want===rvOn) return; rvOn=want; RV=innerWidth<=860?RV_PH:RV_PC;
     RV.forEach(([el,d])=>{ el.style.transitionDelay=want?d+'s':'0s'; el.classList.toggle('in',want) }); try{ sceneLayout() }catch(e){} }
   function frame(now){
-    if(lenis) lenis.raf(now);
+    // Leave idle layouts alone between clock ticks.
+    if(frame.y===scrollY && frame.h===innerHeight && frame.w===innerWidth && now-frame.last<100){
+      requestAnimationFrame(frame); return;
+    }
+    frame.y=scrollY; frame.h=innerHeight; frame.w=innerWidth; frame.last=now;
     const nowMs=Date.now(), el=(now-t0)/1000, W=innerWidth;
 
-    const p=reduce?prog(intro):gateIntro(now);
-    const o=iDone?ease(clamp((reduce?prog(intro):gateIntro.v)/0.98)):ease(clamp(p/0.45));
+    const p=prog(intro);
+    const o=ease(clamp(p/0.45));
     // phone: when the browser bar hides, the strip under the scene shows the scene's own colour (white while TIME is closed, dark after), never a white band
     { const ib=o<0.5?'#fff':'#0a0a0a'; if(frame.ibg!==ib){ frame.ibg=ib; intro.style.background=ib } }
-    const ty=iDone?1:clamp((p-0.58)/0.24); if(ty>=1) iDone=true; $('tyt').style.opacity=1-ty; { const m=ty>0.5; if(m!==frame.ym){ frame.ym=m; $('yours').classList.toggle('on-metal',m) } } $('tyt').style.visibility=ty>=1?'hidden':'visible'; $('yours').style.opacity=String(ty); /* "Your time" is not on the black screen: it appears together with the painting (phone and computer) */
+    const ty=clamp((p-0.58)/0.24);  $('tyt').style.opacity=1-ty; { const m=ty>0.5; if(m!==frame.ym){ frame.ym=m; $('yours').classList.toggle('on-metal',m) } } $('tyt').style.visibility=ty>=1?'hidden':'visible'; $('yours').style.opacity=String(ty); /* "Your time" is not on the black screen: it appears together with the painting (phone and computer) */
     $('tyt').firstElementChild.style.transform='translateY(-100%) scale('+(1+0.06*ty)+')'; $('tyt').firstElementChild.style.opacity=1-clamp(ty*1.8); document.querySelector('.intro .launch').style.opacity=clamp((ty-0.4)/0.08); revealIntro(ty);
     $('iL').style.transform='translateX('+(-o*(seams[0]+4))+'px)'; { const co=String(Math.max(0,1-o*14)); if(co!==frame.ci){ frame.ci=co; document.querySelectorAll('.intro .half .cap').forEach(c=>c.style.opacity=co) } }
-    $('iR').style.transform='translateX('+(o*(W-seams[0]+4))+'px)'; { const d=IS.back?String(clamp(1-o)):'0'; if(d!==frame.idm){ frame.idm=d; $('iDim').style.opacity=d } }
+    $('iR').style.transform='translateX('+(o*(W-seams[0]+4))+'px)'; { const d='0'; if(d!==frame.idm){ frame.idm=d; $('iDim').style.opacity=d } }
     if(o>0.6 && !launched){ launched={t:now,ms:nowMs}; if(!tkStart){ tkStart=nowMs+600; try{ localStorage.setItem('tk_start',String(tkStart)) }catch(e){} } }
     const introVal=()=>{ const run=Math.max(0,(nowMs-tkStart)/1000); return oMode==='life'?(birth?Math.max(0,(nowMs-birth)/1000):0):oMode==='back'?Math.max(0,2524608000-(birth?Math.max(0,(nowMs-birth)/1000):run)):run };
     if(tkStart) setSceneDigits(introVal());
@@ -2646,7 +2524,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     }
     nav.classList.toggle('on', intro.getBoundingClientRect().bottom<innerHeight*0.5 && outro.getBoundingClientRect().top>innerHeight*0.4);
 
-    const q=reduce?prog(outro):gateOutro(now);
+    const q=prog(outro);
     const oc=1-ease(clamp((q-0.62)/0.34)); const od=clamp((q-0.04)/0.42); if(!frame.osc){ frame.osc=1; $('oScene').style.opacity='1'; $('oScene').style.visibility='visible' }  const opq=clamp(od*2.2); $('oPhrase').style.opacity=opq; $('oPhrase').style.transform='translateY(-100%) scale('+(0.96+0.04*opq)+')'; /* grows into place from slightly smaller, so it never shows wider than the painting */
     const ot=outro.getBoundingClientRect().top;
     // painting: your seconds (lived since birth once a date is entered); darkness: the 60 to 0 countdown as before
@@ -2662,7 +2540,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     // the strip outside the scene (when the phone's browser bar hides) always matches what is on screen: painting, dark scene, white TIME
     { const sf=0, ob=oc<0.5?'#fff':(sf<0.5?'linear-gradient(90deg,#0a0a07,#1a1a18 50%,#0a0a07)':'#0a0a0a'); if(frame.obg!==ob){ frame.obg=ob; outro.style.background=ob } }
     $('oL').style.transform='translateX('+(-oc*(seams[1]+4))+'px)'; { const co=String(Math.max(0,1-oc*14)); if(co!==frame.co){ frame.co=co; document.querySelectorAll('.outro .half .cap,.outro .totop').forEach(c=>c.style.opacity=co) } }
-    $('oR').style.transform='translateX('+(oc*(W-seams[1]+4))+'px)'; { const d=OS.back?String(clamp(1-oc)):'0'; if(d!==frame.odm){ frame.odm=d; $('oDim').style.opacity=d } }
+    $('oR').style.transform='translateX('+(oc*(W-seams[1]+4))+'px)'; { const d='0'; if(d!==frame.odm){ frame.odm=d; $('oDim').style.opacity=d } }
 
 
 
@@ -3348,7 +3226,7 @@ html.tk-split body .intro .launch:not(.ref) #lTag .tl2,html.tk-split body .intro
         // the day / month / year row under them: the same width, same left and right edges
         const d=g.parentElement&&g.parentElement.querySelector('.obsel'); if(d){ d.style.setProperty('width',w.toFixed(1)+'px','important'); d.style.setProperty('max-width','none','important'); d.style.setProperty('margin-left','auto','important'); d.style.setProperty('margin-right','auto','important') } } }) }
   let t; const later=()=>{ clearTimeout(t); t=setTimeout(fit,80) }; addEventListener('load',later); addEventListener('resize',later); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(later);
-  setInterval(fit,1500);
+  document.addEventListener('click',e=>{if(e.target.closest('.omodes')) later()});
   window.tkFitHard=fit;
 })();
 </script>
@@ -3356,7 +3234,7 @@ html.tk-split body .intro .launch:not(.ref) #lTag .tl2,html.tk-split body .intro
 /* the space between the first two paragraphs equals the space between the second and "Your time has started..." */
 (function(){ function pg(){ const t=document.getElementById('lTag'), p=document.getElementById('lPhr'); if(!t||!p||!t.offsetParent) return; const t1=t.querySelector('.tl1'); if(!t1) return;
   if(document.documentElement.classList.contains('tk-split')&&t.dataset.pgFixed) return; const cur=parseFloat(getComputedStyle(t1).marginBottom)||0; let gap=p.getBoundingClientRect().top-t.getBoundingClientRect().bottom; const fs=parseFloat(getComputedStyle(t).fontSize)||16; gap=fs*1.1; /* phone: the painting stands between, so a normal paragraph space */ const want=Math.round(gap); if(Math.abs(want-cur)>1) t.style.setProperty('--tk-pg',want+'px') }
-  let tm; const later=()=>{ clearTimeout(tm); tm=setTimeout(pg,100) }; addEventListener('load',later); addEventListener('resize',later); setInterval(pg,1200); })();
+  let tm; const later=()=>{ clearTimeout(tm); tm=setTimeout(pg,100) }; addEventListener('load',later); addEventListener('resize',later); document.fonts?.ready.then(later); })();
 </script>
 <style>
 /* above the painting: two paragraphs; the first line joins the next paragraph */
@@ -3436,7 +3314,7 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
     if(!off&&innerWidth<=860&&tag&&intro){ var r=intro.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight&&parseFloat(getComputedStyle(tag).opacity)>0.05) off=true }
     if(off) close(F); F.classList.toggle('off',off) }
   function q(){ if(!busy){ busy=1; requestAnimationFrame(upd) } }
-  addEventListener('scroll',q,{passive:true}); addEventListener('resize',q); setInterval(upd,400); upd();
+  addEventListener('scroll',q,{passive:true}); addEventListener('resize',q); addEventListener("load",q); upd();
 })();</script>
 <style>
 /* life line: each card is a white square with its year (Years) or its month (Months); the years and months under the line are gone */
@@ -3452,18 +3330,6 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
 .cw-ll .ll-view .ll-axis{opacity:1!important} /* the line stays under the cards in Months too (the month bars that used to replace it are gone) */
 </style>
 <script>
-/* while a scene screen (opening or closing) is pinned, it is held with position:fixed instead of sticky. The scenes move the page
-   underneath every frame; a sticky screen is re-placed a frame late in some browsers (and in the device preview), which made
-   "Take your time" and the counter twitch. Fixed never moves with the page, so the screen stands perfectly still */
-(function(){ const S=[...document.querySelectorAll('.splitsec')].map(sec=>[sec,sec.querySelector('.stick')]).filter(x=>x[1]);
-  function pin(){ const H=innerHeight; S.forEach(([sec,st])=>{ const r=sec.getBoundingClientRect(), on=r.top<=0&&r.bottom>=H;
-      if(on!==(st.dataset.pin==='1')){ st.dataset.pin=on?'1':''; if(on){ st.style.position='fixed'; st.style.top='0'; st.style.left='0'; st.style.width='100%' } else { st.style.position=st.style.top=st.style.left=st.style.width='' } } }) }
-  // leaving the opening scene for the white page: the last strip of the dark scene under the top bar fades out as it goes up,
-  // so the page arrives fully white, with no dark band lingering at the top
-  const I=S.find(x=>x[0].id==='top'); function tail(){ if(!I) return; const r=I[0].getBoundingClientRect(), st=I[1], H=innerHeight; let o='';
-    if(r.bottom<H&&r.bottom>-2){ const nv=document.getElementById('nav'), nb=nv&&nv.classList.contains('on')?nv.getBoundingClientRect().bottom:0; o=String(Math.max(0,Math.min(1,(r.bottom-nb)/Math.max(80,H*0.2)))) }
-    if(st.style.opacity!==o) st.style.opacity=o }
-  function loop(){ pin(); tail(); requestAnimationFrame(loop) } addEventListener('scroll',pin,{passive:true}); addEventListener('resize',pin); requestAnimationFrame(loop) })();
 </script>
 <style>
 /* life line Years / Months switch */

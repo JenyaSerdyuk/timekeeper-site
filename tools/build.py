@@ -12,6 +12,8 @@ def build(proto,live):
     # requests go to the site's own verified endpoint (functions/api/requests.js); the old fire-and-forget address is not used by the page
     s=re.sub(r'<script>window\.TK_LEADS="[^"]*"</script>','<script>window.TK_API="/api/requests"</script>',s)
     if 'window.TK_API=' not in s: s=s.replace('</head>','<script>window.TK_API="/api/requests"</script></head>',1)
+    # on the site there is no local fallback: not stored on the server = not sent
+    s=s.replace("return 'local'","return false")
     m=re.search(r'<p class="tk-cons tk-cons-static">.*?</p>',live); s=s.replace('<button type="submit" class="btn co-send" id="coSend">',m.group(0)+'<button type="submit" class="btn co-send" id="coSend">',1)
     i=live.index("<style>.tk-cons{"); tail=live[i:]
     s=s.rstrip()

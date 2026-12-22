@@ -1,0 +1,21 @@
+ok   iPhone 13 every product: tile, name, price; A→B→A
+ok   iPhone 13 41 fast switches end on the right product
+ok   iPhone 13 watch: the version on the tile is the version in the cart and in the request
+ok   iPhone 13 a damaged saved cart does not break the page
+ok   iPhone 13 hidden 3D view downloads nothing; no errors
+ok   iPhone 13 3D data missing: page works, name, price and order button stay
+ok   iPhone 13 product photos missing: page works, name, price and order button stay
+ok   Desktop Chrome every product: tile, name, price; A→B→A
+ok   Desktop Chrome 41 fast switches end on the right product
+ok   Desktop Chrome watch: the version on the tile is the version in the cart and in the request
+ok   Desktop Chrome a damaged saved cart does not break the page
+ok   Desktop Chrome hidden 3D view downloads nothing; no errors
+ok   Desktop Chrome 3D data missing: page works, name, price and order button stay
+ok   Desktop Chrome product photos missing: page works, name, price and order button stay
+ok   Asia/Shanghai 125 s asleep (past midnight there or here): +125 / −125, no catch-up
+ok   Asia/Shanghai reopening the page keeps the same start
+ok   Asia/Shanghai birth date: change, 31 → shorter month, future date
+ok   America/New_York 125 s asleep (past midnight there or here): +125 / −125, no catch-up
+ok   America/New_York reopening the page keeps the same start
+ok   America/New_York birth date: change, 31 → shorter month, future date
+PASS product

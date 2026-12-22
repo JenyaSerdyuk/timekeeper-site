@@ -18,17 +18,17 @@ async function passes(p,tag){
 }
 for(const [loc,dev,vp] of [['/','Desktop Chrome',{width:1440,height:900}],['/','iPhone 13'],['/mini/','iPhone 13'],['/mini/','Desktop Chrome',{width:1366,height:768}]]){
  const D={...devices[dev]}; if(vp) D.viewport=vp; const c=await b.newContext(D); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
- await p.goto(S.url+loc); await p.waitForTimeout(2500); const tag=loc+' '+dev+' '+D.viewport.width;
+ await p.goto(S.url+loc); await p.waitForTimeout(3200); const tag=loc+' '+dev+' '+D.viewport.width;
  let bad=await passes(p,tag);
  const W=D.viewport.width, H=D.viewport.height;
  // (the browser bar showing/hiding cannot be emulated faithfully here: Chromium changes vh, a real iPhone does not. Checked by hand only.)
  // then a real resize: phone turned sideways, computer window made narrower
  await p.setViewportSize(D.hasTouch?{width:H,height:W}:{width:Math.round(W*0.8),height:H}); await p.waitForTimeout(800);
  bad=bad.concat((await passes(p,tag)).map(x=>'after resize '+x));
- // at rest: no every-frame loop (each loop may tick 4 times a second for the second counters: 6 loops x 4 x 2 s = 48)
+ // at rest the loops share one frame 10 times a second (20 in 2 s), never one per screen refresh (120)
  await go(p,.5); await p.waitForTimeout(1500); await settle(p); await p.waitForTimeout(3000);
  const rafs=await p.evaluate(()=>new Promise(ok=>{ let n=0; const o=window.requestAnimationFrame; window.requestAnimationFrame=f=>{ n++; return o(f) }; setTimeout(()=>{ window.requestAnimationFrame=o; ok(n) },2000) }));
- if(rafs>60) bad.push('busy at rest: '+rafs+' frames requested in 2 s');
+ if(rafs>30) bad.push('busy at rest: '+rafs+' frames requested in 2 s');
  if(errs.length) bad.push('page errors: '+errs.slice(0,2).join(' | '));
  if(bad.length){ fails++; console.log('FAIL',tag,bad.length,'\n  '+[...new Set(bad)].slice(0,8).join('\n  ')) } else console.log('ok  ',tag);
  await c.close();

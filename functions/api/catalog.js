@@ -7,4 +7,4 @@ export const CATALOG={
  Watch:{price:345,versions:{watch:'Calculator',watch2:'Analog',watch3:'Transparent'}},
  Painting:{price:477,versions:{'':''}}
 };
-export const LIMITS={qtyPerLine:10,lines:8,units:20,text:500,name:120,format:200};
+export const LIMITS={qtyPerLine:10,lines:6,units:60,text:500,name:120,format:200};

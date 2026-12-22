@@ -1,6 +1,6 @@
 import re,sys,subprocess
 S,R=sys.argv[1:3]
-subprocess.run(['python3','tools/buildlang.py',S+'/mini2/index.html',R+'/mini/index.html',R+'/mini/index.html'],check=True,cwd=__import__('os').path.dirname(__file__))
+subprocess.run(['python3','buildlang.py',S+'/mini2/index.html',R+'/mini/index.html',R+'/mini/index.html'],check=True,cwd=__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 f=R+'/mini/index.html';s=open(f,encoding='utf-8').read()
 if 'noindex' not in s: s=re.sub(r'(<link rel="canonical"[^>]*>)',r'\1<meta name="robots" content="noindex">',s,1)
 s=re.sub(r'<title>[^<]*</title>','<title>Time Keeper Mini · test</title>',s,1)

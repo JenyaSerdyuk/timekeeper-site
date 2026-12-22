@@ -21,14 +21,17 @@ assert.equal(r.status,200); const rec=await r.json(); assert.equal(rec.saved,tru
 const stored=JSON.parse(db.prepare('select payload from requests where id=?').get(rec.id).payload);
 assert.equal(stored.order.items[1].price,96,'price comes from the catalog, not the browser');
 assert.equal((await post(draw)).status,200);
-n0=rows(); assert.equal(n0,2);
+assert.equal(rows(),2);
+// the fullest cart the page allows is accepted
+assert.equal((await (await post(order([['Keychain',''],['Pendant',''],['Watch','watch'],['Watch','watch2'],['Watch','watch3'],['Painting','']].map(([product,version])=>({product,version,qty:10}))))).json()).total,10*(96+133+3*345+477));
+n0=rows();
 // WEB-01: every bad line is 422 and nothing is stored
 for(const bad of [
  order([null]),order([{product:'',qty:1}]),order([{product:'fake',qty:1}]),order([{product:'Keychain',qty:999999}]),
  order([{product:'Keychain',qty:1.5}]),order([{product:'Keychain',qty:0}]),order([{product:'Keychain',qty:-1}]),order([{product:'Keychain',qty:'2'}]),
  order([{product:'Watch',version:'Gold',qty:1}]),order([{product:'Keychain',version:'watch2',qty:1}]),
  order([{product:'Keychain',qty:1},{product:'Keychain',qty:1}]),order([]),order(Array(9).fill(0).map(()=>({product:'Keychain',qty:1}))),
- order([{product:'Keychain',qty:10},{product:'Painting',qty:10},{product:'Pendant',qty:1}]),
+ order([{product:'Keychain',qty:11}]),
  {...order([{product:'Keychain',qty:1}]),order:{name:'',items:[{product:'Keychain',qty:1}]}},
  {...order([{product:'Keychain',qty:1}]),email:'not-an-email'},
  {...order([{product:'Keychain',qty:1}]),order:{name:'T',items:[{product:'Keychain',qty:1}],comment:{x:1}}},

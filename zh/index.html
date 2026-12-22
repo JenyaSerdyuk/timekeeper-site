@@ -2639,7 +2639,12 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       if(atP&&d<0){ IS.td=true; IS.z=true; lockOn(); iGo(-1) } else if(inR&&d>0&&scrollY<yN-3){ IS.td=true; IS.z=true; lockOn(); iTo(yN,1500) } else if(inR&&d<0&&scrollY>P1+3){ IS.td=true; IS.z=true; lockOn(); iTo(P1,1500) } return } if(Math.abs(d)>14){ IS.td=true; if(!IS.a) iGo(d>0?1:-1) } },{passive:true});
   // while a scene plays (or the first screen is held) the finger does not drag the page: it only starts the next scene
   addEventListener('touchmove',e=>{ if(!reduce&&(IS.a||IS.z||OS.a||OS.z)&&e.cancelable&&!isField(e.target)) e.preventDefault() },{passive:false});
-  addEventListener('keydown',e=>{ if(!IS.z||IS.a||isField(e.target)) return; if(['ArrowDown','PageDown',' '].includes(e.key)) iGo(1); else if(['ArrowUp','PageUp'].includes(e.key)) iGo(-1) });
+  addEventListener('keydown',e=>{ if(IS.a||isField(e.target)) return; const dn=['ArrowDown','PageDown',' '].includes(e.key), up=['ArrowUp','PageUp'].includes(e.key); if(!dn&&!up) return;
+    // between the painting and the next block the keys glide like the wheel does; without this the page went back to the block on every Page Up
+    if(!IS.z){ if(reduce||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest('.co,[role=dialog]'))||(e.key===' '&&/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName||''))) return;
+      const P1=secY(GI,1), yN=iNext(); if(scrollY<P1-3||scrollY>yN+3||(dn&&scrollY>=yN-3)) return;
+      e.preventDefault(); IS.ga=false; IS.z=true; lockOn(); if(dn) iTo(yN,1500); else if(scrollY<=P1+3) iGo(-1); else iTo(P1,1500); return }
+    iGo(dn?1:-1) });
   function gateIntro(now){ if(!reduce) stepIntro(now); const v=paced(GI,now,0.2); gateIntro.v=v; return v<=0.46?v:0.46+(v-0.46)*(0.38/0.54) }
   // last screen: the painting waits for the visitor. Arriving scroll (and its inertia) stops on the painting;
   // the dark scene starts only with a new scroll gesture

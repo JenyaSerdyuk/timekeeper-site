@@ -1,0 +1,10 @@
+ok   / 390 end [ true, 10924 ] top [ true, 0 ]
+ok   /ar/ 390 end [ true, 10351 ] top [ true, 0 ]
+ok   /mini/ 390 end [ true, 7345 ] top [ true, 0 ]
+ok   / 820 end [ true, 12138 ] top [ true, 0 ]
+ok   /ar/ 820 end [ true, 11928 ] top [ true, 0 ]
+ok   /mini/ 820 end [ true, 8470 ] top [ true, 0 ]
+ok   / 1440 end [ true, 10643 ] top [ true, 0 ]
+ok   /ar/ 1440 end [ true, 10354 ] top [ true, 0 ]
+ok   /mini/ 1440 end [ true, 7114 ] top [ true, 0 ]
+PASS keys

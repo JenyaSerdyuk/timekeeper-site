@@ -1,19 +1,19 @@
-ok   / chromium 768
 ok   / chromium 320
-ok   / chromium 1366
+ok   / chromium 768
 ok   / chromium 390
+ok   / chromium 1366
 ok   / chromium 1440
-ok   /es/ chromium 390
 ok   / chromium 1920
 ok   /es/ chromium 320
+ok   /es/ chromium 390
 ok   /es/ chromium 768
+ok   /es/ chromium 1440
 ok   /es/ chromium 1366
 ok   /es/ chromium 1920
-ok   /es/ chromium 1440
 ok   /pt/ chromium 320
-ok   /pt/ chromium 390
 ok   /pt/ chromium 768
 ok   /pt/ chromium 1366
+ok   /pt/ chromium 390
 ok   /pt/ chromium 1440
 ok   /pt/ chromium 1920
 ok   /fr/ chromium 320
@@ -43,8 +43,8 @@ ok   /zh/ chromium 1920
 ok   /ja/ chromium 320
 ok   /ja/ chromium 390
 ok   /ja/ chromium 768
-ok   /ja/ chromium 1366
 ok   /ja/ chromium 1440
+ok   /ja/ chromium 1366
 ok   /ja/ chromium 1920
 ok   /ko/ chromium 320
 ok   /ko/ chromium 390
@@ -63,8 +63,11 @@ ok   /ar/ chromium 390
 ok   /ar/ chromium 768
 ok   /ar/ chromium 1366
 ok   /ar/ chromium 1440
+FAIL /mini/ chromium 320 
+  missing: 404 /mini/tk-icon-32.png?v=3
+  missing: 404 /mini/tk-icon.ico?v=3
+  missing: 404 /mini/tk-icon-192.png?v=3
 ok   /ar/ chromium 1920
-ok   /mini/ chromium 320
 ok   /mini/ chromium 390
 ok   /mini/ chromium 768
 ok   /mini/ chromium 1366
@@ -72,4 +75,4 @@ ok   /mini/ chromium 1440
 ok   /mini/ chromium 1920
 ok   internal links
 ok   back navigation
-PASS pages
+FAIL pages: 1

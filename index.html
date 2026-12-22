@@ -396,7 +396,47 @@ em{font-style:italic;font-weight:300}
 .tyt{position:absolute;inset:0;z-index:2;background:var(--black);color:var(--white);display:grid;place-items:center;padding-inline:20px}
 .tyt p{font-family:var(--f-display);font-weight:300;font-size:clamp(38px,6.5vw,104px);letter-spacing:-.02em;line-height:1}
 .tyt em{font-weight:300}
-/* take your time: Geist, upright */.tyt p,.tyt em{font-family:'Geist',var(--f-display)}.tyt em{font-style:normal}
+/* “First 1000” goes to winners of a daily draw: instead of Buy / Add to cart the panel holds the email form to take part */
+#device .p-acts{display:none!important}
+.p-draw{font-size:clamp(14px,1.05vw,16px);line-height:1.5;color:#0a0a0a;margin-top:6px}
+#pForm{margin-top:10px}
+
+/* founder's letter: opens under a button in "Why Time Keeper exists"; empty for now, to be filled in */
+.fd{display:grid;justify-items:start;margin-top:1.4em}
+.fd-note{margin:0 0 12px!important}
+.fd-body{width:100%;margin-top:clamp(18px,2.2vw,26px);padding:clamp(20px,2.4vw,32px);border:1px dashed rgba(10,10,10,.25);display:grid;gap:1em}
+.fd-body:not([hidden]){animation:fdIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes fdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fd-ph{color:#b4b4b4!important}
+.fd-sign{display:flex;align-items:center;gap:12px;margin-top:.4em}
+.fd-photo{width:48px;height:48px;border-radius:50%;border:1px dashed rgba(10,10,10,.3);flex:none}
+.fd-sign b{display:block;font-weight:500;color:#b4b4b4!important}
+.fd-body p+p{margin-top:0!important}
+.fd-sign small{display:block;margin-top:2px}
+
+/* reviews: each card answers one worry a buyer has (pain on top, the review, who said it); empty cards for now, to be filled in */
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rv-c{margin:0;display:flex;flex-direction:column;gap:16px;padding:clamp(20px,2.2vw,28px);border:1px dashed rgba(10,10,10,.25);min-height:clamp(220px,20vw,280px)}
+.rv-pain{color:#8b8b8b}
+.rv-q{margin:0;font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:#b4b4b4}
+.rv-who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.rv-ph{width:40px;height:40px;border-radius:50%;border:1px dashed rgba(10,10,10,.3);flex:none}
+.rv-who b{display:block;font-weight:500;color:#b4b4b4;font-size:15px}
+.rv-who small{display:block;margin-top:2px}
+.rv-empty{color:#8b8b8b}
+@media (max-width:860px){.rv-grid{grid-template-columns:1fr}.rv-c{min-height:0}}
+
+/* first screen: the email form is one field; the Send button lives inside it on the right and shows up only while you fill it in */
+html body .intro .rsv-row{position:relative!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:0!important}
+html body .intro .rsv-row .rsv-in{flex:1 1 100%!important;min-width:0;width:100%}
+html body .intro .rsv-row #rsvBtn{position:absolute!important;right:4px;top:4px;bottom:4px;height:auto!important;width:auto!important;margin:0!important;padding-inline:18px!important;background:#0a0a0a!important;color:#fff!important;border-color:#0a0a0a!important;z-index:2;opacity:0;pointer-events:none;transition:opacity .2s}
+html body .intro .rsv-row.typing #rsvBtn{opacity:1;pointer-events:auto}
+html body .intro .rsv-row #rsvEmail{padding-left:20px!important;padding-right:20px!important}
+html body .intro .rsv-row.typing #rsvEmail{padding-right:var(--bw,120px)!important}
+html body .intro .rsv-row:not(.typing) .rsv-cta{right:0!important;left:0!important}
+@media (max-width:480px){#rsvMsg{letter-spacing:.04em;white-space:nowrap}}
+
+
 
 .devhead{flex-wrap:wrap}
 .vtabs{display:flex;gap:6px;width:100%;justify-content:flex-end}
@@ -992,8 +1032,8 @@ html body .intro #rsvEmail{text-align:center!important}
         </div>
         <p class="phrase" id="lPhr"><span class="pl0">Your time has started.</span> <span class="pl1"><u class="to-rsv" role="link" tabindex="0">Reserve your time</u><span>, and it will be counted forever<span class="pd">.</span></span></span> <span class="pl2">First art object owners will have the most seconds of all</span></p>
         <form class="rsv" id="rsvForm" novalidate>
-          <div class="rsv-row"><span class="rsv-in" id="rsvIn"><input type="email" id="rsvEmail" placeholder="your@email" autocomplete="email" aria-label="Reserve your start now: your email"><label class="rsv-cta" for="rsvEmail">Reserve your start now</label></span><button class="btn" type="submit" id="rsvBtn">Reserve</button></div>
-          <p class="rsv-msg mono" id="rsvMsg"></p>
+          <div class="rsv-row"><span class="rsv-in" id="rsvIn"><input type="email" id="rsvEmail" placeholder="your@email" autocomplete="email" aria-label="Be part of it: your email"><label class="rsv-cta" for="rsvEmail">Be part of it</label></span><button class="btn" type="submit" id="rsvBtn">Send</button></div>
+        <p class="rsv-msg mono" id="rsvMsg">Only daily draw winners can buy “First 1000”</p>
         </form>
                 </div>
         <div class="imodes" id="iModes"><div class="omodes" role="group" aria-label="Counting mode"><button type="button" data-m="now" aria-pressed="true">From now</button><button type="button" data-m="life" aria-pressed="false">From 0 to now</button><button type="button" data-m="back" aria-pressed="false">Hardcore backwards mode</button></div><p class="ohint" id="iHint"></p><div class="obsel" id="iBdate" hidden><select id="ibD" aria-label="Day"><option value="">Day</option></select><select id="ibM" aria-label="Month"><option value="">Month</option></select><select id="ibY" aria-label="Year"><option value="">Year</option></select></div></div>
@@ -1030,6 +1070,17 @@ html body .intro #rsvEmail{text-align:center!important}
   <div class="cw-t">
     <p>We invested our own money, time, soul, depression and nerves to release this product, because it is beautiful and it has to exist. Even if this product improves the lives of 100 people, it will mean our work was not for nothing.</p>
     <p>It was made because people spend their time as if it were endless. It would be good to leave something behind for your descendants for hundreds of years. We believe there are others just like us who would also like such a product.</p>
+    <p>It is a true relic: in 100 years it will show over 3 billion seconds. A painting with a soul, without a single drop of paint on the outside, but with the whole palette inside.</p>
+    <div class="fd">
+      <p class="fd-note"><b>Worth reading: it shows what Time Keeper really is</b></p>
+      <button type="button" class="tl-tg fd-tg" aria-expanded="false" aria-controls="fdBody">A letter from the founder</button>
+      <div class="fd-body" id="fdBody" hidden>
+        <p class="fd-ph">Letter text: why you started Time Keeper, what it means to you, what you want people to feel</p>
+        <p class="fd-ph">Second paragraph: a personal story or a moment that made you build it</p>
+        <p class="fd-ph">Third paragraph: what you hope owners will feel in 10, 50, 100 years</p>
+        <div class="fd-sign"><span class="fd-photo" aria-hidden="true"></span><span><b>Founder’s name</b><small class="cap">Founder, Time Keeper</small></span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1086,6 +1137,28 @@ html body .intro #rsvEmail{text-align:center!important}
 
 
 
+<section class="cw rv-sec" id="reviews">
+  <h2>What owners say</h2>
+  <div class="cw-t"><p class="rv-empty">Space for reviews: each card closes one doubt a buyer has</p></div>
+  <div class="cw-full rv-grid">
+      <figure class="rv-c">
+        <span class="rv-pain cap">Pain · to fill in</span>
+        <blockquote class="rv-q">Review text: what worried the person before and how Time Keeper solved it</blockquote>
+        <figcaption class="rv-who"><span class="rv-ph" aria-hidden="true"></span><span><b>Name</b><small class="cap">City · what they bought</small></span></figcaption>
+      </figure>
+      <figure class="rv-c">
+        <span class="rv-pain cap">Pain · to fill in</span>
+        <blockquote class="rv-q">Review text: what worried the person before and how Time Keeper solved it</blockquote>
+        <figcaption class="rv-who"><span class="rv-ph" aria-hidden="true"></span><span><b>Name</b><small class="cap">City · what they bought</small></span></figcaption>
+      </figure>
+      <figure class="rv-c">
+        <span class="rv-pain cap">Pain · to fill in</span>
+        <blockquote class="rv-q">Review text: what worried the person before and how Time Keeper solved it</blockquote>
+        <figcaption class="rv-who"><span class="rv-ph" aria-hidden="true"></span><span><b>Name</b><small class="cap">City · what they bought</small></span></figcaption>
+      </figure>
+  </div>
+</section>
+
 <section class="cw cw-dev" id="device">
   <h2>Choose your Time Keeper<span class="h2-sub">A product with no expiration date</span></h2>
   <div class="cw-t">
@@ -1112,7 +1185,8 @@ html body .intro #rsvEmail{text-align:center!important}
         <div class="eds" id="pEds" role="group" aria-label="Edition" hidden></div>
         <div class="p-acts"><button type="button" class="btn p-buy" id="pBuy">Buy</button><button type="button" class="btn p-add" id="pAdd">Add to cart</button><div class="btn p-add p-step" id="pStep" hidden><button type="button" id="pMi" aria-label="Remove one"><span class="pm"></span></button><output id="pQ" aria-live="polite">1</output><button type="button" id="pPl" aria-label="Add one"><span class="pm pl"></span></button></div></div>
         <p class="p-f1000">“First 1000” — the first and most valuable collection, noticed by the most perceptive</p>
-        <form class="res" id="pForm" novalidate hidden>
+        <p class="p-draw">There are so many of you that “First 1000” can be bought only by winners of a daily draw</p>
+        <form class="res" id="pForm" novalidate>
           <input type="email" id="pEmail" placeholder="your@email.com" autocomplete="email" aria-label="Email">
           <button class="btn" type="submit" id="pBtn">Reserve</button>
         </form>
@@ -1377,7 +1451,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
 
 <section class="splitsec outro" id="outro">
   <div class="stick">
-    <div class="under"><div class="oscene" id="oScene" aria-hidden="true"><img id="oImg" src="img/w/scene.webp" alt=""></div><div class="owin" id="oWin"><svg id="oDigits" viewBox="-12 -6.5 146 31" preserveAspectRatio="xMidYMid meet"></svg><span class="yours on-metal" id="oYours">Your time since start</span></div><div class="obd" id="oBd"><div class="omodes" role="group" aria-label="Counting mode"><button type="button" data-m="now" aria-pressed="true">From now</button><button type="button" data-m="life" aria-pressed="false">From 0 to now</button><button type="button" data-m="back" aria-pressed="false">Hardcore backwards mode</button></div><p class="ohint" id="oHint"></p><div class="obsel" id="oBdate" hidden><select id="obD" aria-label="Day"><option value="">Day</option></select><select id="obM" aria-label="Month"><option value="">Month</option></select><select id="obY" aria-label="Year"><option value="">Year</option></select></div></div><p class="ophrase" id="oPhrase">Time is the only irreplaceable resource</p><a class="oorder" id="oOrder" href="#device">Order “First 1000”</a></div>
+    <div class="under"><div class="oscene" id="oScene" aria-hidden="true"><img id="oImg" src="img/w/scene.webp" alt=""></div><div class="owin" id="oWin"><svg id="oDigits" viewBox="-12 -6.5 146 31" preserveAspectRatio="xMidYMid meet"></svg><span class="yours on-metal" id="oYours">Your time since start</span></div><div class="obd" id="oBd"><div class="omodes" role="group" aria-label="Counting mode"><button type="button" data-m="now" aria-pressed="true">From now</button><button type="button" data-m="life" aria-pressed="false">From 0 to now</button><button type="button" data-m="back" aria-pressed="false">Hardcore backwards mode</button></div><p class="ohint" id="oHint"></p><div class="obsel" id="oBdate" hidden><select id="obD" aria-label="Day"><option value="">Day</option></select><select id="obM" aria-label="Month"><option value="">Month</option></select><select id="obY" aria-label="Year"><option value="">Year</option></select></div></div><p class="ophrase" id="oPhrase">Time is the only irreplaceable resource</p><a class="oorder" id="oOrder" href="#device">Take part in the “First 1000” draw</a></div>
     <style>.outro-in{display:grid;gap:clamp(18px,3vw,34px);justify-items:center}.oclock{font-family:var(--f-display);font-weight:300;font-size:clamp(52px,10vw,160px);line-height:1;letter-spacing:-.03em;white-space:nowrap}</style>
     <div class="tk-dim" id="oDim"></div><div class="half l" id="oL"><span class="cap mono">WHY TF NOT startup-studio</span><a class="totop mono" href="#top">Back to top</a><span class="name" id="oNameL">Time</span><span class="foot mono">© 2026 Time</span></div>
     <div class="half r" id="oR"><span class="cap mono">WHY TF NOT startup-studio</span><span class="name">Time</span><span class="foot mono">© 2026 Time</span></div>
@@ -1845,7 +1919,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     $('dThumbs').hidden=f.imgs.length<2;
     setDImg(0);
     $('pName').textContent=f.k; $('pPrice').innerHTML=PR(f.p); $('pText').innerHTML=f.t.replace(/\.$/,''); $('pText').hidden=!f.t; pTextFit(); $('pDevN').hidden=true; $('pExtra').innerHTML=f.extra||''; $('pExtra').hidden=!f.extra;
-    $('pBtn').textContent='Reserve the '+f.k.toLowerCase(); $('pBuy').textContent=(f.dev?'Pre-order the ':'Buy the ')+f.k.toLowerCase(); $('pOk').hidden=true; drawEds(); drawNote(); if(window._syncAdd) window._syncAdd();
+    $('pBtn').textContent='Take part'; $('pBuy').textContent=(f.dev?'Pre-order the ':'Buy the ')+f.k.toLowerCase(); $('pOk').hidden=true; drawEds(); drawNote(); if(window._syncAdd) window._syncAdd();
     const vt=$('vtabs'); vt.hidden=!f.vars;
     if(window.XV) XV.tab(f.k);
     if(f.vars){ vt.innerHTML=f.vars.map((v,j)=>'<button type="button" class="vtab mono" aria-pressed="'+(j===(f.vi||0))+'">'+v.n+'</button>').join(''); [...vt.children].forEach((b,j)=>b.onclick=()=>setVar(j)); setVar(f.vi||0); return }
@@ -1892,25 +1966,25 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
 
   // "Reserve your start now" sits inside the email field; on click it gives way to the email hint
   (()=>{ const w=$('rsvIn'), i=$('rsvEmail'); if(!w||!i) return;
-    /* first screen: the field simply shows your@email (no text over it) */ const upd=()=>{ w.classList.add('on'); if(!i.classList.contains('sent') && !i.classList.contains('bad')) i.placeholder='your@email' };
+    /* first screen: one field, no separate button. Empty it reads “Be part of it”; once you tap it and type, it shows your@email and a Send button inside it, on the right */ const upd=()=>{ const on=document.activeElement===i||!!i.value.trim()||i.classList.contains('sent'); w.classList.toggle('on',on); const rw=w.closest('.rsv-row'); if(rw) rw.classList.toggle('typing',on); if(!i.classList.contains('sent') && !i.classList.contains('bad')) i.placeholder=on?'your@email':'' };
     ['focus','blur','input'].forEach(e=>i.addEventListener(e,upd)); new MutationObserver(upd).observe(i,{attributes:true,attributeFilter:['class']}); upd() })();
   if($('rsvForm')) $('rsvForm').addEventListener('submit',async e=>{
     e.preventDefault(); const inp=$('rsvEmail'), v=inp.value.trim();
     if(!okEmail(v)){ inp.classList.add('bad'); inp.value=''; inp.placeholder='Enter a valid email'; inp.focus(); return }
-    inp.classList.remove('bad'); $('rsvBtn').disabled=true; $('rsvBtn').textContent='Reserving…';
-    const r=await reserve(v,'');
-    $('rsvBtn').disabled=false; $('rsvBtn').textContent='Reserved'; sentTo(inp);
+    inp.classList.remove('bad'); $('rsvBtn').disabled=true; $('rsvBtn').textContent='Sending…';
+    const r=await reserve(v,'Daily draw · First 1000');
+    $('rsvBtn').disabled=false; $('rsvBtn').textContent='You’re in'; sentTo(inp);
     $('rsvMsg').classList.add('ok');
-    $('rsvMsg').textContent='';
+    $('rsvMsg').textContent='Each day we pick who can buy; if it’s you, the link comes to your email';
   });
   $('pForm').addEventListener('submit',async e=>{
     e.preventDefault(); const inp=$('pEmail'), v=inp.value.trim();
     if(!okEmail(v)){ inp.classList.add('bad'); inp.focus(); return }
     inp.classList.remove('bad');
     const D=P[dev], f=[D.k].concat(D.vars?[D.vars[D.vi||0].n]:[]).concat([EDS[dev][D.ed||0]]).join(' · ');
-    const r=await reserve(v,f); sentTo(inp);
+    const r=await reserve(v,'Daily draw · '+f); sentTo(inp);
     const held=()=>{ const left=Math.max(0,Math.round(tkStart/1000+1e7-Date.now()/1000)); return left.toLocaleString('en-US') };
-    const msg=()=>{ $('pOk').textContent='Reserved: '+f+'. Your moment: '+startStr()+'. It is held for '+held()+' more seconds. A message is on its way to your email' };
+    const msg=()=>{ $('pOk').textContent='You’re in. Each day we pick who can buy; if it’s you, the link comes to your email' };
     msg(); $('pOk').hidden=false; clearInterval(window._holdT); window._holdT=setInterval(()=>{ if($('pOk').hidden){ clearInterval(window._holdT); return } msg() },1000);
   });
 
@@ -2466,7 +2540,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   let locked=false;
   const lockKeys=[' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'];
   addEventListener('wheel',e=>{ if(locked&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
-  addEventListener('touchmove',e=>{ if(locked&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
+  addEventListener('touchmove',e=>{ if(locked&&e.cancelable&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
   const isField=t=>t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||''));
   addEventListener('keydown',e=>{ if(locked&&lockKeys.includes(e.key)&&!isField(e.target)) e.preventDefault() });
   function jumpTo(y){ if(lenis) lenis.scrollTo(y,{immediate:true,force:true}); else window.scrollTo(0,y) }
@@ -3493,4 +3567,6 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
 @media (max-width:860px){.oorder{padding:0 20px;font-size:11px;letter-spacing:.08em}}
 </style>
 
+<script>/* founder's letter: the button opens and hides it */(function(){var b=document.querySelector('.fd-tg'),w=document.getElementById('fdBody');if(!b||!w)return;var TX=['A letter from the founder','Hide the letter'];b.addEventListener('click',function(){var o=w.hidden;w.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=TX[o?1:0]})})()</script>
+<script>/* safety: a scene transition flag never stays on by mistake. If it is on but the page has not moved for 2.5 s, it is switched off so the page always keeps scrolling */(function(){var y=-1,t=0;setInterval(function(){var n=Date.now();if(window._navJump){if(Math.abs(scrollY-y)>0.5){y=scrollY;t=n}else if(n-t>2500){window._navJump=false;t=n}}else{y=scrollY;t=n}},250)})()</script>
 <style>.tk-cons{margin:0;font:400 11px/1.4 'Hanken Grotesk',sans-serif;color:#8b8b8b;text-align:center}.tk-cons a{color:inherit;text-decoration:underline}.tk-cons-float{position:absolute;left:0;right:0;top:calc(100% + 6px);opacity:0;pointer-events:none;transition:opacity .2s}.tk-cons-float.on{opacity:1;pointer-events:auto}.intro .tk-cons-float{color:rgba(255,255,255,.6)}</style><script>(function(){var T="By submitting, you agree to our <a href=\"privacy.html\" target=\"_blank\">privacy policy</a>";['rsvForm','pForm','tlForm','llReg'].forEach(function(id){var f=document.getElementById(id);if(!f)return;if(getComputedStyle(f).position==='static')f.style.position='relative';var p=document.createElement('p');p.className='tk-cons tk-cons-float';p.innerHTML=T;f.appendChild(p);f.addEventListener('focusin',function(){p.classList.add('on')})})})();</script></body></html>

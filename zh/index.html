@@ -396,7 +396,7 @@ em{font-style:italic;font-weight:300}
 .tyt{position:absolute;inset:0;z-index:2;background:var(--black);color:var(--white);display:grid;place-items:center;padding-inline:20px}
 .tyt p{font-family:var(--f-display);font-weight:300;font-size:clamp(38px,6.5vw,104px);letter-spacing:-.02em;line-height:1}
 .tyt em{font-weight:300}
-/* take your time: Geist, upright */.tyt p,.tyt em{font-family:'Geist',var(--f-display)}.tyt em{font-style:normal}
+
 
 .devhead{flex-wrap:wrap}
 .vtabs{display:flex;gap:6px;width:100%;justify-content:flex-end}
@@ -1030,6 +1030,7 @@ html body .intro #rsvEmail{text-align:center!important}
   <div class="cw-t">
     <p>为了做出这件作品，我们投入了自己的钱、时间、灵魂，还有抑郁和焦虑，因为它很美，它就应该存在。哪怕它只让 100 个人的生活变得更好，我们的努力也没有白费。</p>
     <p>之所以做它，是因为人们总把时间当作无穷无尽。能给后代留下一些东西，留存几百年，是件好事。我们相信，一定还有和我们一样的人，也想要这样一件作品。</p>
+    <p>这是一件真正的传家宝：100 年后，它将显示超过 30 亿秒。一幅有灵魂的画，外面没有一滴颜料，里面却有整个调色板。</p>
   </div>
 </section>
 
@@ -2467,7 +2468,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   let locked=false;
   const lockKeys=[' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'];
   addEventListener('wheel',e=>{ if(locked&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
-  addEventListener('touchmove',e=>{ if(locked&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
+  addEventListener('touchmove',e=>{ if(locked&&e.cancelable&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
   const isField=t=>t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||''));
   addEventListener('keydown',e=>{ if(locked&&lockKeys.includes(e.key)&&!isField(e.target)) e.preventDefault() });
   function jumpTo(y){ if(lenis) lenis.scrollTo(y,{immediate:true,force:true}); else window.scrollTo(0,y) }
@@ -3499,4 +3500,4 @@ html body .intro #lTag .jw,html body .intro #lPhr .jw{white-space:normal!importa
 body{line-break:strict;word-break:normal;overflow-wrap:anywhere}
 html body .intro .launch:not(.ref) #lTag .tl1::after{content:'。'!important}
 .mono,.u-n,.ll-ys,.cap,.yours,.btn{letter-spacing:.06em!important}
-</style><style>.tk-cons{margin:0;font:400 11px/1.4 'Hanken Grotesk',sans-serif;color:#8b8b8b;text-align:center}.tk-cons a{color:inherit;text-decoration:underline}.tk-cons-float{position:absolute;left:0;right:0;top:calc(100% + 6px);opacity:0;pointer-events:none;transition:opacity .2s}.tk-cons-float.on{opacity:1;pointer-events:auto}.intro .tk-cons-float{color:rgba(255,255,255,.6)}</style><script>(function(){var T="提交即表示你同意我们的<a href=\"/privacy.html\" target=\"_blank\">隐私政策</a>";['rsvForm','pForm','tlForm','llReg'].forEach(function(id){var f=document.getElementById(id);if(!f)return;if(getComputedStyle(f).position==='static')f.style.position='relative';var p=document.createElement('p');p.className='tk-cons tk-cons-float';p.innerHTML=T;f.appendChild(p);f.addEventListener('focusin',function(){p.classList.add('on')})})})();</script></body></html>
+</style><script>/* safety: a scene transition flag never stays on by mistake. If it is on but the page has not moved for 2.5 s, it is switched off so the page always keeps scrolling */(function(){var y=-1,t=0;setInterval(function(){var n=Date.now();if(window._navJump){if(Math.abs(scrollY-y)>0.5){y=scrollY;t=n}else if(n-t>2500){window._navJump=false;t=n}}else{y=scrollY;t=n}},250)})()</script><style>.tk-cons{margin:0;font:400 11px/1.4 'Hanken Grotesk',sans-serif;color:#8b8b8b;text-align:center}.tk-cons a{color:inherit;text-decoration:underline}.tk-cons-float{position:absolute;left:0;right:0;top:calc(100% + 6px);opacity:0;pointer-events:none;transition:opacity .2s}.tk-cons-float.on{opacity:1;pointer-events:auto}.intro .tk-cons-float{color:rgba(255,255,255,.6)}</style><script>(function(){var T="提交即表示你同意我们的<a href=\"/privacy.html\" target=\"_blank\">隐私政策</a>";['rsvForm','pForm','tlForm','llReg'].forEach(function(id){var f=document.getElementById(id);if(!f)return;if(getComputedStyle(f).position==='static')f.style.position='relative';var p=document.createElement('p');p.className='tk-cons tk-cons-float';p.innerHTML=T;f.appendChild(p);f.addEventListener('focusin',function(){p.classList.add('on')})})})();</script></body></html>

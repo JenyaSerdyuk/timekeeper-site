@@ -396,7 +396,7 @@ em{font-style:italic;font-weight:300}
 .tyt{position:absolute;inset:0;z-index:2;background:var(--black);color:var(--white);display:grid;place-items:center;padding-inline:20px}
 .tyt p{font-family:var(--f-display);font-weight:300;font-size:clamp(38px,6.5vw,104px);letter-spacing:-.02em;line-height:1}
 .tyt em{font-weight:300}
-/* take your time: Geist, upright */.tyt p,.tyt em{font-family:'Geist',var(--f-display)}.tyt em{font-style:normal}
+
 
 .devhead{flex-wrap:wrap}
 .vtabs{display:flex;gap:6px;width:100%;justify-content:flex-end}
@@ -1030,6 +1030,7 @@ html body .intro #rsvEmail{text-align:center!important}
   <div class="cw-t">
     <p>이 제품을 세상에 내놓기 위해 저희의 돈, 시간, 영혼, 우울과 신경을 쏟아부었어요. 아름답고, 존재해야 하는 제품이니까요. 단 100명의 삶만 나아진다 해도 저희의 노력은 헛되지 않은 거예요.</p>
     <p>사람들은 시간이 끝없는 것처럼 써요. 그래서 만들었어요. 후손에게 수백 년 동안 남길 무언가가 있다면 좋겠다고 생각했어요. 저희와 같은 마음으로 이런 제품을 원하는 분들이 분명 있다고 믿어요.</p>
+    <p>이것은 진정한 가보입니다. 100년 후에는 30억 초 이상을 보여 줍니다. 영혼이 담긴 그림, 겉에는 물감 한 방울도 없지만 안에는 팔레트 전체가 담겨 있습니다.</p>
   </div>
 </section>
 
@@ -2467,7 +2468,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   let locked=false;
   const lockKeys=[' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'];
   addEventListener('wheel',e=>{ if(locked&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
-  addEventListener('touchmove',e=>{ if(locked&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
+  addEventListener('touchmove',e=>{ if(locked&&e.cancelable&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
   const isField=t=>t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||''));
   addEventListener('keydown',e=>{ if(locked&&lockKeys.includes(e.key)&&!isField(e.target)) e.preventDefault() });
   function jumpTo(y){ if(lenis) lenis.scrollTo(y,{immediate:true,force:true}); else window.scrollTo(0,y) }
@@ -3498,4 +3499,4 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
 html body .intro .launch:not(.ref) #lTag .tl1::after{content:'.'!important}
 body{word-break:keep-all;line-break:strict}
 .mono,.u-n,.ll-ys,.cap,.yours,.btn{letter-spacing:.06em!important}
-</style><style>.tk-cons{margin:0;font:400 11px/1.4 'Hanken Grotesk',sans-serif;color:#8b8b8b;text-align:center}.tk-cons a{color:inherit;text-decoration:underline}.tk-cons-float{position:absolute;left:0;right:0;top:calc(100% + 6px);opacity:0;pointer-events:none;transition:opacity .2s}.tk-cons-float.on{opacity:1;pointer-events:auto}.intro .tk-cons-float{color:rgba(255,255,255,.6)}</style><script>(function(){var T="제출하면 <a href=\"/privacy.html\" target=\"_blank\">개인정보 처리방침</a>에 동의하는 것으로 간주돼요.";['rsvForm','pForm','tlForm','llReg'].forEach(function(id){var f=document.getElementById(id);if(!f)return;if(getComputedStyle(f).position==='static')f.style.position='relative';var p=document.createElement('p');p.className='tk-cons tk-cons-float';p.innerHTML=T;f.appendChild(p);f.addEventListener('focusin',function(){p.classList.add('on')})})})();</script></body></html>
+</style><script>/* safety: a scene transition flag never stays on by mistake. If it is on but the page has not moved for 2.5 s, it is switched off so the page always keeps scrolling */(function(){var y=-1,t=0;setInterval(function(){var n=Date.now();if(window._navJump){if(Math.abs(scrollY-y)>0.5){y=scrollY;t=n}else if(n-t>2500){window._navJump=false;t=n}}else{y=scrollY;t=n}},250)})()</script><style>.tk-cons{margin:0;font:400 11px/1.4 'Hanken Grotesk',sans-serif;color:#8b8b8b;text-align:center}.tk-cons a{color:inherit;text-decoration:underline}.tk-cons-float{position:absolute;left:0;right:0;top:calc(100% + 6px);opacity:0;pointer-events:none;transition:opacity .2s}.tk-cons-float.on{opacity:1;pointer-events:auto}.intro .tk-cons-float{color:rgba(255,255,255,.6)}</style><script>(function(){var T="제출하면 <a href=\"/privacy.html\" target=\"_blank\">개인정보 처리방침</a>에 동의하는 것으로 간주돼요.";['rsvForm','pForm','tlForm','llReg'].forEach(function(id){var f=document.getElementById(id);if(!f)return;if(getComputedStyle(f).position==='static')f.style.position='relative';var p=document.createElement('p');p.className='tk-cons tk-cons-float';p.innerHTML=T;f.appendChild(p);f.addEventListener('focusin',function(){p.classList.add('on')})})})();</script></body></html>

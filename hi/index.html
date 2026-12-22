@@ -396,7 +396,7 @@ em{font-style:italic;font-weight:300}
 .tyt{position:absolute;inset:0;z-index:2;background:var(--black);color:var(--white);display:grid;place-items:center;padding-inline:20px}
 .tyt p{font-family:var(--f-display);font-weight:300;font-size:clamp(38px,6.5vw,104px);letter-spacing:-.02em;line-height:1}
 .tyt em{font-weight:300}
-/* take your time: Geist, upright */.tyt p,.tyt em{font-family:'Geist',var(--f-display)}.tyt em{font-style:normal}
+
 
 .devhead{flex-wrap:wrap}
 .vtabs{display:flex;gap:6px;width:100%;justify-content:flex-end}
@@ -1030,6 +1030,7 @@ html body .intro #rsvEmail{text-align:center!important}
   <div class="cw-t">
     <p>इस प्रोडक्ट को लाने में हमने अपना पैसा, समय, रूह, डिप्रेशन और नसें, सब कुछ लगा दिया, क्योंकि यह खूबसूरत है और इसे होना ही चाहिए। अगर यह प्रोडक्ट 100 लोगों की ज़िंदगी भी बेहतर बना दे, तो हमारी मेहनत बेकार नहीं गई।</p>
     <p>यह इसलिए बना, क्योंकि लोग अपना समय ऐसे खर्च करते हैं जैसे वह कभी खत्म नहीं होगा। अच्छा हो कि आप अपनी आने वाली पीढ़ियों के लिए सैकड़ों साल तक कुछ छोड़ जाएं। हमें यकीन है कि हमारे जैसे और लोग भी हैं, जिन्हें ऐसा प्रोडक्ट चाहिए।</p>
+    <p>यह एक सच्ची धरोहर है: 100 साल में यह 3 अरब से ज़्यादा सेकंड दिखाएगा। आत्मा वाली एक पेंटिंग, जिसके बाहर रंग की एक भी बूँद नहीं, पर अंदर पूरा पैलेट है।</p>
   </div>
 </section>
 
@@ -2467,7 +2468,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   let locked=false;
   const lockKeys=[' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'];
   addEventListener('wheel',e=>{ if(locked&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
-  addEventListener('touchmove',e=>{ if(locked&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
+  addEventListener('touchmove',e=>{ if(locked&&e.cancelable&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
   const isField=t=>t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||''));
   addEventListener('keydown',e=>{ if(locked&&lockKeys.includes(e.key)&&!isField(e.target)) e.preventDefault() });
   function jumpTo(y){ if(lenis) lenis.scrollTo(y,{immediate:true,force:true}); else window.scrollTo(0,y) }
@@ -3496,4 +3497,4 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
 <style>
 /* language: hi */
 html body .intro .launch:not(.ref) #lTag .tl1::after{content:'।'!important}
-</style><style>.tk-cons{margin:0;font:400 11px/1.4 'Hanken Grotesk',sans-serif;color:#8b8b8b;text-align:center}.tk-cons a{color:inherit;text-decoration:underline}.tk-cons-float{position:absolute;left:0;right:0;top:calc(100% + 6px);opacity:0;pointer-events:none;transition:opacity .2s}.tk-cons-float.on{opacity:1;pointer-events:auto}.intro .tk-cons-float{color:rgba(255,255,255,.6)}</style><script>(function(){var T="भेजकर आप हमारी <a href=\"/privacy.html\" target=\"_blank\">प्राइवेसी पॉलिसी</a> से सहमत होते हैं";['rsvForm','pForm','tlForm','llReg'].forEach(function(id){var f=document.getElementById(id);if(!f)return;if(getComputedStyle(f).position==='static')f.style.position='relative';var p=document.createElement('p');p.className='tk-cons tk-cons-float';p.innerHTML=T;f.appendChild(p);f.addEventListener('focusin',function(){p.classList.add('on')})})})();</script></body></html>
+</style><script>/* safety: a scene transition flag never stays on by mistake. If it is on but the page has not moved for 2.5 s, it is switched off so the page always keeps scrolling */(function(){var y=-1,t=0;setInterval(function(){var n=Date.now();if(window._navJump){if(Math.abs(scrollY-y)>0.5){y=scrollY;t=n}else if(n-t>2500){window._navJump=false;t=n}}else{y=scrollY;t=n}},250)})()</script><style>.tk-cons{margin:0;font:400 11px/1.4 'Hanken Grotesk',sans-serif;color:#8b8b8b;text-align:center}.tk-cons a{color:inherit;text-decoration:underline}.tk-cons-float{position:absolute;left:0;right:0;top:calc(100% + 6px);opacity:0;pointer-events:none;transition:opacity .2s}.tk-cons-float.on{opacity:1;pointer-events:auto}.intro .tk-cons-float{color:rgba(255,255,255,.6)}</style><script>(function(){var T="भेजकर आप हमारी <a href=\"/privacy.html\" target=\"_blank\">प्राइवेसी पॉलिसी</a> से सहमत होते हैं";['rsvForm','pForm','tlForm','llReg'].forEach(function(id){var f=document.getElementById(id);if(!f)return;if(getComputedStyle(f).position==='static')f.style.position='relative';var p=document.createElement('p');p.className='tk-cons tk-cons-float';p.innerHTML=T;f.appendChild(p);f.addEventListener('focusin',function(){p.classList.add('on')})})})();</script></body></html>

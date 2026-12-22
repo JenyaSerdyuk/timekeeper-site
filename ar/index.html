@@ -396,7 +396,7 @@ em{font-style:italic;font-weight:300}
 .tyt{position:absolute;inset:0;z-index:2;background:var(--black);color:var(--white);display:grid;place-items:center;padding-inline:20px}
 .tyt p{font-family:var(--f-display);font-weight:300;font-size:clamp(38px,6.5vw,104px);letter-spacing:-.02em;line-height:1}
 .tyt em{font-weight:300}
-/* take your time: Geist, upright */.tyt p,.tyt em{font-family:'Geist',var(--f-display)}.tyt em{font-style:normal}
+
 
 .devhead{flex-wrap:wrap}
 .vtabs{display:flex;gap:6px;width:100%;justify-content:flex-end}
@@ -1030,6 +1030,7 @@ html body .intro #rsvEmail{text-align:center!important}
   <div class="cw-t">
     <p>استثمرنا أموالنا ووقتنا وروحنا واكتئابنا وأعصابنا لنطلق هذا المنتج، لأنه جميل ويجب أن يوجد. حتى لو حسّن حياة 100 شخص فقط، فهذا يعني أن عملنا لم يذهب سدى.</p>
     <p>صُنع لأن الناس ينفقون وقتهم كأنه لا ينتهي. وجميل أن تترك شيئًا لأحفادك يبقى مئات السنين. نؤمن أن هناك آخرين مثلنا تمامًا يرغبون في منتج كهذا.</p>
+    <p>إنها إرث حقيقي: بعد 100 عام ستعرض أكثر من 3 مليارات ثانية. لوحة لها روح، بلا قطرة طلاء واحدة من الخارج، لكن بكل لوحة الألوان في الداخل.</p>
   </div>
 </section>
 
@@ -2467,7 +2468,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   let locked=false;
   const lockKeys=[' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'];
   addEventListener('wheel',e=>{ if(locked&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
-  addEventListener('touchmove',e=>{ if(locked&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
+  addEventListener('touchmove',e=>{ if(locked&&e.cancelable&&!(e.target.closest&&e.target.closest('.co'))) e.preventDefault() },{passive:false});
   const isField=t=>t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||''));
   addEventListener('keydown',e=>{ if(locked&&lockKeys.includes(e.key)&&!isField(e.target)) e.preventDefault() });
   function jumpTo(y){ if(lenis) lenis.scrollTo(y,{immediate:true,force:true}); else window.scrollTo(0,y) }
@@ -3499,4 +3500,4 @@ html body .intro .launch:not(.ref) #lTag .tl1::after{content:'.'!important}
 :is(p,h1,h2,h3,h4,li,label,figcaption,.cw-t,.u,.dbuy,.ophrase,.qpop,.co,.ll-box,.ll-ed,.tl-res,.h2-sub,input,textarea,select){direction:rtl}
 html body .cw-t p,html body .u p,html body .cw-dev .dbuy p{text-align:justify;text-align-last:right}
 .mono,.btn,.ll-ys,.u-n{letter-spacing:0!important}
-</style><style>.tk-cons{margin:0;font:400 11px/1.4 'Hanken Grotesk',sans-serif;color:#8b8b8b;text-align:center}.tk-cons a{color:inherit;text-decoration:underline}.tk-cons-float{position:absolute;left:0;right:0;top:calc(100% + 6px);opacity:0;pointer-events:none;transition:opacity .2s}.tk-cons-float.on{opacity:1;pointer-events:auto}.intro .tk-cons-float{color:rgba(255,255,255,.6)}</style><script>(function(){var T="بالإرسال، أنت توافق على <a href=\"/privacy.html\" target=\"_blank\">سياسة الخصوصية</a>";['rsvForm','pForm','tlForm','llReg'].forEach(function(id){var f=document.getElementById(id);if(!f)return;if(getComputedStyle(f).position==='static')f.style.position='relative';var p=document.createElement('p');p.className='tk-cons tk-cons-float';p.innerHTML=T;f.appendChild(p);f.addEventListener('focusin',function(){p.classList.add('on')})})})();</script></body></html>
+</style><script>/* safety: a scene transition flag never stays on by mistake. If it is on but the page has not moved for 2.5 s, it is switched off so the page always keeps scrolling */(function(){var y=-1,t=0;setInterval(function(){var n=Date.now();if(window._navJump){if(Math.abs(scrollY-y)>0.5){y=scrollY;t=n}else if(n-t>2500){window._navJump=false;t=n}}else{y=scrollY;t=n}},250)})()</script><style>.tk-cons{margin:0;font:400 11px/1.4 'Hanken Grotesk',sans-serif;color:#8b8b8b;text-align:center}.tk-cons a{color:inherit;text-decoration:underline}.tk-cons-float{position:absolute;left:0;right:0;top:calc(100% + 6px);opacity:0;pointer-events:none;transition:opacity .2s}.tk-cons-float.on{opacity:1;pointer-events:auto}.intro .tk-cons-float{color:rgba(255,255,255,.6)}</style><script>(function(){var T="بالإرسال، أنت توافق على <a href=\"/privacy.html\" target=\"_blank\">سياسة الخصوصية</a>";['rsvForm','pForm','tlForm','llReg'].forEach(function(id){var f=document.getElementById(id);if(!f)return;if(getComputedStyle(f).position==='static')f.style.position='relative';var p=document.createElement('p');p.className='tk-cons tk-cons-float';p.innerHTML=T;f.appendChild(p);f.addEventListener('focusin',function(){p.classList.add('on')})})})();</script></body></html>

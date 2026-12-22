@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: POST /api/requests
 // Stores a draw sign-up ("reservation") or a pre-order ("order") and answers with a receipt {saved:true,id}.
 // The receipt means "stored", never "paid". Order totals are computed here from the catalog, never taken from the browser.
-// Bindings: LEADS (D1, schema db/requests.sql), optional LIMITER (rate limit), optional FORWARD_URL (mirror, off by default).
+// Bindings: LEADS (D1, schema db/requests.sql) and LIMITER (rate limit). Nothing is ever sent to any other address.
 import {CATALOG,LIMITS} from './catalog.js';
 
 const MAX_BODY=32768;
@@ -11,7 +11,7 @@ const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const str=(x,max,need)=>{ if(x==null||x==='') return need?null:''; if(typeof x!=='string') return null; const t=x.trim().replace(/\s+/g,' '); if(need&&!t) return null; return t.length<=max?t:null };
 const mail=x=>{ const t=str(x,254,true); return t&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t)?t.toLowerCase():null };
 
-// Returns a normalized request or null. Nothing that fails here is ever stored or forwarded.
+// Returns a normalized request or null. Nothing that fails here is ever stored.
 export function normalize(p){
  if(!isObj(p)||p.website) return null;
  if(p.type==='reservation'){
@@ -45,7 +45,7 @@ export function normalize(p){
 
 async function sha256(text){ const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('') }
 
-export async function onRequestPost({request,env,waitUntil}){
+export async function onRequestPost({request,env}){
  const origin=request.headers.get('Origin');
  if(!origin||new URL(request.url).origin!==origin) return reply(403);
  if((request.headers.get('content-type')||'').split(';')[0].trim().toLowerCase()!=='application/json') return reply(415);
@@ -70,19 +70,7 @@ export async function onRequestPost({request,env,waitUntil}){
    const existing=await env.LEADS.prepare('SELECT body_hash FROM requests WHERE id=?').bind(id).first();
    if(!existing) return reply(503);
    if(existing.body_hash!==hash) return reply(409);
-  }else if(env.FORWARD_URL&&waitUntil){
-   waitUntil(mirror(env,id,n).catch(()=>console.warn('mirror not confirmed')));
   }
   return reply(200,{saved:true,id,...(n.type==='order'?{total:n.order.total}:{})});
  }catch{ console.error('request not stored'); return reply(503) }
-}
-
-// Optional copy to another inbox. Flat fields only, so nothing turns into [object Object].
-async function mirror(env,id,n){
- const target=new URL(env.FORWARD_URL); if(target.protocol!=='https:') return;
- const row={id,type:n.type,email:n.email,lang:n.lang,at:new Date().toISOString()};
- if(n.type==='reservation') Object.assign(row,{format:n.format,start:n.start??''});
- else Object.assign(row,{name:n.order.name,items:n.order.items.map(l=>l.product+(l.variant?' '+l.variant:'')+' × '+l.qty).join(', '),total_usd:n.order.total,gift:n.order.gift?'yes':'no',country:n.order.country,chat:n.order.chat,comment:n.order.comment});
- const r=await fetch(target,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(row),signal:AbortSignal.timeout(9000)});
- if(r.ok) await env.LEADS.prepare('UPDATE requests SET mirror_http_ok=1 WHERE id=?').bind(id).run();
 }

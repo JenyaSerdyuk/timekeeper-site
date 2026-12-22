@@ -8,8 +8,12 @@ def cut(s,start):
     raise SystemExit('unclosed '+start)
 def drafts(s):
     # reviews and the founder's letter stay in the prototype until the real text is there: the site never shows "to fill in"
-    if 'to fill in' in s: s=cut(s,'<section class="cw rv-sec" id="reviews">')
-    if 'class="fd-ph"' in s: s=cut(s,'<div class="fd">')
+    if 'Pain · to fill in' in s: s=cut(s,'<section class="cw rv-sec" id="reviews">')
+    # anything marked data-draft waits for the owner's facts or approval
+    while True:
+        m=re.search(r'<\w+[^>]*\sdata-draft(?=[\s>])[^>]*>',s)
+        if not m: break
+        s=cut(s,m.group(0))
     return s
 def tools_out(s):
     # the owner's layout and text editors belong to the prototype; on the site anyone could open them with ?edit
@@ -28,8 +32,7 @@ def build(proto,live):
     s=re.sub(r'<link rel="preconnect"[^>]*>\n?','',s)
     s=re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com[^"]*">','<link rel="stylesheet" href="fonts/fonts.css">',s)
     s=s.replace('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js','js/lenis.min.js')
-    # requests go to the site's own verified endpoint (functions/api/requests.js); the old fire-and-forget address is not used by the page
-    s=re.sub(r'<script>window\.TK_LEADS="[^"]*"</script>','<script>window.TK_API="/api/requests"</script>',s)
+    # requests go to the site's own verified endpoint (functions/api/requests.js); no other address is allowed in the page
     if 'window.TK_API=' not in s: s=s.replace('</head>','<script>window.TK_API="/api/requests"</script></head>',1)
     # on the site there is no local fallback: not stored on the server = not sent
     s=s.replace("return 'local'","return false")
@@ -42,4 +45,5 @@ def build(proto,live):
 if __name__=='__main__':
     p,l,o=sys.argv[1:4]
     r=build(open(p,encoding='utf-8').read(),open(l,encoding='utf-8').read())
+    if re.search(r'yandex|TK_LEADS',r,re.I): raise SystemExit('a foreign request address is in the page')
     open(o,'w',encoding='utf-8').write(r)

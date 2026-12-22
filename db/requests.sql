@@ -6,7 +6,6 @@ CREATE TABLE IF NOT EXISTS requests(
  body_hash TEXT NOT NULL,
  payload TEXT NOT NULL,
  total_usd INTEGER,
- created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
- mirror_http_ok INTEGER NOT NULL DEFAULT 0
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS recent_requests ON requests(created_at DESC);

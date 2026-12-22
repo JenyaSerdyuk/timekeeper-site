@@ -24,9 +24,9 @@ ok   /mini/ computer 1440: the answer is lost, the visitor repeats: still one ro
 ok   /mini/ computer 1440: no network: no success, the cart stays
 ok   /mini/ computer 1440: too many requests: 429, no success, no row, the cart stays
 ok   /mini/ computer 1440: no page errors
-rows: 36
-receipt / iPhone 13 e68d7083-aaf8-4781-8221-6030c9b5fe66
-receipt / computer 1440 0e42b331-1ab7-4816-90b9-5b140fd5b344
-receipt /mini/ iPhone 13 2a7cbcc7-4dc2-4305-8f09-9cb8f92b1202
-receipt /mini/ computer 1440 211e10fd-4381-4135-a18a-9390abc08886
+rows: 14
+receipt / iPhone 13 70a9e685-1d58-4bb5-b215-37435f573b21
+receipt / computer 1440 c5fc1186-0023-4f2d-84f2-60cc7ef54224
+receipt /mini/ iPhone 13 82f5e19c-c562-4bf5-a03a-65e095a5f5bb
+receipt /mini/ computer 1440 959461fb-727d-4377-a917-1a9de08075df
 PASS stand http://localhost:8790

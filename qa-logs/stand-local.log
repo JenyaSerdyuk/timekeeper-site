@@ -1,0 +1,32 @@
+ok   / iPhone 13: one order = one row, total from the server, saved=true, the same id
+ok   / iPhone 13: an unknown product and a made-up price are refused or ignored
+ok   / iPhone 13: the answer is lost, the visitor repeats: still one row
+ok   / iPhone 13: no network: no success, the cart stays
+ok   / iPhone 13: the first form (draw) = one row
+ok   / iPhone 13: too many requests: 429, no success, no row, the cart stays
+ok   / iPhone 13: no page errors
+ok   / computer 1440: one order = one row, total from the server, saved=true, the same id
+ok   / computer 1440: an unknown product and a made-up price are refused or ignored
+ok   / computer 1440: the answer is lost, the visitor repeats: still one row
+ok   / computer 1440: no network: no success, the cart stays
+ok   / computer 1440: the first form (draw) = one row
+ok   / computer 1440: too many requests: 429, no success, no row, the cart stays
+ok   / computer 1440: no page errors
+ok   /mini/ iPhone 13: one order = one row, total from the server, saved=true, the same id
+ok   /mini/ iPhone 13: an unknown product and a made-up price are refused or ignored
+ok   /mini/ iPhone 13: the answer is lost, the visitor repeats: still one row
+ok   /mini/ iPhone 13: no network: no success, the cart stays
+ok   /mini/ iPhone 13: too many requests: 429, no success, no row, the cart stays
+ok   /mini/ iPhone 13: no page errors
+ok   /mini/ computer 1440: one order = one row, total from the server, saved=true, the same id
+ok   /mini/ computer 1440: an unknown product and a made-up price are refused or ignored
+ok   /mini/ computer 1440: the answer is lost, the visitor repeats: still one row
+ok   /mini/ computer 1440: no network: no success, the cart stays
+ok   /mini/ computer 1440: too many requests: 429, no success, no row, the cart stays
+ok   /mini/ computer 1440: no page errors
+rows: 36
+receipt / iPhone 13 e68d7083-aaf8-4781-8221-6030c9b5fe66
+receipt / computer 1440 0e42b331-1ab7-4816-90b9-5b140fd5b344
+receipt /mini/ iPhone 13 2a7cbcc7-4dc2-4305-8f09-9cb8f92b1202
+receipt /mini/ computer 1440 211e10fd-4381-4135-a18a-9390abc08886
+PASS stand http://localhost:8790

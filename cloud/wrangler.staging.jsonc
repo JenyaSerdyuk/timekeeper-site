@@ -1,0 +1,13 @@
+{
+ // TEST STAND ONLY. Own Worker, own database, address on workers.dev. No domain, no routes, no DNS, nothing shared with the live site.
+ "name":"timekeeper-staging",
+ "main":"worker.js",
+ "compatibility_date":"2026-12-01",
+ "workers_dev":true,
+ "preview_urls":false,
+ "assets":{"directory":"../dist","binding":"ASSETS","run_worker_first":["/api/*"],"html_handling":"auto-trailing-slash","not_found_handling":"none"},
+ // the id is filled in after the test database is created; all zeros work for local runs only
+ "d1_databases":[{"binding":"LEADS","database_name":"timekeeper-staging-leads","database_id":"00000000-0000-0000-0000-000000000000","migrations_dir":"../db"}],
+ "ratelimits":[{"name":"LIMITER","namespace_id":"51001","simple":{"limit":10,"period":60}}]
+ // FORWARD_URL is absent on purpose: nothing is forwarded anywhere
+}

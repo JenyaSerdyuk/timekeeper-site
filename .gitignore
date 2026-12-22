@@ -1,3 +1,5 @@
 node_modules/
 qa-logs/shots/
 __pycache__/
+dist/
+.wrangler/

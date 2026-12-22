@@ -568,6 +568,8 @@ input.sent::placeholder{color:#0a0a0a;opacity:1;font-weight:500}
 .intro .launch .sub div{padding:10px 8px}
 .intro .rsv label,.intro .rsv-msg{color:rgba(255,255,255,.55)}
 .intro .rsv-msg.ok{color:#fff}
+html body #rsvMsg.err,html body #rsvMsg.ok{color:#fff;font-size:12px!important;letter-spacing:.04em;max-width:100%;text-wrap:balance}
+.launch.msg-up #rsvForm{translate:0 calc(-1*var(--mu))}.launch.msg-up .phrase{visibility:hidden}
 .intro .rsv-row input{border-color:rgba(255,255,255,.5)}
 .intro .rsv .btn{background:#fff;color:#0a0a0a}
 .intro .launch .bottom,.intro .launch .bottom *{font-family:var(--f-display)!important}
@@ -776,6 +778,7 @@ u,.ul,.intro .launch .to-rsv,.intro .rsv-cta,.tl-lab{text-decoration-line:underl
 .co-pay{display:grid;gap:8px;width:100%}
 .co-pay .btn{width:100%;height:52px;justify-content:center}
 .co-pay .btn.alt{background:#fff;color:#0a0a0a;box-shadow:inset 0 0 0 1px #0a0a0a}
+.co-note{text-align:center}.co button:disabled,.co select:disabled,.p-step button:disabled,.shop-step button:disabled{opacity:.35;cursor:default}.co input:disabled,.co textarea:disabled{opacity:.6}
 .co-err{margin:0;min-height:1em;color:#b00;font-size:13px}
 .co-nav{display:flex;justify-content:center;gap:10px}
 .co-back{height:48px;padding:0 22px;border:0;background:none;font-family:'JetBrains Mono','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR','Noto Sans KR',ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:#0a0a0a;text-decoration:underline;text-underline-offset:4px}
@@ -994,7 +997,7 @@ html body .intro #rsvEmail{text-align:center!important}
         <p class="phrase" id="lPhr"><span class="pl0">당신의 시간은 이미 시작됐어요.</span> <span class="pl1"><u class="to-rsv" role="link" tabindex="0">시간을 예약하면</u><span> 영원히 카운트돼요<span class="pd">.</span></span></span> <span class="pl2">가장 먼저 소유한 분들이 가장 많은 초를 갖게 돼요</span></p>
         <form class="rsv" id="rsvForm" novalidate>
           <div class="rsv-row"><span class="rsv-in" id="rsvIn"><input type="email" id="rsvEmail" placeholder="your@email" autocomplete="email" aria-label="지금 시작을 예약하세요: 이메일"><label class="rsv-cta" for="rsvEmail">지금 시작을 예약하세요</label></span><button class="btn" type="submit" id="rsvBtn">예약하기</button></div>
-          <p class="rsv-msg mono" id="rsvMsg"></p>
+          <p class="rsv-msg mono" id="rsvMsg" role="status"></p>
         </form>
                 </div>
         <div class="imodes" id="iModes"><div class="omodes" role="group" aria-label="카운트 모드"><button type="button" data-m="now" aria-pressed="true">지금부터</button><button type="button" data-m="life" aria-pressed="false">0부터 지금까지</button><button type="button" data-m="back" aria-pressed="false">하드코어 역방향 모드</button></div><p class="ohint" id="iHint"></p><div class="obsel" id="iBdate" hidden><select id="ibD" aria-label="일"><option value="">일</option></select><select id="ibM" aria-label="월"><option value="">월</option></select><select id="ibY" aria-label="년"><option value="">년</option></select></div></div>
@@ -1393,6 +1396,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     <button type="button" class="co-x" id="coX" aria-label="닫기">×</button>
     <h2 class="co-h" id="coTitle">장바구니</h2>
     <ul class="co-lines" id="coLines"></ul>
+    <p class="co-err co-note" id="coNote" role="status" hidden></p>
     <p class="co-empty" id="coEmpty" hidden>장바구니가 비어 있어요</p>
     <p class="co-tot" id="coTot"></p>
     <p class="co-lab">장바구니에 담기</p>
@@ -1625,7 +1629,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   function phoneShrink(){ if(scKey!=='painting'||innerWidth>860) return; const st=document.querySelector('.intro .stick'), H=st.clientHeight, minT=36, minB=12;
     // measured without the soft lift of the appearing texts, so the result is the same at every moment of the opening
     const ty=e=>{ let y=0; for(let n=e;n&&n!==st;n=n.parentElement){ const tf=getComputedStyle(n).transform; if(tf&&tf!=='none') y+=(new DOMMatrix(tf)).m42||0 } return y };
-    const over=()=>{ const sr=st.getBoundingClientRect(), fm=$('rsvForm'); let b=0; fm.querySelectorAll('input,button').forEach(e=>{ const r=e.getBoundingClientRect(); if(r.height) b=Math.max(b,r.bottom-ty(e)) }); if(!b) return 0;
+    const over=()=>{ const sr=st.getBoundingClientRect(), fm=$('rsvForm'); let b=0; fm.querySelectorAll('input,button').forEach(e=>{ const r=e.getBoundingClientRect(); if(r.height) b=Math.max(b,r.bottom-ty(e)) }); if(!b) return 0; { const m=$('rsvMsg'); if(m&&m.textContent.trim()&&!m.matches('.err,.ok')) b=Math.max(b,m.getBoundingClientRect().bottom-ty(m)) }
       const tg=$('lTag'), t=tg.getBoundingClientRect().top-ty(tg)-sr.top; return Math.max(0,b-sr.top-(H-minB))+Math.max(0,minT-t) };
     // the size is worked out once per screen size and then reused, so a repeated layout (fonts, a resize, the address bar) never moves anything
     const key=innerWidth+'x'+H+(window.__tkSettled?'s':''); if(phoneShrink.key===key){ if(phoneShrink.k<1){ window.__scK=phoneShrink.k; sceneLayout0() } return }
@@ -1878,18 +1882,22 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   }
   // ---------- reservations (db capability; falls back to this browser) ----------
   const okEmail=v=>/^\S+@\S+\.\S+$/.test(v);
-  const TK_FAIL="전송되지 않았습니다. 연결을 확인하고 다시 시도해 주세요";
+  const TK_FAIL="확인되지 않았어요. 연결을 확인하고 다시 시도해 주세요", TK_KEEP="확인될 때까지 이 페이지를 열어 두세요", TK_MAX="한 주문에 같은 상품은 10개까지예요";
+  // if the browser cannot remember the request, a reload would lose its number: ask to keep the page open
+  let reqLost=false; const failText=()=>TK_FAIL+(reqLost?'. '+TK_KEEP:'');
   // one way to send any request: JSON to the site's own endpoint with an Idempotency-Key. Success only on the server's receipt {saved:true,id};
   // a lost answer is retried with the same key (one row on the server), the same request is never sent twice at once
-  const saveRequest=window.saveRequest=(()=>{ const pending=new Map();
+  const saveRequest=window.saveRequest=(()=>{ const pending=new Map(), ids=new Map(); // ids: body -> its number until the server confirms it, also when sessionStorage is blocked
     const fnv=t=>{ let h=2166136261; for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619) } return (h>>>0).toString(36) };
     const uuid=()=>{ if(crypto.randomUUID) return crypto.randomUUID(); const b=crypto.getRandomValues(new Uint8Array(16)); b[6]=b[6]&15|64; b[8]=b[8]&63|128; const x=[...b].map(v=>v.toString(16).padStart(2,'0')).join(''); return x.slice(0,8)+'-'+x.slice(8,12)+'-'+x.slice(12,16)+'-'+x.slice(16,20)+'-'+x.slice(20) };
     return function(payload){ const body=JSON.stringify(payload); if(pending.has(body)) return pending.get(body);
-      const task=(async()=>{ const sk='tk_req:'+fnv(body); let id=null; try{ id=sessionStorage.getItem(sk) }catch(e){} if(!id){ id=uuid(); try{ sessionStorage.setItem(sk,id) }catch(e){} }
+      const task=(async()=>{ const sk='tk_req:'+fnv(body); let id=ids.get(body)||null; if(!id) try{ id=sessionStorage.getItem(sk) }catch(e){} if(!id) id=uuid(); ids.set(body,id);
+        let kept=false; try{ sessionStorage.setItem(sk,id); kept=sessionStorage.getItem(sk)===id }catch(e){} reqLost=!kept;
+        const forget=()=>{ ids.delete(body); try{ sessionStorage.removeItem(sk) }catch(e){} };
         const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),12000);
         try{ const r=await fetch(window.TK_API,{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':id},body,signal:ctl.signal,credentials:'same-origin',redirect:'error'});
-          if(r.status===409) try{ sessionStorage.removeItem(sk) }catch(e){} if(!r.ok) throw Error('http '+r.status); const rec=await r.json(); if(!rec||rec.saved!==true||rec.id!==id) throw Error('no receipt');
-          try{ sessionStorage.removeItem(sk) }catch(e){} return rec }
+          if(r.status===409) forget(); if(!r.ok) throw Error('http '+r.status); const rec=await r.json(); if(!rec||rec.saved!==true||rec.id!==id) throw Error('no receipt');
+          forget(); return rec }
         finally{ clearTimeout(tm) } })();
       pending.set(body,task); task.then(()=>pending.delete(body),()=>pending.delete(body)); return task } })();
   async function reserve(email, format, extra){
@@ -1908,29 +1916,37 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       return 'saved';
     }catch(e){ return false }
   }
+  // the answer under the first form is always on screen: on a low phone the form moves up over the phrase above it until the field is touched again.
+  // Measured by the layout, not by the moving picture, so an open keyboard or an animation does not change the result
+  const rsvFit=()=>{ const m=$('rsvMsg'), fm=$('rsvForm'), L=m.closest('.launch'), md=$('iModes'); L.classList.remove('msg-up'); if(!m.textContent||!m.matches('.err,.ok')||document.activeElement===$('rsvEmail')&&matchMedia('(pointer:coarse)').matches) return;
+    const up=h=>fm.offsetTop+h+12-L.clientHeight, need=up(m.offsetTop+m.offsetHeight), c=fm.querySelector('.tk-cons'), all=up(c?c.offsetTop+c.offsetHeight:fm.offsetHeight), room=fm.offsetTop-(md?md.offsetTop+md.offsetHeight+8:0), over=all<=room?all:need; if(over>0){ L.style.setProperty('--mu',over+'px'); L.classList.add('msg-up') } };
+  const rsvSay=bad=>{ $('rsvMsg').classList.toggle('err',bad); if(matchMedia('(pointer:coarse)').matches) $('rsvEmail').blur(); rsvFit() };
+  addEventListener('resize',()=>{ if($('rsvMsg').matches('.err,.ok')) setTimeout(rsvFit,300) });
+  const holdMail=async(inp,fn)=>{ if(inp.readOnly) return null; inp.readOnly=true; try{ return await fn() }finally{ inp.readOnly=false } };
   const startStr=()=>dateL(tkStart)+', '+timeL(tkStart);
   try{ const em=localStorage.getItem('tk_email'); if(em){ $('rsvEmail').value=em; $('pEmail').value=em } }catch(e){}
-  const sentTo=inp=>{ inp.value=''; inp.placeholder='초대장을 보냈어요'; inp.classList.add('sent'); inp.blur() };
+  const sentTo=inp=>{ inp.value=''; inp.placeholder="요청이 접수됐어요"; inp.classList.add('sent'); inp.blur() };
 
   // "Reserve your start now" sits inside the email field; on click it gives way to the email hint
   (()=>{ const w=$('rsvIn'), i=$('rsvEmail'); if(!w||!i) return;
     /* first screen: the field simply shows your@email (no text over it) */ const upd=()=>{ w.classList.add('on'); if(!i.classList.contains('sent') && !i.classList.contains('bad')) i.placeholder='your@email' };
     ['focus','blur','input'].forEach(e=>i.addEventListener(e,upd)); new MutationObserver(upd).observe(i,{attributes:true,attributeFilter:['class']}); upd() })();
+  if($('rsvForm')) ['input','focus'].forEach(t=>$('rsvEmail').addEventListener(t,()=>$('rsvMsg').closest('.launch').classList.remove('msg-up')));
   if($('rsvForm')) $('rsvForm').addEventListener('submit',async e=>{
     e.preventDefault(); const inp=$('rsvEmail'), v=inp.value.trim();
     if(!okEmail(v)){ inp.classList.add('bad'); inp.value=''; inp.placeholder='올바른 이메일을 입력하세요'; inp.focus(); return }
     inp.classList.remove('bad'); if($('rsvBtn').disabled) return; const b0=$('rsvBtn').textContent; $('rsvBtn').disabled=true; $('rsvBtn').textContent='예약 중…';
-    const r=await reserve(v,''); if(!r){ $('rsvBtn').disabled=false; $('rsvBtn').textContent=b0; $('rsvMsg').classList.remove('ok'); $('rsvMsg').textContent=TK_FAIL; return }
+    const r=await holdMail(inp,()=>reserve(v,'')); if(r===null) return; if(!r){ $('rsvBtn').disabled=false; $('rsvBtn').textContent=b0; $('rsvMsg').classList.remove('ok'); $('rsvMsg').textContent=failText(); rsvSay(true); return }
     $('rsvBtn').disabled=false; $('rsvBtn').textContent='예약 완료'; sentTo(inp);
     $('rsvMsg').classList.add('ok');
-    $('rsvMsg').textContent='';
+    $('rsvMsg').textContent=''; rsvSay(false);
   });
   $('pForm').addEventListener('submit',async e=>{
     e.preventDefault(); const inp=$('pEmail'), v=inp.value.trim();
     if(!okEmail(v)){ inp.classList.add('bad'); inp.focus(); return }
     inp.classList.remove('bad');
     const D=P[dev], f=[NK[D.k]].concat(D.vars?[D.vars[D.vi||0].n]:[]).concat([EDS[dev][D.ed||0]]).join(' · ');
-    if($('pBtn').disabled) return; $('pBtn').disabled=true; const r=await reserve(v,f); $('pBtn').disabled=false; if(!r){ $('pOk').textContent=TK_FAIL; $('pOk').hidden=false; return } sentTo(inp);
+    if($('pBtn').disabled) return; $('pBtn').disabled=true; const r=await holdMail(inp,()=>reserve(v,f)); if(r===null) return; $('pBtn').disabled=false; if(!r){ $('pOk').textContent=failText(); $('pOk').hidden=false; return } sentTo(inp);
     const held=()=>{ const left=Math.max(0,Math.round(tkStart/1000+1e7-Date.now()/1000)); return left.toLocaleString('ko-KR') };
     const msg=()=>{ $('pOk').textContent='예약 완료: '+f+'. 당신의 순간: '+startStr()+'. 앞으로 '+held()+'초 동안 보관돼요. 이메일로 메시지를 보내고 있어요' };
     msg(); $('pOk').hidden=false; clearInterval(window._holdT); window._holdT=setInterval(()=>{ if($('pOk').hidden){ clearInterval(window._holdT); return } msg() },1000);
@@ -1940,7 +1956,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   if($('mForm')) $('mForm').addEventListener('submit',async e=>{
     e.preventDefault(); const inp=$('mEmail'), v=inp.value.trim();
     if(!okEmail(v)){ inp.classList.add('bad'); inp.focus(); return }
-    inp.classList.remove('bad'); if(!await reserve(v,'seconds')){ $('mOk').textContent=TK_FAIL; $('mOk').hidden=false; return } sentTo(inp);
+    inp.classList.remove('bad'); const r=await holdMail(inp,()=>reserve(v,'seconds')); if(r===null) return; if(!r){ $('mOk').textContent=failText(); $('mOk').hidden=false; return } sentTo(inp);
     const msg=()=>{ const left=Math.max(0,Math.round(tkStart/1000+1e7-Date.now()/1000)); $('mOk').textContent='예약 완료. 당신의 순간: '+startStr()+'. 앞으로 '+left.toLocaleString('ko-KR')+'초 동안 보관돼요. 이메일로 메시지를 보내고 있어요' };
     msg(); $('mOk').hidden=false; clearInterval(window._holdM); window._holdM=setInterval(msg,1000);
   });
@@ -1951,7 +1967,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     ['focus','blur','input'].forEach(e=>i.addEventListener(e,upd)); new MutationObserver(upd).observe(i,{attributes:true,attributeFilter:['class']}); upd() });
   (()=>{ const i=$('tlEmail'); if(!i) return;
     $('tlForm').addEventListener('submit',async e=>{ e.preventDefault(); const v=i.value.trim(); if(!okEmail(v)){ i.classList.add('bad'); i.focus(); return } i.classList.remove('bad');
-      if(!await reserve(v,'Timeless series')){ $('tlOk').textContent=TK_FAIL; $('tlOk').hidden=false; return } sentTo(i); $('tlOk').textContent='예약 완료: Timeless 시리즈. 이메일로 메시지를 보내고 있어요'; $('tlOk').hidden=false }) })();
+      const r=await holdMail(i,()=>reserve(v,'Timeless series')); if(r===null) return; if(!r){ $('tlOk').textContent=failText(); $('tlOk').hidden=false; return } sentTo(i); $('tlOk').textContent="요청이 접수됐어요: Timeless"; $('tlOk').hidden=false }) })();
 
   // computer: the watch versions sit with the product info; phone: under the 4 pictures
   (()=>{ const vt=$('vtabs'), home=vt&&vt.parentNode, mq=matchMedia('(min-width:861px)');
@@ -2014,62 +2030,79 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     b.animate([{scale:'1'},{scale:'.94'},{scale:'1'}],{duration:280,easing:'cubic-bezier(.2,.7,.2,1)'}) },{passive:true});
   // ---------- cart: add products, change quantity, send one request ----------
   (()=>{ const co=$('co'), ORD=[3,0,2,1]; let cart=[];
-    try{ cart=JSON.parse(localStorage.getItem('tk_cart')||'[]').filter(l=>l&&Number.isInteger(l.i)&&P[l.i]&&Number.isInteger(l.q)&&l.q>0).map(l=>({i:l.i,v:P[l.i].vars&&P[l.i].vars[l.v]?l.v:0,q:Math.min(10,l.q)})) }catch(e){ cart=[] }
-    const save=()=>{ cart.forEach(l=>{ if(l.q>10) l.q=10 }); try{ localStorage.setItem('tk_cart',JSON.stringify(cart)) }catch(e){} if(window._syncAdd) window._syncAdd() };
+    const MAX=10, SENDING='예약 중…'; let capped=false, sending=false, unseen=false, failMsg='';
+    // what is stored: damaged lines are dropped, the same item twice becomes one line, never more than 10 (and the visitor is told)
+    const read=()=>{ let L=[]; try{ L=JSON.parse(localStorage.getItem('tk_cart')||'[]') }catch(e){} const out=[]; (Array.isArray(L)?L:[]).forEach(l=>{ if(!l||!Number.isInteger(l.i)||!P[l.i]||!Number.isInteger(l.q)||l.q<1) return; const v=P[l.i].vars&&P[l.i].vars[l.v]?l.v:0; let m=out.find(x=>x.i===l.i&&x.v===v); if(!m) out.push(m={i:l.i,v,q:0}); m.q+=l.q; if(m.q>MAX){ m.q=MAX; capped=true } }); return out };
+    cart=read();
+    const save=()=>{ try{ localStorage.setItem('tk_cart',JSON.stringify(cart)) }catch(e){}  if(window._syncAdd) window._syncAdd() };
+    const note=t=>{ const n=$('coNote'); n.textContent=t||''; n.hidden=!t };
     const rng=p=>{ const m=String(p).match(/\d[\d,]*/g)||['0']; const a=+m[0].replace(/,/g,''), b=+(m[1]||m[0]).replace(/,/g,''); return [a,b] };
     const money=([a,b])=>'$'+a.toLocaleString('en-US')+(b!==a?'–'+b.toLocaleString('en-US'):'');
     const lname=l=>{ const f=P[l.i]; return NK[f.k]+(f.vars?' · '+f.vars[l.v].n:'')+(f.dev?' · 사전 주문':'') };
     const limg=l=>{ const f=P[l.i]; return TH(f.imgs[f.vars?f.vars[l.v].img:0][0]) };
     const count=()=>cart.reduce((n,l)=>n+l.q,0);
     function badge(bump){ const n=count(), el=$('cartN'); el.textContent=n; el.hidden=!n; if(bump){ const b=$('cartB'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump') } }
-    function add(i,v){ const f=P[i]; v=f.vars?(v==null?(f.vi||0):v):0; const l=cart.find(x=>x.i===i&&x.v===v); if(l) l.q++; else cart.push({i,v,q:1}); save(); badge(true) }
+    function add(i,v){ const f=P[i]; v=f.vars?(v==null?(f.vi||0):v):0; if(sending) return false; const l=cart.find(x=>x.i===i&&x.v===v); if(l&&l.q>=MAX) return false; if(l) l.q++; else cart.push({i,v,q:1}); save(); badge(true); return true }
     function merge(){ const out=[]; cart.forEach(l=>{ const m=out.find(x=>x.i===l.i&&x.v===l.v); if(m) m.q+=l.q; else out.push(l) }); cart=out }
-    function draw(){ const ul=$('coLines'); ul.innerHTML='';
+    function draw(){ note(''); const ul=$('coLines'); ul.innerHTML='';
       cart.forEach((l,k)=>{ const f=P[l.i], li=document.createElement('li');
         li.innerHTML='<img class="fi" src="'+limg(l)+'" alt=""><div class="nm"><b>'+NK[f.k]+'</b>'+(f.vars?'<select aria-label="Version">'+f.vars.map((v,j)=>'<option value="'+j+'"'+(j===l.v?' selected':'')+'>'+v.n+'</option>').join('')+'</select>':'')+'<span>'+PR(f.p)+(f.dev?' · 사전 주문':'')+'</span></div><div class="co-qty"><button type="button" aria-label="Less"><span class="pm"></span></button><output>'+l.q+'</output><button type="button" aria-label="More"><span class="pm pl"></span></button></div><button type="button" class="co-rm" aria-label="Remove"><span class="pm pl" style="transform:rotate(45deg)"></span></button>';
         const [mi,pl]=li.querySelectorAll('.co-qty button');
-        mi.onclick=()=>{ l.q--; if(l.q<1) cart.splice(k,1); save(); badge(); draw() };
-        pl.onclick=()=>{ l.q++; save(); badge(); draw() };
-        li.querySelector('.co-rm').onclick=()=>{ cart.splice(k,1); save(); badge(); draw() };
-        const sel=li.querySelector('select'); if(sel) sel.onchange=()=>{ l.v=+sel.value; merge(); save(); draw() };
+        pl.disabled=l.q>=MAX;
+        mi.onclick=()=>{ if(sending) return; l.q--; if(l.q<1) cart.splice(k,1); save(); badge(); draw() };
+        pl.onclick=()=>{ if(sending||l.q>=MAX) return; l.q++; save(); badge(); draw(); if(l.q>=MAX) note(TK_MAX) };
+        li.querySelector('.co-rm').onclick=()=>{ if(sending) return; cart.splice(k,1); save(); badge(); draw() };
+        const sel=li.querySelector('select'); if(sel) sel.onchange=()=>{ const nv=+sel.value, m=cart.find(x=>x!==l&&x.i===l.i&&x.v===nv);
+          // together more than 10: nothing is lost, both lines stay as they were
+          if(sending||(m&&m.q+l.q>MAX)){ sel.value=l.v; if(!sending) note(TK_MAX); return } l.v=nv; merge(); save(); badge(); draw() };
         ul.appendChild(li) });
       ul.hidden=!cart.length; $('coEmpty').hidden=!!cart.length;
       const t=cart.reduce((s,l)=>{ const r=rng(P[l.i].p); return [s[0]+r[0]*l.q,s[1]+r[1]*l.q] },[0,0]);
       $('coTot').innerHTML=cart.length?'<span>합계</span>'+money(t)+'<s class="oldp">'+money(t.map(v=>Math.round(v*1.85)))+'</s>':'';
       $('coTitle').textContent=cart.length?'장바구니 · '+count():'장바구니';
       $('coPs').innerHTML=ORD.map(i=>{ const f=P[i]; return '<button type="button"'+(f.dev?' class="dev"':'')+' aria-label="추가: '+NK[f.k]+'"><img class="fi" src="'+TH(f.imgs[0][0])+'" alt="">'+'<b>'+NK[f.k]+'</b><span>'+PR(f.p)+'</span><i><span class="pm pl"></span></i></button>' }).join('');
-      [...$('coPs').children].forEach((b,k)=>b.onclick=()=>{ add(ORD[k]); draw() });
-      markLd(co); $('coSend').disabled=!cart.length }
-    function open(){ $('coChat').placeholder=innerWidth<=480?'WhatsApp / TG':'WhatsApp 또는 Telegram'; draw();
-      $('coForm').hidden=false; $('coDone').hidden=true; $('coErr').textContent='';
+      [...$('coPs').children].forEach((b,k)=>b.onclick=()=>{ const ok=add(ORD[k]); draw(); if(!ok&&!sending) note(TK_MAX) });
+      markLd(co); lock() }
+    // while the request is on its way nothing in the cart can change, also after it is closed and opened again
+    function lock(){ co.querySelectorAll('.co-in button:not(#coX),.co-in input,.co-in select,.co-in textarea').forEach(e=>{ if(!e.closest('#coDone')) e.disabled=sending||(e.matches('.co-qty button:last-child')&&cart[[...$('coLines').children].indexOf(e.closest('li'))]?.q>=MAX) }); $('coSend').disabled=sending||!cart.length; co.setAttribute('aria-busy',String(sending)) }
+    function setSending(on){ sending=on; const b=$('coSend'); if(on){ b.dataset.t=b.textContent; b.textContent=SENDING } else if(b.dataset.t) b.textContent=b.dataset.t; draw(); window._syncAdd(); document.dispatchEvent(new Event('tkcart')) }
+    function open(){ $('coChat').placeholder=innerWidth<=480?'WhatsApp / TG':'WhatsApp 또는 Telegram'; 
+      const seen=unseen; unseen=false; if(!(seen&&!cart.length)){ draw(); if(seen) note('요청을 보냈어요'); else if(capped){ capped=false; note(TK_MAX) }
+      $('coForm').hidden=false; $('coDone').hidden=true; $('coErr').textContent=sending?'':failMsg;
       [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='');
-      try{ const em=localStorage.getItem('tk_email'); if(em&&!$('coEmail').value) $('coEmail').value=em }catch(e){}
+      try{ const em=localStorage.getItem('tk_email'); if(em&&!$('coEmail').value) $('coEmail').value=em }catch(e){} }
       co.hidden=false; requestAnimationFrame(()=>co.classList.add('on')); if(window._lenis) window._lenis.stop(); co.querySelector('.co-in').scrollTop=0; opener=document.activeElement; $('coX').focus({preventScroll:true}) }
     let opener=null; function close(){ if(co.hidden||!co.classList.contains('on')) return; co.classList.remove('on'); if(opener&&opener.focus&&opener!==document.body) opener.focus({preventScroll:true}); opener=null; setTimeout(()=>{ co.hidden=true },250); if(window._lenis) window._lenis.start() }
     $('pBuy').addEventListener('click',()=>{ add(dev); open() });
     // the Add to cart button turns into − n + for the product on screen
     const curV=()=>P[dev].vars?(P[dev].vi||0):0;
-    window._syncAdd=()=>{ const l=cart.find(x=>x.i===dev&&x.v===curV()), q=l?l.q:0; $('pAdd').hidden=q>0; $('pStep').hidden=!q; $('pQ').textContent=q };
+    window._syncAdd=()=>{ const l=cart.find(x=>x.i===dev&&x.v===curV()), q=l?l.q:0; $('pAdd').hidden=q>0; $('pStep').hidden=!q; $('pQ').textContent=q; $('pPl').disabled=sending||q>=MAX; $('pMi').disabled=$('pAdd').disabled=sending };
     $('pAdd').addEventListener('click',()=>{ add(dev); window._syncAdd(); requestAnimationFrame(()=>$('pPl').focus({preventScroll:true})) });
     $('pPl').addEventListener('click',()=>{ add(dev); window._syncAdd() });
-    $('pMi').addEventListener('click',()=>{ const k=cart.findIndex(x=>x.i===dev&&x.v===curV()); if(k<0) return; if(--cart[k].q<1) cart.splice(k,1); save(); badge(); window._syncAdd(); if($('pAdd').hidden===false) $('pAdd').focus({preventScroll:true}) });
+    $('pMi').addEventListener('click',()=>{ if(sending) return; const k=cart.findIndex(x=>x.i===dev&&x.v===curV()); if(k<0) return; if(--cart[k].q<1) cart.splice(k,1); save(); badge(); window._syncAdd(); if($('pAdd').hidden===false) $('pAdd').focus({preventScroll:true}) });
     $('cartB').addEventListener('click',open);
     $('coX').onclick=close; co.addEventListener('click',e=>{ if(e.target===co) close() });
     addEventListener('keydown',e=>{ if(co.hidden) return; if(e.key==='Escape') return close(); if(e.key!=='Tab') return; const L=[...co.querySelectorAll('button,input,textarea,a[href]')].filter(x=>!x.disabled&&x.getClientRects().length); if(!L.length) return; const a=L[0], z=L[L.length-1], at=document.activeElement; if(!co.contains(at)||(!e.shiftKey&&at===z)){ e.preventDefault(); a.focus() } else if(e.shiftKey&&at===a){ e.preventDefault(); z.focus() } });
     ['coEmail','coName'].forEach(id=>$(id).addEventListener('input',()=>$(id).classList.remove('bad')));
-    $('coForm').addEventListener('submit',async e=>{ e.preventDefault(); if(!cart.length) return;
+    $('coForm').addEventListener('submit',async e=>{ e.preventDefault(); if(sending||!cart.length) return;
       const email=$('coEmail').value.trim(), name=$('coName').value.trim(); let bad=false;
       if(!okEmail(email)){ $('coEmail').classList.add('bad'); bad=true } if(!name){ $('coName').classList.add('bad'); bad=true }
       if(bad){ $('coErr').textContent=!okEmail(email)&&email?'올바른 이메일을 입력하세요. 예: name@mail.com':'이메일과 이름을 입력해 주세요'; return }
       const gift=$('coGift').checked, items=cart.map(l=>({product:P[l.i].k,version:P[l.i].vars?P[l.i].vars[l.v].key:'',qty:l.q,price:P[l.i].p}));
       const item=cart.map(l=>lname(l)+' × '+l.q).join(', ')+(gift?' · 선물':''), total=$('coTot').textContent.replace('합계','');
-      if($('coSend').disabled) return; $('coSend').disabled=true;
-      const sentOk=await reserve(email,item,{order:{item,items,total,gift,name,comment:$('coMsg').value.trim(),country:$('coCountry').value.trim(),chat:$('coChat').value.trim(),at:Date.now()}});
-      $('coSend').disabled=false; if(!sentOk){ $('coErr').textContent=TK_FAIL; return } $('coForm').hidden=true; cart=[]; save(); badge();
+      failMsg=''; $('coErr').textContent=''; const snap=JSON.stringify(cart), order={item,items,total,gift,name,comment:$('coMsg').value.trim(),country:$('coCountry').value.trim(),chat:$('coChat').value.trim(),at:Date.now()}; setSending(true);
+      let sentOk=false; try{ sentOk=await reserve(email,item,{order}) }finally{ setSending(false) }
+      const away=co.hidden||!co.classList.contains('on');
+      if(!sentOk){ failMsg=failText(); $('coErr').textContent=failMsg; if(!away) $('coSend').focus({preventScroll:true}); return }
+      // only what was sent leaves the cart: if another tab changed it meanwhile, the other tab's cart stays
+      let now=null; try{ now=localStorage.getItem('tk_cart') }catch(e){} cart=now===null||now===snap?[]:read(); unseen=away; save(); badge(); draw();
+      $('coForm').hidden=true; $('coSend').disabled=false; /* the form is closed and an empty cart is never sent; opening the cart sets the button again */
       [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='none'); $('coTitle').textContent='요청을 보냈어요';
       const d=$('coDone'); d.hidden=false; d.innerHTML='';
       const t=document.createElement('p'); t.textContent='감사해요, '+name+'님. 요청이 접수됐어요: '+item+'. '+email+'(으)로 최종 가격, 배송 정보, 안전한 결제 링크를 보내 드릴게요.'; d.appendChild(t);
-      const ok=document.createElement('button'); ok.type='button'; ok.className='btn'; ok.textContent='완료'; ok.onclick=close; d.appendChild(ok); ok.focus({preventScroll:true}) });
+      const ok=document.createElement('button'); ok.type='button'; ok.className='btn'; ok.textContent='완료'; ok.onclick=close; d.appendChild(ok); if(!away) ok.focus({preventScroll:true}) });
+    // the cart is the same in every open tab
+    addEventListener('storage',e=>{ if(e.key!=='tk_cart'||sending) return; cart=read(); badge(); window._syncAdd(); document.dispatchEvent(new Event('tkcart')); if(!co.hidden&&!$('coForm').hidden) draw() });
     badge(); window._syncAdd();
   })();
   // ---------- rendered turntable player (manual 360°, no auto-rotate) ----------
@@ -2447,7 +2480,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     $('llReg').addEventListener('submit',async e=>{
       e.preventDefault(); const inp=$('llRegEmail'), v=inp.value.trim();
       if(!/^\S+@\S+\.\S+$/.test(v)){ inp.classList.add('bad'); $('llRegMsg').textContent='올바른 이메일을 입력하세요. 예: name@mail.com'; return }
-      inp.classList.remove('bad'); if(!await reserve(v,'life line')){ $('llRegMsg').textContent=TK_FAIL; return } regEmail=v; showMine();
+      inp.classList.remove('bad'); const r=await holdMail(inp,()=>reserve(v,'life line')); if(r===null) return; if(!r){ $('llRegMsg').textContent=failText(); return } regEmail=v; showMine();
     });
     if(regEmail) showMine();
 

@@ -1,18 +1,18 @@
 ok   / chromium 390
-ok   / chromium 768
 ok   / chromium 1366
+ok   / chromium 768
 ok   / chromium 320
-ok   / chromium 1440
 ok   / chromium 1920
+ok   / chromium 1440
 ok   /es/ chromium 390
 ok   /es/ chromium 320
 ok   /es/ chromium 768
-ok   /es/ chromium 1366
 ok   /es/ chromium 1440
+ok   /es/ chromium 1366
 ok   /es/ chromium 1920
 ok   /pt/ chromium 320
-ok   /pt/ chromium 390
 ok   /pt/ chromium 768
+ok   /pt/ chromium 390
 ok   /pt/ chromium 1366
 ok   /pt/ chromium 1440
 ok   /pt/ chromium 1920
@@ -20,8 +20,8 @@ ok   /fr/ chromium 390
 ok   /fr/ chromium 320
 ok   /fr/ chromium 768
 ok   /fr/ chromium 1366
-ok   /fr/ chromium 1440
 ok   /fr/ chromium 1920
+ok   /fr/ chromium 1440
 ok   /de/ chromium 320
 ok   /de/ chromium 390
 ok   /de/ chromium 768
@@ -40,8 +40,8 @@ ok   /zh/ chromium 768
 ok   /zh/ chromium 1366
 ok   /zh/ chromium 1440
 ok   /zh/ chromium 1920
-ok   /ja/ chromium 390
 ok   /ja/ chromium 320
+ok   /ja/ chromium 390
 ok   /ja/ chromium 768
 ok   /ja/ chromium 1366
 ok   /ja/ chromium 1440
@@ -52,8 +52,8 @@ ok   /ko/ chromium 768
 ok   /ko/ chromium 1366
 ok   /ko/ chromium 1440
 ok   /ko/ chromium 1920
-ok   /hi/ chromium 390
 ok   /hi/ chromium 320
+ok   /hi/ chromium 390
 ok   /hi/ chromium 768
 ok   /hi/ chromium 1366
 ok   /hi/ chromium 1440
@@ -73,4 +73,3 @@ ok   /mini/ chromium 1920
 ok   internal links
 ok   back navigation
 PASS pages
-exit 0

@@ -1,0 +1,132 @@
+ok   / 8 + 5: both lines stay, reason shown, all counts agree
+ok   / 8 + 2 = 10, sent as 10
+ok   / the 11th piece is refused with a reason, an old bigger cart is explained
+ok   / while sending: everything locked, also after close and reopen; one request
+ok   / cart closed before the answer: success is shown on the next opening
+ok   / network error while closed: input kept, unlocked, reason shown
+ok   / lost answer, storage on: one id, one row; a new order gets a new id
+ok   / lost answer, storage blocked: one id, one row; a new order gets a new id
+ok   / email forms: lost answer with storage blocked = one row; field locked while sending; no letter promised
+ok   / two tabs keep one cart
+ok   / no page errors
+ok   /es/ 8 + 5: both lines stay, reason shown, all counts agree
+ok   /es/ 8 + 2 = 10, sent as 10
+ok   /es/ the 11th piece is refused with a reason, an old bigger cart is explained
+ok   /es/ while sending: everything locked, also after close and reopen; one request
+ok   /es/ cart closed before the answer: success is shown on the next opening
+ok   /es/ network error while closed: input kept, unlocked, reason shown
+ok   /es/ lost answer, storage on: one id, one row; a new order gets a new id
+ok   /es/ lost answer, storage blocked: one id, one row; a new order gets a new id
+ok   /es/ email forms: lost answer with storage blocked = one row; field locked while sending; no letter promised
+ok   /es/ two tabs keep one cart
+ok   /es/ no page errors
+ok   /pt/ 8 + 5: both lines stay, reason shown, all counts agree
+ok   /pt/ 8 + 2 = 10, sent as 10
+ok   /pt/ the 11th piece is refused with a reason, an old bigger cart is explained
+ok   /pt/ while sending: everything locked, also after close and reopen; one request
+ok   /pt/ cart closed before the answer: success is shown on the next opening
+ok   /pt/ network error while closed: input kept, unlocked, reason shown
+ok   /pt/ lost answer, storage on: one id, one row; a new order gets a new id
+ok   /pt/ lost answer, storage blocked: one id, one row; a new order gets a new id
+ok   /pt/ email forms: lost answer with storage blocked = one row; field locked while sending; no letter promised
+ok   /pt/ two tabs keep one cart
+ok   /pt/ no page errors
+ok   /fr/ 8 + 5: both lines stay, reason shown, all counts agree
+ok   /fr/ 8 + 2 = 10, sent as 10
+ok   /fr/ the 11th piece is refused with a reason, an old bigger cart is explained
+ok   /fr/ while sending: everything locked, also after close and reopen; one request
+ok   /fr/ cart closed before the answer: success is shown on the next opening
+ok   /fr/ network error while closed: input kept, unlocked, reason shown
+ok   /fr/ lost answer, storage on: one id, one row; a new order gets a new id
+ok   /fr/ lost answer, storage blocked: one id, one row; a new order gets a new id
+ok   /fr/ email forms: lost answer with storage blocked = one row; field locked while sending; no letter promised
+ok   /fr/ two tabs keep one cart
+ok   /fr/ no page errors
+ok   /de/ 8 + 5: both lines stay, reason shown, all counts agree
+ok   /de/ 8 + 2 = 10, sent as 10
+ok   /de/ the 11th piece is refused with a reason, an old bigger cart is explained
+ok   /de/ while sending: everything locked, also after close and reopen; one request
+ok   /de/ cart closed before the answer: success is shown on the next opening
+ok   /de/ network error while closed: input kept, unlocked, reason shown
+ok   /de/ lost answer, storage on: one id, one row; a new order gets a new id
+ok   /de/ lost answer, storage blocked: one id, one row; a new order gets a new id
+ok   /de/ email forms: lost answer with storage blocked = one row; field locked while sending; no letter promised
+ok   /de/ two tabs keep one cart
+ok   /de/ no page errors
+ok   /it/ 8 + 5: both lines stay, reason shown, all counts agree
+ok   /it/ 8 + 2 = 10, sent as 10
+ok   /it/ the 11th piece is refused with a reason, an old bigger cart is explained
+ok   /it/ while sending: everything locked, also after close and reopen; one request
+ok   /it/ cart closed before the answer: success is shown on the next opening
+ok   /it/ network error while closed: input kept, unlocked, reason shown
+ok   /it/ lost answer, storage on: one id, one row; a new order gets a new id
+ok   /it/ lost answer, storage blocked: one id, one row; a new order gets a new id
+ok   /it/ email forms: lost answer with storage blocked = one row; field locked while sending; no letter promised
+ok   /it/ two tabs keep one cart
+ok   /it/ no page errors
+ok   /zh/ 8 + 5: both lines stay, reason shown, all counts agree
+ok   /zh/ 8 + 2 = 10, sent as 10
+ok   /zh/ the 11th piece is refused with a reason, an old bigger cart is explained
+ok   /zh/ while sending: everything locked, also after close and reopen; one request
+ok   /zh/ cart closed before the answer: success is shown on the next opening
+ok   /zh/ network error while closed: input kept, unlocked, reason shown
+ok   /zh/ lost answer, storage on: one id, one row; a new order gets a new id
+ok   /zh/ lost answer, storage blocked: one id, one row; a new order gets a new id
+ok   /zh/ email forms: lost answer with storage blocked = one row; field locked while sending; no letter promised
+ok   /zh/ two tabs keep one cart
+ok   /zh/ no page errors
+ok   /ja/ 8 + 5: both lines stay, reason shown, all counts agree
+ok   /ja/ 8 + 2 = 10, sent as 10
+ok   /ja/ the 11th piece is refused with a reason, an old bigger cart is explained
+ok   /ja/ while sending: everything locked, also after close and reopen; one request
+ok   /ja/ cart closed before the answer: success is shown on the next opening
+ok   /ja/ network error while closed: input kept, unlocked, reason shown
+ok   /ja/ lost answer, storage on: one id, one row; a new order gets a new id
+ok   /ja/ lost answer, storage blocked: one id, one row; a new order gets a new id
+ok   /ja/ email forms: lost answer with storage blocked = one row; field locked while sending; no letter promised
+ok   /ja/ two tabs keep one cart
+ok   /ja/ no page errors
+ok   /ko/ 8 + 5: both lines stay, reason shown, all counts agree
+ok   /ko/ 8 + 2 = 10, sent as 10
+ok   /ko/ the 11th piece is refused with a reason, an old bigger cart is explained
+ok   /ko/ while sending: everything locked, also after close and reopen; one request
+ok   /ko/ cart closed before the answer: success is shown on the next opening
+ok   /ko/ network error while closed: input kept, unlocked, reason shown
+ok   /ko/ lost answer, storage on: one id, one row; a new order gets a new id
+ok   /ko/ lost answer, storage blocked: one id, one row; a new order gets a new id
+ok   /ko/ email forms: lost answer with storage blocked = one row; field locked while sending; no letter promised
+ok   /ko/ two tabs keep one cart
+ok   /ko/ no page errors
+ok   /hi/ 8 + 5: both lines stay, reason shown, all counts agree
+ok   /hi/ 8 + 2 = 10, sent as 10
+ok   /hi/ the 11th piece is refused with a reason, an old bigger cart is explained
+ok   /hi/ while sending: everything locked, also after close and reopen; one request
+ok   /hi/ cart closed before the answer: success is shown on the next opening
+ok   /hi/ network error while closed: input kept, unlocked, reason shown
+ok   /hi/ lost answer, storage on: one id, one row; a new order gets a new id
+ok   /hi/ lost answer, storage blocked: one id, one row; a new order gets a new id
+ok   /hi/ email forms: lost answer with storage blocked = one row; field locked while sending; no letter promised
+ok   /hi/ two tabs keep one cart
+ok   /hi/ no page errors
+ok   /ar/ 8 + 5: both lines stay, reason shown, all counts agree
+ok   /ar/ 8 + 2 = 10, sent as 10
+ok   /ar/ the 11th piece is refused with a reason, an old bigger cart is explained
+ok   /ar/ while sending: everything locked, also after close and reopen; one request
+ok   /ar/ cart closed before the answer: success is shown on the next opening
+ok   /ar/ network error while closed: input kept, unlocked, reason shown
+ok   /ar/ lost answer, storage on: one id, one row; a new order gets a new id
+ok   /ar/ lost answer, storage blocked: one id, one row; a new order gets a new id
+ok   /ar/ email forms: lost answer with storage blocked = one row; field locked while sending; no letter promised
+ok   /ar/ two tabs keep one cart
+ok   /ar/ no page errors
+ok   /mini/ 8 + 5: both lines stay, reason shown, all counts agree
+ok   /mini/ 8 + 2 = 10, sent as 10
+ok   /mini/ the 11th piece is refused with a reason, an old bigger cart is explained
+ok   /mini/ while sending: everything locked, also after close and reopen; one request
+ok   /mini/ cart closed before the answer: success is shown on the next opening
+ok   /mini/ network error while closed: input kept, unlocked, reason shown
+ok   /mini/ lost answer, storage on: one id, one row; a new order gets a new id
+ok   /mini/ lost answer, storage blocked: one id, one row; a new order gets a new id
+ok   /mini/ two tabs keep one cart
+ok   /mini/ no page errors
+PASS cart

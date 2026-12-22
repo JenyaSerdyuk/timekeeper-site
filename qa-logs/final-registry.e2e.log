@@ -1,0 +1,107 @@
+ok   / 1440 Home from the last screen reaches the very top, the page still scrolls after it
+ok   / 1440 Back to top from the last screen reaches the very top, the page still scrolls after it
+ok   / 1440 PageUp goes from the text back to the first screen
+ok   / 1440 the page does not move under the open cart; a closing cart lets taps through
+ok   / 1440 no page errors
+ok   / 390 Home from the last screen reaches the very top, the page still scrolls after it
+ok   / 390 Back to top from the last screen reaches the very top, the page still scrolls after it
+ok   / 390 PageUp goes from the text back to the first screen
+ok   / 390 the page does not move under the open cart; a closing cart lets taps through
+ok   / 390 no page errors
+ok   / phone on its side 844x390: the whole first screen fits
+ok   / phone on its side 667x375: the whole first screen fits
+ok   / without scripts: the text and a way to write are there
+ok   /es/ 390 Home from the last screen reaches the very top, the page still scrolls after it
+ok   /es/ 390 Back to top from the last screen reaches the very top, the page still scrolls after it
+ok   /es/ 390 PageUp goes from the text back to the first screen
+ok   /es/ 390 the page does not move under the open cart; a closing cart lets taps through
+ok   /es/ 390 no page errors
+ok   /es/ phone on its side 844x390: the whole first screen fits
+ok   /es/ phone on its side 667x375: the whole first screen fits
+ok   /es/ without scripts: the text and a way to write are there
+ok   /pt/ 390 Home from the last screen reaches the very top, the page still scrolls after it
+ok   /pt/ 390 Back to top from the last screen reaches the very top, the page still scrolls after it
+ok   /pt/ 390 PageUp goes from the text back to the first screen
+ok   /pt/ 390 the page does not move under the open cart; a closing cart lets taps through
+ok   /pt/ 390 no page errors
+ok   /pt/ phone on its side 844x390: the whole first screen fits
+ok   /pt/ phone on its side 667x375: the whole first screen fits
+ok   /pt/ without scripts: the text and a way to write are there
+ok   /fr/ 390 Home from the last screen reaches the very top, the page still scrolls after it
+ok   /fr/ 390 Back to top from the last screen reaches the very top, the page still scrolls after it
+ok   /fr/ 390 PageUp goes from the text back to the first screen
+ok   /fr/ 390 the page does not move under the open cart; a closing cart lets taps through
+ok   /fr/ 390 no page errors
+ok   /fr/ phone on its side 844x390: the whole first screen fits
+ok   /fr/ phone on its side 667x375: the whole first screen fits
+ok   /fr/ without scripts: the text and a way to write are there
+ok   /de/ 390 Home from the last screen reaches the very top, the page still scrolls after it
+ok   /de/ 390 Back to top from the last screen reaches the very top, the page still scrolls after it
+ok   /de/ 390 PageUp goes from the text back to the first screen
+ok   /de/ 390 the page does not move under the open cart; a closing cart lets taps through
+ok   /de/ 390 no page errors
+ok   /de/ phone on its side 844x390: the whole first screen fits
+ok   /de/ phone on its side 667x375: the whole first screen fits
+ok   /de/ without scripts: the text and a way to write are there
+ok   /it/ 390 Home from the last screen reaches the very top, the page still scrolls after it
+ok   /it/ 390 Back to top from the last screen reaches the very top, the page still scrolls after it
+ok   /it/ 390 PageUp goes from the text back to the first screen
+ok   /it/ 390 the page does not move under the open cart; a closing cart lets taps through
+ok   /it/ 390 no page errors
+ok   /it/ phone on its side 844x390: the whole first screen fits
+ok   /it/ phone on its side 667x375: the whole first screen fits
+ok   /it/ without scripts: the text and a way to write are there
+ok   /zh/ 390 Home from the last screen reaches the very top, the page still scrolls after it
+ok   /zh/ 390 Back to top from the last screen reaches the very top, the page still scrolls after it
+ok   /zh/ 390 PageUp goes from the text back to the first screen
+ok   /zh/ 390 the page does not move under the open cart; a closing cart lets taps through
+ok   /zh/ 390 no page errors
+ok   /zh/ phone on its side 844x390: the whole first screen fits
+ok   /zh/ phone on its side 667x375: the whole first screen fits
+ok   /zh/ without scripts: the text and a way to write are there
+ok   /ja/ 390 Home from the last screen reaches the very top, the page still scrolls after it
+ok   /ja/ 390 Back to top from the last screen reaches the very top, the page still scrolls after it
+ok   /ja/ 390 PageUp goes from the text back to the first screen
+ok   /ja/ 390 the page does not move under the open cart; a closing cart lets taps through
+ok   /ja/ 390 no page errors
+ok   /ja/ phone on its side 844x390: the whole first screen fits
+ok   /ja/ phone on its side 667x375: the whole first screen fits
+ok   /ja/ without scripts: the text and a way to write are there
+ok   /ko/ 390 Home from the last screen reaches the very top, the page still scrolls after it
+ok   /ko/ 390 Back to top from the last screen reaches the very top, the page still scrolls after it
+ok   /ko/ 390 PageUp goes from the text back to the first screen
+ok   /ko/ 390 the page does not move under the open cart; a closing cart lets taps through
+ok   /ko/ 390 no page errors
+ok   /ko/ phone on its side 844x390: the whole first screen fits
+ok   /ko/ phone on its side 667x375: the whole first screen fits
+ok   /ko/ without scripts: the text and a way to write are there
+ok   /hi/ 390 Home from the last screen reaches the very top, the page still scrolls after it
+ok   /hi/ 390 Back to top from the last screen reaches the very top, the page still scrolls after it
+ok   /hi/ 390 PageUp goes from the text back to the first screen
+ok   /hi/ 390 the page does not move under the open cart; a closing cart lets taps through
+ok   /hi/ 390 no page errors
+ok   /hi/ phone on its side 844x390: the whole first screen fits
+ok   /hi/ phone on its side 667x375: the whole first screen fits
+ok   /hi/ without scripts: the text and a way to write are there
+ok   /ar/ 390 Home from the last screen reaches the very top, the page still scrolls after it
+ok   /ar/ 390 Back to top from the last screen reaches the very top, the page still scrolls after it
+ok   /ar/ 390 PageUp goes from the text back to the first screen
+ok   /ar/ 390 the page does not move under the open cart; a closing cart lets taps through
+ok   /ar/ 390 no page errors
+ok   /ar/ phone on its side 844x390: the whole first screen fits
+ok   /ar/ phone on its side 667x375: the whole first screen fits
+ok   /ar/ without scripts: the text and a way to write are there
+ok   /mini/ 1440 Home from the last screen reaches the very top, the page still scrolls after it
+ok   /mini/ 1440 Back to top from the last screen reaches the very top, the page still scrolls after it
+ok   /mini/ 1440 PageUp goes from the text back to the first screen
+FAIL /mini/ 1440 the page does not move under the open cart; a closing cart lets taps through — Expected values to be strictly equal:  4938 !== 4373
+ok   /mini/ 1440 no page errors
+ok   /mini/ 390 Home from the last screen reaches the very top, the page still scrolls after it
+ok   /mini/ 390 Back to top from the last screen reaches the very top, the page still scrolls after it
+ok   /mini/ 390 PageUp goes from the text back to the first screen
+FAIL /mini/ 390 the page does not move under the open cart; a closing cart lets taps through — Expected values to be strictly equal:  3630 !== 3278
+ok   /mini/ 390 no page errors
+ok   /mini/ phone on its side 844x390: the whole first screen fits
+ok   /mini/ phone on its side 667x375: the whole first screen fits
+ok   /mini/ without scripts: the text and a way to write are there
+FAIL registry: 2

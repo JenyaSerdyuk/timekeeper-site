@@ -7,6 +7,7 @@
   var saved=null; try{ saved=localStorage.getItem('tk_lang') }catch(e){}
   var pick=saved; if(!pick){ var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']; for(var i=0;i<ls.length;i++){ var c=String(ls[i]).toLowerCase().split('-')[0]; if(SUP.indexOf(c)>=0){ pick=c; break } } }
   if(pick&&pick!=='en'){ var u=url(pick); location.replace(saved?u.split('?')[0]:u) } }catch(e){} })();</script>
+<script>/* tkUnder: while a window is open (cart, photo, life line), the wheel, a finger and the scroll keys never reach the page's scenes under it; the window itself scrolls as usual */(function(){var open=function(){return ['co','tlLb','llBox','llEd'].some(function(id){var e=document.getElementById(id);return e&&!e.hidden})};['wheel','touchmove','keydown'].forEach(function(t){addEventListener(t,function(e){if(!open())return;if(t==='keydown'&&[' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].indexOf(e.key)<0)return;e.stopImmediatePropagation()},{capture:true,passive:true})})})()</script>
 <script>/* every visit starts on the first scene, white TIME: the browser (or the page that shows the site) does not jump back to an old scroll spot after a reload. Until the visitor touches the page, the page is held at the very top, so nothing plays by itself */(function(){if(location.hash)return;try{history.scrollRestoration="manual"}catch(e){}var t0=Date.now(),user=false,H=3000;['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){addEventListener(ev,function(){user=true},{passive:true,capture:true})});function top(){if(user||Date.now()-t0>H)return;if((window.scrollY||document.documentElement.scrollTop)!==0){if(window._lenis){try{window._lenis.scrollTo(0,{immediate:true,force:true})}catch(e){}}window.scrollTo(0,0)}}top();var id=setInterval(function(){top();if(user||Date.now()-t0>H)clearInterval(id)},16);addEventListener('DOMContentLoaded',top);addEventListener('load',top);addEventListener('pageshow',top);addEventListener('scroll',top,{passive:true})})()</script><style id="fwS">.intro .stick,.outro .stick{opacity:0!important}</style><script>(function(){var ok=false,done=function(){if(ok)return;ok=true;var e=document.getElementById('fwS');if(e)e.remove()};setTimeout(done,4000);if(!document.fonts){done();return}
 var F=['300 20px Jost','400 20px Jost','400 12px "JetBrains Mono"','400 16px "Hanken Grotesk"'],has=function(){var n=0;document.fonts.forEach(function(f){if(/Jost/.test(f.family))n++});return n>0};
 (function wait(){if(ok)return;if(!has()){setTimeout(wait,30);return}Promise.all(F.map(function(f){return document.fonts.load(f)})).then(function(){requestAnimationFrame(function(){requestAnimationFrame(done)})},done)})()})()</script>
@@ -688,7 +689,7 @@ u,.ul,.intro .launch .to-rsv,.intro .rsv-cta,.tl-lab{text-decoration-line:underl
 
 /* checkout */
 .co{position:fixed;inset:0;z-index:95;background:rgba(10,10,10,.72);display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .25s}
-.co.on{opacity:1}
+.co.on{opacity:1}.co:not(.on){pointer-events:none}
 .co[hidden]{display:none}
 .co-in{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;position:relative;width:min(100%,560px);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;color:#0a0a0a;border-radius:18px;padding:clamp(22px,4vw,36px);display:grid;gap:18px;text-align:center;font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif}
 .co-x{position:absolute;right:12px;top:10px;width:40px;height:40px;border:0;background:none;font-size:26px;cursor:pointer;color:#0a0a0a}
@@ -970,6 +971,8 @@ html body .intro #rsvEmail{text-align:center!important}
 </style>
 
 <style id="tk-edges">
+html:has(#co:not([hidden])),html:has(#tlLb:not([hidden])),html:has(#llBox:not([hidden])),html:has(#llEd:not([hidden])){overflow:hidden;scrollbar-gutter:stable}.co-in{overscroll-behavior:contain}
+@media (orientation:landscape) and (max-height:430px) and (max-width:860px){html body .intro .launch .ltag,html body .intro .launch .phrase{font-size:14px!important;line-height:1.25!important}}
 :root{--navp:calc(2*clamp(16px,3.9vw,56px))}
 /* one left and one right edge: the bar on top starts and ends exactly where the page does */
 html body .nav .wrap{box-sizing:border-box;padding-left:0;padding-right:0;width:min(1176px,100% - var(--navp));max-width:none}
@@ -982,6 +985,7 @@ html body .nav .cartb{margin-inline-end:-10px}
 .own-foot{justify-content:center}
 html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:center!important;text-wrap:balance}
 </style>
+<noscript><style>.intro,.outro,#device,.tk-lang{display:none!important}.ns{font:400 18px/1.5 system-ui,sans-serif;text-align:center;padding:96px 16px 48px}</style><div class="ns">Time Keeper<br><a href="mailto:whytfnotinc@gmail.com">whytfnotinc@gmail.com</a></div></noscript>
 <nav class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#top">Time Keeper</a>
@@ -1449,7 +1453,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     lenis=new Lenis({lerp:0.1}); window._lenis=lenis;
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
       const id=a.getAttribute('href'); const t=document.querySelector(id); if(!t) return; e.preventDefault();
-      window._navJump=true; lenis.scrollTo(t,{force:true,offset:id==='#top'?0:-58,onComplete:()=>{ window._navJump=false }}); setTimeout(()=>{ window._navJump=false },3500);
+      window._navJump=true; if(lenis.isStopped) lenis.start(); /* started only now: starting it later, when a scene lets go, would cut this very move short */ lenis.scrollTo(t,{force:true,offset:id==='#top'?0:-58,onComplete:()=>{ window._navJump=false }}); setTimeout(()=>{ window._navJump=false },3500);
     }));
   } else {
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
@@ -1639,10 +1643,10 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       const k=Math.max(0.55,(P-over-6)/P); if(k>=0.999) return; window.__scK=(window.__scK||1)*k; sceneLayout0() } }
   // short phones (variant A): if the first screen's group would run past the bottom, only the painting gets as much smaller as needed;
   // the texts, mode buttons and the email field keep their width. On normal phones nothing changes
-  function phoneShrink(){ if(scKey!=='painting'||innerWidth>860) return; const st=document.querySelector('.intro .stick'), H=st.clientHeight, minT=36, minB=12;
+  function phoneShrink(){ if(scKey!=='painting'||innerWidth>860) return; const st=document.querySelector('.intro .stick'), H=st.clientHeight, low=H<430&&innerWidth>H, minT=low?12:36, minB=low?8:12;
     // measured without the soft lift of the appearing texts, so the result is the same at every moment of the opening
     const ty=e=>{ let y=0; for(let n=e;n&&n!==st;n=n.parentElement){ const tf=getComputedStyle(n).transform; if(tf&&tf!=='none') y+=(new DOMMatrix(tf)).m42||0 } return y };
-    const over=()=>{ const sr=st.getBoundingClientRect(), fm=$('rsvForm'); let b=0; fm.querySelectorAll('input,button').forEach(e=>{ const r=e.getBoundingClientRect(); if(r.height) b=Math.max(b,r.bottom-ty(e)) }); if(!b) return 0; { const m=$('rsvMsg'); if(m&&m.textContent.trim()&&!m.matches('.err,.ok')) b=Math.max(b,m.getBoundingClientRect().bottom-ty(m)) }
+    const over=()=>{ const sr=st.getBoundingClientRect(), fm=$('rsvForm'); let b=0; fm.querySelectorAll('input,button').forEach(e=>{ const r=e.getBoundingClientRect(); if(r.height) b=Math.max(b,r.bottom-ty(e)) }); if(low) document.querySelectorAll('.intro .launch a,.intro .launch button,.intro .launch select').forEach(m=>{ const r=m.getBoundingClientRect(); if(r.height&&!m.closest('.ltag,.phrase')&&(!m.checkVisibility||m.checkVisibility({visibilityProperty:true}))&&(m.closest('#iModes,.launch')&&!(m.closest('#rsvForm')&&!$('rsvEmail').getClientRects().length))) b=Math.max(b,r.bottom-ty(m)) }); if(!b) return 0; { const m=$('rsvMsg'); if(m&&m.textContent.trim()&&!m.matches('.err,.ok')) b=Math.max(b,m.getBoundingClientRect().bottom-ty(m)) }
       const tg=$('lTag'), t=tg.getBoundingClientRect().top-ty(tg)-sr.top; return Math.max(0,b-sr.top-(H-minB))+Math.max(0,minT-t) };
     // the size is worked out once per screen size and then reused, so a repeated layout (fonts, a resize, the address bar) never moves anything
     const key=innerWidth+'x'+H+(window.__tkSettled?'s':''); if(phoneShrink.key===key){ if(phoneShrink.k<1){ window.__scK=phoneShrink.k; sceneLayout0() } return }
@@ -2546,7 +2550,9 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   addEventListener('keydown',e=>{ if(locked&&lockKeys.includes(e.key)&&!isField(e.target)) e.preventDefault() });
   function jumpTo(y){ if(lenis) lenis.scrollTo(y,{immediate:true,force:true}); else window.scrollTo(0,y) }
   function lockOn(){ if(reduce) return; locked=true; if(lenis) lenis.stop() }
-  function lockOff(){ locked=false; if(lenis) lenis.start() }
+  // an open window (cart, photo, life line): the page under it stands still, whatever the scenes do
+  const tkModal=()=>['co','tlLb','llBox','llEd'].some(id=>{ const e=document.getElementById(id); return e&&!e.hidden });
+  function lockOff(){ locked=false; if(lenis&&!tkModal()) lenis.start() }
   const sm=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   function mkGate(el){ return {el, st:null, anim:null, v:0} }
   const GI=mkGate(document.getElementById('top')), GO=mkGate(document.getElementById('outro'));
@@ -2639,7 +2645,12 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       if(atP&&d<0){ IS.td=true; IS.z=true; lockOn(); iGo(-1) } else if(inR&&d>0&&scrollY<yN-3){ IS.td=true; IS.z=true; lockOn(); iTo(yN,1500) } else if(inR&&d<0&&scrollY>P1+3){ IS.td=true; IS.z=true; lockOn(); iTo(P1,1500) } return } if(Math.abs(d)>14){ IS.td=true; if(!IS.a) iGo(d>0?1:-1) } },{passive:true});
   // while a scene plays (or the first screen is held) the finger does not drag the page: it only starts the next scene
   addEventListener('touchmove',e=>{ if(!reduce&&(IS.a||IS.z||OS.a||OS.z)&&e.cancelable&&!isField(e.target)) e.preventDefault() },{passive:false});
-  addEventListener('keydown',e=>{ if(!IS.z||IS.a||isField(e.target)) return; if(['ArrowDown','PageDown',' '].includes(e.key)) iGo(1); else if(['ArrowUp','PageUp'].includes(e.key)) iGo(-1) });
+  const tkHome=()=>{ const t=document.querySelector('.outro .totop'); if(t) t.click() };
+  addEventListener('keydown',e=>{ if(reduce||e.altKey||e.ctrlKey||e.metaKey||isField(e.target)||!$('co').hidden||document.querySelector('dialog[open]')) return;
+    if(e.key==='Home'){ e.preventDefault(); if(!IS.a&&!OS.a) tkHome(); return }
+    if(IS.a||IS.z) return; const P1=secY(GI,1), up=['ArrowUp','PageUp'].includes(e.key)||(e.key===' '&&e.shiftKey);
+    if(up&&Math.abs(scrollY-P1)<=3){ e.preventDefault(); IS.ga=false; IS.z=true; lockOn(); iGo(-1); IS.kd=e.timeStamp } });
+  addEventListener('keydown',e=>{ if(!IS.z||IS.a||isField(e.target)||IS.kd===e.timeStamp) return; if(['ArrowDown','PageDown',' ','End'].includes(e.key)) iGo(1); else if(['ArrowUp','PageUp'].includes(e.key)) iGo(-1) });
   function gateIntro(now){ if(!reduce) stepIntro(now); const v=paced(GI,now,0.2); gateIntro.v=v; return v<=0.46?v:0.46+(v-0.46)*(0.38/0.54) }
   // last screen: the painting waits for the visitor. Arriving scroll (and its inertia) stops on the painting;
   // the dark scene starts only with a new scroll gesture
@@ -2663,7 +2674,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   addEventListener('wheel',e=>{ const n=performance.now(), a=Math.abs(e.deltaY); const sg=Math.sign(e.deltaY), fresh=n-OS.lastW>180||(a>=3&&a>OS.lastAbs*1.25+1)||(sg&&OS.sg&&sg!==OS.sg); OS.lastW=n; OS.lastAbs=a; if(sg) OS.sg=sg; if(fresh) OS.ga=false; if(!OS.z||e.ctrlKey) return; if(fresh&&a>0) oStep(e.deltaY>0?1:-1) },{passive:true});
   addEventListener('touchstart',e=>{ OS.ty0=e.touches[0]?e.touches[0].clientY:null; OS.td=false },{passive:true});
   addEventListener('touchmove',e=>{ if(!OS.z||OS.td||OS.ty0==null||!e.touches[0]) return; const d=OS.ty0-e.touches[0].clientY; if(Math.abs(d)>14){ OS.td=true; oStep(d>0?1:-1) } },{passive:true});
-  addEventListener('keydown',e=>{ if(!OS.z||OS.a||isField(e.target)) return; if(['ArrowDown','PageDown',' '].includes(e.key)) oStep(1); else if(['ArrowUp','PageUp'].includes(e.key)) oStep(-1) });
+  addEventListener('keydown',e=>{ if(!OS.z||OS.a||isField(e.target)) return; if(['ArrowDown','PageDown',' ','End'].includes(e.key)) oStep(1); else if(['ArrowUp','PageUp'].includes(e.key)) oStep(-1) });
   function outroHold(now){
     if(OS.a){ const k=Math.min(1,(now-OS.a.t0)/OS.a.dur); jumpTo(OS.a.y0+(OS.a.y1-OS.a.y0)*sm(k)); if(k>=1){ OS.a=null; if(OS.out){ OS.out=false; OS.q=0 } OS.ga=true; if(OS.q){ const d=OS.q; OS.q=0; oStep(d) } if(!OS.a) setTimeout(()=>{ if(!OS.a) window._navJump=false },60) } }
     // safety: the scroll is never left locked when no scene is playing
@@ -2672,7 +2683,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     const z=!!OS.a||OS.ga||(!window._navJump&&oZone());
     if(z!==OS.z){ OS.z=z; if(z) lockOn(); else if(!IS.z) lockOff() } else if(z&&lenis&&!lenis.isStopped) lenis.stop();
     // safety: outside the first and last scenes the page always scrolls (the scroller is never left stopped)
-    if(!z&&!IS.z&&!IS.a&&!window._navJump&&lenis&&lenis.isStopped) lenis.start();
+    if(tkModal()){ if(lenis&&!lenis.isStopped) lenis.stop() }
+    else if(!z&&!IS.z&&!IS.a&&!window._navJump&&lenis&&lenis.isStopped) lenis.start();
     if(OS.a||window._navJump) return; const real=prog(GO.el);
     // arriving from above: the scroll (and its inertia) stops exactly on the painting
     if(real<OH-0.015){ oHold.armed=true; return }

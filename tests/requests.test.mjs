@@ -36,6 +36,7 @@ for(const bad of [
  {...order([{product:'Keychain',qty:1}]),email:'not-an-email'},
  {...order([{product:'Keychain',qty:1}]),order:{name:'T',items:[{product:'Keychain',qty:1}],comment:{x:1}}},
  {...draw,email:''},{...draw,format:'x'.repeat(201)},{...draw,start:'today'},{...draw,website:'spam'},
+ {...order([{product:'constructor',qty:1}])},{...order([{product:'__proto__',qty:1}])},
  {type:'payment'},null,[]
 ]){ r=await post(bad); assert.equal(r.status,422,JSON.stringify(bad).slice(0,80)) }
 assert.equal(rows(),n0); assert.equal(forwarded,0);

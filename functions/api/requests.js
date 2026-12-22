@@ -28,7 +28,7 @@ export function normalize(p){
   const seen=new Set(), items=[]; let units=0, total=0;
   for(const l of o.items){
    if(!isObj(l)) return null;
-   const item=CATALOG[l.product]; if(typeof l.product!=='string'||!item) return null;
+   if(typeof l.product!=='string'||!Object.hasOwn(CATALOG,l.product)) return null; const item=CATALOG[l.product];
    const version=l.version==null?'':l.version; if(typeof version!=='string'||!Object.hasOwn(item.versions,version)) return null;
    if(!Number.isSafeInteger(l.qty)||l.qty<1||l.qty>LIMITS.qtyPerLine) return null;
    const key=l.product+'|'+version; if(seen.has(key)) return null; seen.add(key);

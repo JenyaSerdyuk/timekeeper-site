@@ -5,11 +5,12 @@ import {start} from './serve.mjs';
 const S=await start(); const b=await chromium.launch(); let fails=0;
 const check=async(name,fn)=>{ try{ await fn(); console.log('ok  ',name) }catch(e){ fails++; console.log('FAIL',name,'—',e.message.split('\n').slice(0,3).join(' ')) } };
 const PROD=[['Keychain',96],['Pendant',133],['Watch',345],['Painting',477]];
+const ES=['Llavero','Colgante','Reloj','Cuadro']; // the page under test is Spanish: the name is shown in its language, the request keeps the product code
 const toDevice=p=>p.evaluate(()=>{ dispatchEvent(new Event('pointerdown')); /* the page holds the top for 3 s until the visitor touches it */ const y=document.getElementById('device').getBoundingClientRect().top+scrollY-60; window._navJump=true; if(window._lenis) window._lenis.scrollTo(y,{immediate:true,force:true}); scrollTo(0,y); setTimeout(()=>window._navJump=false,150) });
 // what the visitor sees: the marked tile, its picture, the name and the price beside it
 const shown=p=>p.evaluate(()=>{ const t=document.querySelector('#dtabs [aria-selected=true]'), im=t.querySelector('img.fi')||t.querySelector('img'); return {n:document.querySelectorAll('#dtabs [aria-selected=true]').length,i:+t.dataset.i,name:document.getElementById('pName').textContent,price:document.getElementById('pPrice').textContent,src:im.src,ok:im.complete&&im.naturalWidth>0} });
 const tab=(p,i)=>p.evaluate(i=>document.querySelector(`#dtabs [data-i="${i}"]`).click(),i);
-const same=(s,i,pic=true)=>{ const [n,pr]=PROD[i]; assert.equal(s.n,1); assert.equal(s.i,i); assert.equal(s.name,n); assert.ok(s.price.includes('$'+pr),n+' price '+s.price); if(pic){ assert.ok(s.src.includes(n.toLowerCase()),n+' picture '+s.src); assert.ok(s.ok,'broken picture '+s.src) } };
+const same=(s,i,pic=true)=>{ const [n,pr]=PROD[i]; assert.equal(s.n,1); assert.equal(s.i,i); assert.equal(s.name,ES[i]); assert.ok(s.price.includes('$'+pr),n+' price '+s.price); if(pic){ assert.ok(s.src.includes(n.toLowerCase()),n+' picture '+s.src); assert.ok(s.ok,'broken picture '+s.src) } };
 const scrolled=async p=>assert.ok(await p.evaluate(()=>scrollY)>1500,'test did not scroll');
 for(const dev of ['iPhone 13','Desktop Chrome']){
  const D={...devices[dev]}; if(!D.hasTouch) D.viewport={width:1440,height:900};

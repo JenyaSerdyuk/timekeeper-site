@@ -1,0 +1,36 @@
+FAIL / iPhone 13 draw: one POST on double submit — posts 0
+FAIL / iPhone 13 draw: no false success on html — shows success
+FAIL / iPhone 13 draw: no false success on wrongid — shows success
+FAIL / iPhone 13 draw: no false success on offline — shows success
+FAIL / iPhone 13 draw: no false success on drop — shows success
+FAIL / iPhone 13 cart: chosen items sent, cart kept on failure — cart emptied
+FAIL / iPhone 13 no other POST targets, no page errors — Expected values to be strictly deep-equal:
+FAIL / Desktop Chrome draw: one POST on double submit — posts 0
+FAIL / Desktop Chrome draw: no false success on html — shows success
+FAIL / Desktop Chrome draw: no false success on wrongid — shows success
+FAIL / Desktop Chrome draw: no false success on offline — shows success
+FAIL / Desktop Chrome draw: no false success on drop — shows success
+FAIL / Desktop Chrome cart: chosen items sent, cart kept on failure — cart emptied
+FAIL / Desktop Chrome no other POST targets, no page errors — Expected values to be strictly deep-equal:
+FAIL /de/ iPhone 13 draw: one POST on double submit — posts 0
+FAIL /de/ iPhone 13 draw: no false success on html — shows success
+FAIL /de/ iPhone 13 draw: no false success on wrongid — shows success
+FAIL /de/ iPhone 13 draw: no false success on offline — shows success
+FAIL /de/ iPhone 13 draw: no false success on drop — shows success
+FAIL /de/ iPhone 13 cart: chosen items sent, cart kept on failure — cart emptied
+FAIL /de/ iPhone 13 no other POST targets, no page errors — Expected values to be strictly deep-equal:
+FAIL /ar/ Desktop Chrome draw: one POST on double submit — posts 0
+FAIL /ar/ Desktop Chrome draw: no false success on html — shows success
+FAIL /ar/ Desktop Chrome draw: no false success on wrongid — shows success
+FAIL /ar/ Desktop Chrome draw: no false success on offline — shows success
+FAIL /ar/ Desktop Chrome draw: no false success on drop — shows success
+FAIL /ar/ Desktop Chrome cart: chosen items sent, cart kept on failure — cart emptied
+FAIL /ar/ Desktop Chrome no other POST targets, no page errors — Expected values to be strictly deep-equal:
+FAIL /mini/ iPhone 13 draw: one POST on double submit — posts 0
+FAIL /mini/ iPhone 13 draw: no false success on html — shows success
+FAIL /mini/ iPhone 13 draw: no false success on wrongid — shows success
+FAIL /mini/ iPhone 13 draw: no false success on offline — shows success
+FAIL /mini/ iPhone 13 draw: no false success on drop — shows success
+FAIL /mini/ iPhone 13 cart: chosen items sent, cart kept on failure — cart emptied
+FAIL /mini/ iPhone 13 no other POST targets, no page errors — Expected values to be strictly deep-equal:
+FAIL forms: 35

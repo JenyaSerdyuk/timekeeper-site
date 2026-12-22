@@ -1,0 +1,11 @@
+{
+  "name": "timekeeper-site-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bash tests/run-all.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

@@ -1,0 +1,7 @@
+null 422
+{"product":"","qty":1} 422
+{"product":"fake","qty":999999} 422
+{"product":"fake","qty":1} 422
+{"product":"Keychain","qty":999999} 422
+rows 0
+PASS WEB-01 invalid order lines rejected with 422, nothing stored

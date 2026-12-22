@@ -6,7 +6,7 @@ const S=await start(); const b=await chromium.launch(); let fails=0;
 const check=async(name,fn)=>{ try{ await fn(); console.log('ok  ',name) }catch(e){ fails++; console.log('FAIL',name,'—',e.message.split('\n')[0]) } };
 for(const [loc,dev] of [['/','iPhone 13'],['/','Desktop Chrome'],['/de/','iPhone 13'],['/ar/','Desktop Chrome'],['/mini/','iPhone 13']]){
  const c=await b.newContext({...devices[dev]}); const p=await c.newPage(); const errs=[]; const ext=[];
- p.on('pageerror',e=>errs.push(e.message)); p.on('request',r=>{ if(r.method()==='POST'&&!r.url().startsWith(S.url)) ext.push(r.url()) });
+ p.on('pageerror',e=>errs.push(e.message)); p.on('request',r=>{ if(r.method()==='POST'&&r.url()!==S.api) ext.push(r.url()) });
  await p.goto(S.url+loc); await p.waitForTimeout(1500);
  const tag=loc+' '+dev;
  const fill=(id,v)=>p.evaluate(([id,v])=>{ const i=document.getElementById(id); i.focus(); i.value=v; i.dispatchEvent(new Event('input',{bubbles:true})) },[id,v]);
@@ -16,7 +16,7 @@ for(const [loc,dev] of [['/','iPhone 13'],['/','Desktop Chrome'],['/de/','iPhone
  await check(tag+' draw: one POST on double submit',async()=>{
   await fill('rsvEmail','test@example.org'); await dbl('rsvForm'); await p.waitForTimeout(1200);
   assert.equal(S.posts.length,1,'posts '+S.posts.length);
-  assert.match(S.posts[0].type,/^application\/json/); assert.match(S.posts[0].key||'',/^[0-9a-f-]{36}$/);
+  assert.match(S.posts[0].type,/^application\/x-www-form-urlencoded/); assert.equal(S.posts[0].site,'tk'); assert.match(S.posts[0].key||'',/^[0-9a-f-]{36}$/);
   assert.equal(S.rows(),r0+1);
   assert.equal(await p.evaluate(()=>document.getElementById('rsvEmail').classList.contains('sent')),true,'no success state after receipt');
  });

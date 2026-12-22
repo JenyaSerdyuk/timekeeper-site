@@ -1,0 +1,36 @@
+ok   / iPhone 13 draw: one POST on double submit
+ok   / iPhone 13 draw: no false success on html
+ok   / iPhone 13 draw: no false success on wrongid
+ok   / iPhone 13 draw: no false success on offline
+ok   / iPhone 13 draw: no false success on drop
+ok   / iPhone 13 cart: chosen items sent, cart kept on failure
+ok   / iPhone 13 no other POST targets, no page errors
+ok   / Desktop Chrome draw: one POST on double submit
+ok   / Desktop Chrome draw: no false success on html
+ok   / Desktop Chrome draw: no false success on wrongid
+ok   / Desktop Chrome draw: no false success on offline
+ok   / Desktop Chrome draw: no false success on drop
+ok   / Desktop Chrome cart: chosen items sent, cart kept on failure
+ok   / Desktop Chrome no other POST targets, no page errors
+ok   /de/ iPhone 13 draw: one POST on double submit
+ok   /de/ iPhone 13 draw: no false success on html
+ok   /de/ iPhone 13 draw: no false success on wrongid
+ok   /de/ iPhone 13 draw: no false success on offline
+ok   /de/ iPhone 13 draw: no false success on drop
+ok   /de/ iPhone 13 cart: chosen items sent, cart kept on failure
+ok   /de/ iPhone 13 no other POST targets, no page errors
+ok   /ar/ Desktop Chrome draw: one POST on double submit
+ok   /ar/ Desktop Chrome draw: no false success on html
+ok   /ar/ Desktop Chrome draw: no false success on wrongid
+ok   /ar/ Desktop Chrome draw: no false success on offline
+ok   /ar/ Desktop Chrome draw: no false success on drop
+ok   /ar/ Desktop Chrome cart: chosen items sent, cart kept on failure
+ok   /ar/ Desktop Chrome no other POST targets, no page errors
+ok   /mini/ iPhone 13 draw: one POST on double submit
+ok   /mini/ iPhone 13 draw: no false success on html
+ok   /mini/ iPhone 13 draw: no false success on wrongid
+ok   /mini/ iPhone 13 draw: no false success on offline
+ok   /mini/ iPhone 13 draw: no false success on drop
+ok   /mini/ iPhone 13 cart: chosen items sent, cart kept on failure
+ok   /mini/ iPhone 13 no other POST targets, no page errors
+PASS forms

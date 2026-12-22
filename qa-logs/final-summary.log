@@ -1,0 +1,11 @@
+PASS order-validation.test
+PASS requests.test
+PASS e2e/forms.e2e
+PASS e2e/product.e2e
+PASS e2e/buttons.e2e
+PASS e2e/scroll.e2e
+PASS e2e/gestures.e2e
+FAIL e2e/pages.e2e (qa-logs/final-pages.e2e.log)
+exit 1
+
+--- after fixing the Mini privacy link: pages, forms, buttons rerun: PASS, PASS, PASS

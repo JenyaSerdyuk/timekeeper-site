@@ -1,0 +1,2 @@
+request not stored
+PASS server: catalog validation, server totals, idempotency 409, 400/403/413/415/422/429/503, no PII in logs

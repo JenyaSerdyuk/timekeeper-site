@@ -1,16 +1,14 @@
-ok   / chromium 768
 ok   / chromium 390
-FAIL / chromium 320 
-  CTA: form off screen 515,557,32,338
+ok   / chromium 768
 ok   / chromium 1366
-FAIL / chromium 1440 
-  CTA: form off screen -241,-199,929,1375
+ok   / chromium 320
+ok   / chromium 1440
 ok   / chromium 1920
-ok   /es/ chromium 320
 ok   /es/ chromium 390
+ok   /es/ chromium 320
 ok   /es/ chromium 768
-ok   /es/ chromium 1440
 ok   /es/ chromium 1366
+ok   /es/ chromium 1440
 ok   /es/ chromium 1920
 ok   /pt/ chromium 320
 ok   /pt/ chromium 390
@@ -18,8 +16,8 @@ ok   /pt/ chromium 768
 ok   /pt/ chromium 1366
 ok   /pt/ chromium 1440
 ok   /pt/ chromium 1920
-ok   /fr/ chromium 320
 ok   /fr/ chromium 390
+ok   /fr/ chromium 320
 ok   /fr/ chromium 768
 ok   /fr/ chromium 1366
 ok   /fr/ chromium 1440
@@ -30,8 +28,8 @@ ok   /de/ chromium 768
 ok   /de/ chromium 1366
 ok   /de/ chromium 1440
 ok   /de/ chromium 1920
-ok   /it/ chromium 320
 ok   /it/ chromium 390
+ok   /it/ chromium 320
 ok   /it/ chromium 768
 ok   /it/ chromium 1366
 ok   /it/ chromium 1440
@@ -46,23 +44,21 @@ ok   /ja/ chromium 390
 ok   /ja/ chromium 320
 ok   /ja/ chromium 768
 ok   /ja/ chromium 1366
-ok   /ja/ chromium 1920
 ok   /ja/ chromium 1440
+ok   /ja/ chromium 1920
 ok   /ko/ chromium 320
 ok   /ko/ chromium 390
 ok   /ko/ chromium 768
 ok   /ko/ chromium 1366
 ok   /ko/ chromium 1440
 ok   /ko/ chromium 1920
-FAIL /hi/ chromium 320 
-  CTA: form off screen 528,570,32,288
 ok   /hi/ chromium 390
+ok   /hi/ chromium 320
 ok   /hi/ chromium 768
 ok   /hi/ chromium 1366
-ok   /hi/ chromium 1920
 ok   /hi/ chromium 1440
-FAIL /ar/ chromium 320 
-  CTA: form off screen 528,570,32,288
+ok   /hi/ chromium 1920
+ok   /ar/ chromium 320
 ok   /ar/ chromium 390
 ok   /ar/ chromium 768
 ok   /ar/ chromium 1366
@@ -74,8 +70,7 @@ ok   /mini/ chromium 768
 ok   /mini/ chromium 1366
 ok   /mini/ chromium 1440
 ok   /mini/ chromium 1920
-FAIL links
-  /mini/ → privacy.html 404
-  /mini/ → owners.html 404
+ok   internal links
 ok   back navigation
-FAIL pages: 5
+PASS pages
+exit 0

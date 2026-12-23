@@ -94,14 +94,14 @@ ok   /ar/ without scripts: the text and a way to write are there
 ok   /mini/ 1440 Home from the last screen reaches the very top, the page still scrolls after it
 ok   /mini/ 1440 Back to top from the last screen reaches the very top, the page still scrolls after it
 ok   /mini/ 1440 PageUp goes from the text back to the first screen
-FAIL /mini/ 1440 the page does not move under the open cart; a closing cart lets taps through — Expected values to be strictly equal:  4938 !== 4373
+ok   /mini/ 1440 the page does not move under the open cart; a closing cart lets taps through
 ok   /mini/ 1440 no page errors
 ok   /mini/ 390 Home from the last screen reaches the very top, the page still scrolls after it
 ok   /mini/ 390 Back to top from the last screen reaches the very top, the page still scrolls after it
 ok   /mini/ 390 PageUp goes from the text back to the first screen
-FAIL /mini/ 390 the page does not move under the open cart; a closing cart lets taps through — Expected values to be strictly equal:  3630 !== 3278
+ok   /mini/ 390 the page does not move under the open cart; a closing cart lets taps through
 ok   /mini/ 390 no page errors
 ok   /mini/ phone on its side 844x390: the whole first screen fits
 ok   /mini/ phone on its side 667x375: the whole first screen fits
 ok   /mini/ without scripts: the text and a way to write are there
-FAIL registry: 2
+PASS registry

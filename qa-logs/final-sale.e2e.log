@@ -1,0 +1,123 @@
+ok   / no draw, no old price
+ok   / search data: one title and one heading inside a correct page, the facts can be read
+ok   / an old cart keeps only what is on sale
+ok   / the terms and the privacy policy stand at the send button and open
+ok   / the watch and the pendant cannot be ordered, the other two can
+ok   / links to the rules are there and work
+ok   / nothing goes to other companies
+ok   /es/ no draw, no old price
+ok   /es/ search data: one title and one heading inside a correct page, the facts can be read
+ok   /es/ an old cart keeps only what is on sale
+ok   /es/ the terms and the privacy policy stand at the send button and open
+ok   /es/ the watch and the pendant cannot be ordered, the other two can
+ok   /es/ links to the rules are there and work
+ok   /es/ nothing goes to other companies
+ok   /pt/ no draw, no old price
+ok   /pt/ search data: one title and one heading inside a correct page, the facts can be read
+ok   /pt/ an old cart keeps only what is on sale
+ok   /pt/ the terms and the privacy policy stand at the send button and open
+ok   /pt/ the watch and the pendant cannot be ordered, the other two can
+ok   /pt/ links to the rules are there and work
+ok   /pt/ nothing goes to other companies
+ok   /fr/ no draw, no old price
+ok   /fr/ search data: one title and one heading inside a correct page, the facts can be read
+ok   /fr/ an old cart keeps only what is on sale
+ok   /fr/ the terms and the privacy policy stand at the send button and open
+ok   /fr/ the watch and the pendant cannot be ordered, the other two can
+ok   /fr/ links to the rules are there and work
+ok   /fr/ nothing goes to other companies
+ok   /de/ no draw, no old price
+ok   /de/ search data: one title and one heading inside a correct page, the facts can be read
+ok   /de/ an old cart keeps only what is on sale
+ok   /de/ the terms and the privacy policy stand at the send button and open
+ok   /de/ the watch and the pendant cannot be ordered, the other two can
+ok   /de/ links to the rules are there and work
+ok   /de/ nothing goes to other companies
+ok   /it/ no draw, no old price
+ok   /it/ search data: one title and one heading inside a correct page, the facts can be read
+ok   /it/ an old cart keeps only what is on sale
+ok   /it/ the terms and the privacy policy stand at the send button and open
+ok   /it/ the watch and the pendant cannot be ordered, the other two can
+ok   /it/ links to the rules are there and work
+ok   /it/ nothing goes to other companies
+ok   /zh/ no draw, no old price
+ok   /zh/ search data: one title and one heading inside a correct page, the facts can be read
+ok   /zh/ an old cart keeps only what is on sale
+ok   /zh/ the terms and the privacy policy stand at the send button and open
+ok   /zh/ the watch and the pendant cannot be ordered, the other two can
+ok   /zh/ links to the rules are there and work
+ok   /zh/ nothing goes to other companies
+ok   /ja/ no draw, no old price
+ok   /ja/ search data: one title and one heading inside a correct page, the facts can be read
+ok   /ja/ an old cart keeps only what is on sale
+ok   /ja/ the terms and the privacy policy stand at the send button and open
+ok   /ja/ the watch and the pendant cannot be ordered, the other two can
+ok   /ja/ links to the rules are there and work
+ok   /ja/ nothing goes to other companies
+ok   /ko/ no draw, no old price
+ok   /ko/ search data: one title and one heading inside a correct page, the facts can be read
+ok   /ko/ an old cart keeps only what is on sale
+ok   /ko/ the terms and the privacy policy stand at the send button and open
+ok   /ko/ the watch and the pendant cannot be ordered, the other two can
+ok   /ko/ links to the rules are there and work
+ok   /ko/ nothing goes to other companies
+ok   /hi/ no draw, no old price
+ok   /hi/ search data: one title and one heading inside a correct page, the facts can be read
+ok   /hi/ an old cart keeps only what is on sale
+ok   /hi/ the terms and the privacy policy stand at the send button and open
+ok   /hi/ the watch and the pendant cannot be ordered, the other two can
+ok   /hi/ links to the rules are there and work
+ok   /hi/ nothing goes to other companies
+ok   /ar/ no draw, no old price
+ok   /ar/ search data: one title and one heading inside a correct page, the facts can be read
+ok   /ar/ an old cart keeps only what is on sale
+ok   /ar/ the terms and the privacy policy stand at the send button and open
+ok   /ar/ the watch and the pendant cannot be ordered, the other two can
+ok   /ar/ links to the rules are there and work
+ok   /ar/ nothing goes to other companies
+ok   /mini/ no draw, no old price
+ok   /mini/ search data: one title and one heading inside a correct page, the facts can be read
+ok   /mini/ an old cart keeps only what is on sale
+ok   /mini/ the terms and the privacy policy stand at the send button and open
+ok   /mini/ links to the rules are there and work
+ok   /mini/ nothing goes to other companies
+ok   paid 320 fits, no drafts, every link works
+ok   paid 390 fits, no drafts, every link works
+ok   paid 820 fits, no drafts, every link works
+ok   paid 1440 fits, no drafts, every link works
+ok   what-you-get 320 fits, no drafts, every link works
+ok   what-you-get 390 fits, no drafts, every link works
+ok   what-you-get 820 fits, no drafts, every link works
+ok   what-you-get 1440 fits, no drafts, every link works
+ok   terms 320 fits, no drafts, every link works
+ok   terms 390 fits, no drafts, every link works
+ok   terms 820 fits, no drafts, every link works
+ok   terms 1440 fits, no drafts, every link works
+ok   shipping 320 fits, no drafts, every link works
+ok   shipping 390 fits, no drafts, every link works
+ok   shipping 820 fits, no drafts, every link works
+ok   shipping 1440 fits, no drafts, every link works
+ok   returns 320 fits, no drafts, every link works
+ok   returns 390 fits, no drafts, every link works
+ok   returns 820 fits, no drafts, every link works
+ok   returns 1440 fits, no drafts, every link works
+ok   privacy 320 fits, no drafts, every link works
+ok   privacy 390 fits, no drafts, every link works
+ok   privacy 820 fits, no drafts, every link works
+ok   privacy 1440 fits, no drafts, every link works
+ok   cookies 320 fits, no drafts, every link works
+ok   cookies 390 fits, no drafts, every link works
+ok   cookies 820 fits, no drafts, every link works
+ok   cookies 1440 fits, no drafts, every link works
+ok   404 320 fits, no drafts, every link works
+ok   404 390 fits, no drafts, every link works
+ok   404 820 fits, no drafts, every link works
+ok   404 1440 fits, no drafts, every link works
+ok   sitemap and robots: every address exists
+ok   statistics: silent before the answer and after "No", also after a reload
+ok   statistics: "Yes" and "No" look the same and are on the screen in every language
+ok   statistics: after "Yes" both start, events hold products and sums, never a person
+ok   statistics: Global Privacy Control keeps everything off
+ok   payment: the visitor goes to the link of the payment company, the order is already saved
+ok   payment: any other address is ignored
+PASS sale

@@ -207,10 +207,22 @@ function receipt(o, id) { return o.type === 'tk_order' ? { saved: true, id: id, 
 
 function withPay(r, o, p, id) { if (o.type === 'tk_order') { var u = payLink(o, JSON.parse(p.body).order, id); if (u) r.pay = u; } return r; }
 
+/* Letters of the blockchain server ("your time has started", "the record is made") go out from the studio's Gmail.
+   Off until the script property MAIL_SECRET is set; the same value is the secret MAIL_SECRET of the server. A Gmail account sends about 100 letters a day. */
+function sendLetter(raw) {
+  var secret = PropertiesService.getScriptProperties().getProperty('MAIL_SECRET'), m = null;
+  try { m = JSON.parse(raw); } catch (e) { return false; }
+  if (!secret || secret.length < 24 || !m || m.secret !== secret || !isMail(m.to) || !isText(m.subject, 200) || !isText(m.text, 5000)) return false;
+  if (MailApp.getRemainingDailyQuota() < 1) return false;
+  MailApp.sendEmail(m.to, m.subject, m.text, { name: 'Time Keeper' });
+  return true;
+}
+
 function doPost(e) {
   var lock = null, news = null;
   try {
     var p = {}, q = (e && e.parameter) || {}, k;
+    if (q.site === 'mail') return answer({ sent: sendLetter(q.body) });
     for (k in q) p[k] = q[k];
     var id = p.id || ''; delete p.id;
     if (!UUID.test(id)) return answer({ saved: false, error: 400 });

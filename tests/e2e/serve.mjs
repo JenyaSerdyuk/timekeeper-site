@@ -7,6 +7,7 @@ import {extname,join,normalize as norm} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
 import vm from 'node:vm';
 import {onRequestPost} from '../../functions/api/requests.js';
+import {onRequest as onPoll,POLLS} from '../../functions/api/poll.js';
 const ROOT=new URL('../../',import.meta.url).pathname;
 const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2','.mp4':'video/mp4','.ico':'image/x-icon'};
 // st.all=true: the test page sells every product. The watch is the only one with versions, so the cart rules for versions stay tested while the watch itself is not on sale
@@ -28,12 +29,22 @@ export async function start(port=0){
    let out=await r.json(); if(r.status!==200) out={saved:false,error:r.status}; if(st.pay&&out.saved) out.pay=st.pay; if(st.mode==='wrongid') out={saved:true,id:'00000000-0000-4000-8000-000000000000'};
    res.writeHead(200,{'content-type':'application/json',...cors}); res.end(JSON.stringify(out));
  });
+ // the votes server on its own address: the real functions/api/poll.js with a database in memory. st.poll='on' puts the block into the page (the public page has none), st.pmode breaks the answer
+ const pdb=new DatabaseSync(':memory:'); pdb.exec(readFileSync(join(ROOT,'db/poll.sql'),'utf8')); st.pdb=pdb; st.pmode='ok'; st.pposts=[]; st.POLLS=POLLS;
+ const penv=()=>({POLL_ORIGINS:st.url,VOTES:{prepare:sql=>({bind:(...p)=>({run:()=>({success:true,meta:pdb.prepare(sql).run(...p)}),first:()=>pdb.prepare(sql).get(...p)??null,all:()=>({results:pdb.prepare(sql).all(...p)})})})}});
+ const votes=http.createServer(async(req,res)=>{ const ch=[]; for await(const c of req) ch.push(c); const body=Buffer.concat(ch).toString(); if(req.method==='POST') st.pposts.push(body);
+  if(st.pmode==='offline'){ req.socket.destroy(); return } if(st.pslow) await new Promise(k=>setTimeout(k,st.pslow));
+  const r=await onPoll({env:penv(),request:new Request('http://'+req.headers.host+'/api/poll',{method:req.method,headers:{origin:req.headers.origin||'','content-type':req.headers['content-type']||''},body:req.method==='POST'?body:undefined})});
+  if(st.pmode==='drop'&&req.method==='POST'){ req.socket.destroy(); return }
+  let out=await r.text(); if(st.pmode==='broken'&&req.method==='POST') out='{"voted":true}'; res.writeHead(r.status,Object.fromEntries(r.headers)); res.end(out||undefined) });
+ const block=()=>'<section class="cw" id="poll" aria-labelledby="pollQ" hidden><style>'+readFileSync(join(ROOT,'js/poll.css'),'utf8')+'</style><h2></h2></section><script>window.TK_POLL='+JSON.stringify(st.papi)+'</script><script>'+readFileSync(join(ROOT,'js/poll.js'),'utf8')+'</script>';
  const srv=http.createServer(async(req,res)=>{
   const u=new URL(req.url,'http://x');
   let p=decodeURIComponent(u.pathname); if(p.endsWith('/')) p+='index.html';
   const f=norm(join(ROOT,p)); if(!f.startsWith(ROOT)||!existsSync(f)||statSync(f).isDirectory()||[...st.block].some(b=>p.includes(b))){ res.writeHead(404); res.end(); return }
-  res.writeHead(200,{'content-type':TYPES[extname(f)]||'application/octet-stream'}); res.end(extname(f)==='.html'?(x=>st.all?x.replaceAll('dev:true','dev:false'):x)(readFileSync(f,'utf8')).replace(/https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/g,st.api):readFileSync(f));
+  res.writeHead(200,{'content-type':TYPES[extname(f)]||'application/octet-stream'}); res.end(extname(f)==='.html'?(x=>st.poll?x.replace('<section class="cw cw-dev" id="device">',m=>block()+m):x)((x=>st.all?x.replaceAll('dev:true','dev:false'):x)(readFileSync(f,'utf8'))).replace(/https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/g,st.api):readFileSync(f));
  });
  await new Promise(ok=>api.listen(0,'127.0.0.1',ok)); st.api='http://127.0.0.1:'+api.address().port+'/api/requests';
- return new Promise(ok=>srv.listen(port,'127.0.0.1',()=>{ st.url='http://127.0.0.1:'+srv.address().port; st.close=()=>{srv.close();api.close()}; ok(st) }));
+ await new Promise(ok=>votes.listen(0,'127.0.0.1',ok)); st.papi='http://127.0.0.1:'+votes.address().port+'/api/poll';
+ return new Promise(ok=>srv.listen(port,'127.0.0.1',()=>{ st.url='http://127.0.0.1:'+srv.address().port; st.close=()=>{srv.close();api.close();votes.close()}; ok(st) }));
 }

@@ -1,4 +1,12 @@
 import re,sys,json
+# The poll after "Ways to use it". Empty = the poll is not on the site. The address of the votes server goes here after the owner approves the answers and the server is deployed.
+POLL_API=''
+def poll(s):
+    if not POLL_API or 'id="poll"' not in s: return s
+    a=s.index('/*POLL-START*/'); b=s.index('/*POLL-END*/'); js=s[a:b]
+    if 'text:null' in js or not re.fullmatch(r'https://[\w.-]+/api/poll',POLL_API): raise SystemExit('the poll has answers without a text or a wrong address')
+    s=s.replace(' data-draft id="poll"',' id="poll"',1).replace('<script data-draft id="pollJs">','<script id="pollJs">window.TK_POLL='+json.dumps(POLL_API)+';',1)
+    return s
 def cut(s,start):
     # removes one <div>/<section> element together with everything inside it
     i=s.index(start); tag=re.match(r'<(\w+)',start).group(1); d=0
@@ -23,7 +31,7 @@ def tools_out(s):
         end='</style>' if m.group(0).startswith('<style') else '</script>'; e=s.index(end,m.start())+len(end); s=s[:m.start()]+s[e:]
     return s
 def build(proto,live):
-    s=tools_out(drafts(proto))
+    s=tools_out(drafts(poll(proto)))
     # head: the live head (lang, meta, icons, statistics) with the title inside it; the page itself comes from the prototype
     pt=s.index('</title>')+8; hb=live.index('<body>'); head=live[:hb]
     if '</title>' not in head: t=live[hb+6:live.index('</title>')+8]; assert t.startswith('<title>'); head=head.replace('</head>',t+'</head>',1)

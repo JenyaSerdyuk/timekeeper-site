@@ -91,7 +91,8 @@ function tkClean(p) {
     if (format === null || (start !== '' && !(Number.isSafeInteger(start) && start > 946684800000 && start < 4102444800000))) return null;
     return { type: 'tk_draw', email: email, format: format, start: start === '' ? '' : new Date(start).toISOString(), lang: lang };
   }
-  var o = p.order, seen = {}, lines = [], units = 0, total = 0;
+  var o = p.order, seen = {}, lines = [], units = 0, total = 0, begin = p.start === undefined || p.start === null ? '' : p.start;
+  if (begin !== '' && !(Number.isSafeInteger(begin) && begin > 946684800000 && begin < 4102444800000)) return null;
   if (p.type !== 'order' || !o || typeof o !== 'object' || Array.isArray(o)) return null;
   var name = tkStr(o.name, 120, true), comment = tkStr(o.comment, 500, false), country = tkStr(o.country, 500, false), chat = tkStr(o.chat, 500, false);
   if (!name || comment === null || country === null || chat === null) return null;
@@ -107,7 +108,7 @@ function tkClean(p) {
     lines.push(l.product + (item.versions[v] ? ' ' + item.versions[v] : '') + ' × ' + l.qty);
   }
   if (units > 60) return null;
-  return { type: 'tk_order', email: email, name: name, items: lines.join(', '), units: units, currency: '$', total: total, gift: o.gift ? 'yes' : 'no', country: country, chat: chat, comment: comment, lang: lang };
+  return { type: 'tk_order', email: email, name: name, items: lines.join(', '), units: units, currency: '$', total: total, gift: o.gift ? 'yes' : 'no', country: country, chat: chat, comment: comment, lang: lang, start: begin === '' ? '' : new Date(begin).toISOString() };
 }
 /* TK-END */
 
@@ -193,7 +194,7 @@ function notify(o, id) {
 var TABS = {
   reservation: ['Preorders', ['time', 'id', 'contact', 'qty', 'plan', 'pay', 'currency', 'total', 'now', 'rest', 'lang', 'variant', 'ref', 'page', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']],
   contact: ['Messages', ['time', 'id', 'email', 'whatsapp', 'message', 'lang', 'ref', 'page', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']],
-  tk_order: ['TK Orders', ['time', 'id', 'email', 'name', 'items', 'units', 'currency', 'total', 'gift', 'country', 'chat', 'comment', 'lang']],
+  tk_order: ['TK Orders', ['time', 'id', 'email', 'name', 'items', 'units', 'currency', 'total', 'gift', 'country', 'chat', 'comment', 'lang', 'start']],
   tk_draw: ['TK Draw', ['time', 'id', 'email', 'format', 'start', 'lang']],
   partner: ['Partners', ['time', 'id', 'email', 'code', 'lang', 'page', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']]
 };

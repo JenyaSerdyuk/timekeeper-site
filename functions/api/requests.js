@@ -11,13 +11,16 @@ const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const str=(x,max,need)=>{ if(x==null||x==='') return need?null:''; if(typeof x!=='string') return null; const t=x.trim().replace(/\s+/g,' '); if(need&&!t) return null; return t.length<=max?t:null };
 const mail=x=>{ const t=str(x,254,true); return t&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t)?t.toLowerCase():null };
 
+// the second when the count started on the visitor's page: null when absent, undefined when it is not a real time
+const begin=x=>x==null?null:Number.isSafeInteger(x)&&x>946684800000&&x<4102444800000?x:undefined;
+
 // Returns a normalized request or null. Nothing that fails here is ever stored.
 export function normalize(p){
  if(!isObj(p)||p.website) return null;
  if(p.type==='reservation'){
   const email=mail(p.email), format=str(p.format,LIMITS.format,false);
   if(!email||format==null) return null;
-  const start=p.start==null?null:(Number.isSafeInteger(p.start)&&p.start>946684800000&&p.start<4102444800000?p.start:undefined);
+  const start=begin(p.start);
   if(start===undefined) return null;
   return {type:'reservation',email,format,start,lang:str(p.lang,8,false)||''};
  }
@@ -35,10 +38,10 @@ export function normalize(p){
    units+=l.qty; total+=item.price*l.qty; items.push({product:l.product,version,variant:item.versions[version],qty:l.qty,price:item.price});
   }
   if(units>LIMITS.units) return null;
-  const opt=k=>str(o[k],LIMITS.text,false);
+  const opt=k=>str(o[k],LIMITS.text,false), start=begin(p.start); if(start===undefined) return null;
   const comment=opt('comment'), country=opt('country'), chat=opt('chat');
   if(comment==null||country==null||chat==null||(o.gift!=null&&typeof o.gift!=='boolean')) return null;
-  return {type:'order',email,order:{name,items,units,total,gift:!!o.gift,comment,country,chat},lang:str(p.lang,8,false)||''};
+  return {type:'order',email,order:{name,items,units,total,gift:!!o.gift,comment,country,chat},start,lang:str(p.lang,8,false)||''};
  }
  return null;
 }

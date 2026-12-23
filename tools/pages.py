@@ -2,6 +2,8 @@
 """The buyer's pages: what you get, terms, delivery, returns, privacy, cookies, 404. usage: pages.py OUT site|proto"""
 import sys,os
 OUT,MODE=sys.argv[1:3]; SITE=MODE=='site'
+from build import POLL_API
+POLL=bool(POLL_API) or not SITE # the poll is described on the site only when it is there
 DATE='December 23, 2026'
 MAIL='<a href="mailto:whytfnotinc@gmail.com">whytfnotinc@gmail.com</a>'
 CO='WHYTFNOT LLC, 525 Randall Ave Ste 100, Cheyenne, WY 82001, USA'
@@ -36,6 +38,8 @@ def page(name,title,desc,body,wide=False,robots=''):
     url='https://time.whytfnot.studio/'+name+'.html'
     head=('<link rel="canonical" href="%s"><link rel="icon" href="/tk-icon.ico" sizes="any"><meta property="og:title" content="%s · Time Keeper"><meta property="og:description" content="%s"><meta property="og:image" content="https://time.whytfnot.studio/img/og.jpg"><meta property="og:url" content="%s">'%(url,title,desc,url) if SITE else '')
     ft=''.join('<a href="%s%s.html"%s>%s</a>'%(R,n,' aria-current="page"' if n==name else '',t) for n,t in LINKS)
+    P1='<p>In the poll we keep the answers you marked, the time and a random number of your browser. The number is made when you vote. It is not connected with your name, your email or your order, and other visitors see only the totals.</p>'; P2=' and a random number of the poll. The number goes to us together with your vote, the rest stays on your device'
+    body=body.replace('@@P1@@',P1 if POLL else '').replace('@@P2@@',P2 if POLL else '. They stay on your device')
     h='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>%s · Time Keeper</title><meta name="description" content="%s">%s%s%s
 <style>%s</style></head><body><div class="w"><div class="top"><a class="logo" href="%s">Time Keeper</a><a class="back" href="%s">← Back to the site</a></div>
@@ -69,6 +73,7 @@ page('what-you-get','What you get','Size, weight and what a Time Keeper does. Ho
 <div class="go"><a class="btn" href="%s#device">Order</a></div>
 <h2>Questions</h2>
 <details><summary>Do I pay now?</summary><p>No. You send a request. It is free, and you can change your mind</p></details>
+<details><summary>Is the count on this site already mine?</summary><p>It is an example. It runs from the moment you first opened the site. Your own start is the second when you start your Time Keeper. That second is written to the blockchain</p></details>
 <details><summary>Can the count start in the past?</summary><p>Yes. Choose any date, for example your birthday, and the number will include every second since then. If that day was more than 31 years ago, choose the painting: the number is too long for the keychain</p></details>
 <details><summary>Can I return it?</summary><p>Yes, within 14 days after you get it, without a reason. <a href="%sreturns.html">How returns work</a></p></details>
 <details><summary>What if it breaks?</summary><p>We repair it, replace it or return your money. The guarantee is 1 year, and longer where the law gives you more. <a href="%sreturns.html">More about the guarantee</a></p></details>
@@ -84,7 +89,7 @@ page('terms','Terms of sale','The rules for ordering and buying a Time Keeper fr
 <h2>7. The record of your moment</h2><ul><li>When you start your Time Keeper, the time of the start is written to a public blockchain together with a number of your device and a number made from your 12 secret words. Your name and email are not written there.</li><li>This record is permanent. Nobody can change it or delete it, including you and us, also after a return.</li><li>If you choose a day to count from, it is written in an encrypted form. Only your 12 words open it.</li><li>The 12 words are the only key to your moment. We never ask for them. If you lose them, we can restore your access after we check that the moment is yours. This is a paid service with a waiting time of 30 days. You see the price before you order it.</li><li>The blockchain is a public network. We do not run it and we are not responsible for its work.</li></ul>
 <h2>8. An art object, not an investment</h2><p>Time Keeper is made to be used and to be passed on. We do not promise that its price will grow or that you will be able to sell it. Please do not buy it to earn money. You do not get shares, tokens or a part of our income.</p>
 <h2>9. Buyers in the USA: radio rules</h2>%s
-<h2>10. Safe use</h2><p>Keep the device away from water, fire and strong heat. Do not open it. It has a battery and small parts, so keep it away from small children.</p>
+<h2>10. Safe use</h2><p>Keep the device away from water, fire and strong heat. Do not open it. It has a battery and small parts, so keep it away from small children.</p><p>Electronics do not last forever. The battery, the screen and other parts can wear out, and we do not promise that a device will work for all time. The record of your start does not depend on the device, and a new Time Keeper can continue the same count.</p>
 <h2>11. Our responsibility</h2><p>We answer for what we sell as the law requires. As far as the law allows, we do not pay for indirect losses, and the most we pay for one order is the sum you paid for it. These limits do not apply where the law does not allow them, for example for harm to health.</p>
 <h2>12. Law</h2><p>These terms follow the laws of the State of Wyoming, USA. If you buy as a consumer, you also keep all the rights that the law of your country or state gives you, and you can go to a court where you live.</p>
 <h2>13. Changes</h2><p>We can change these terms. Your order follows the terms that were here on the day you paid.</p>
@@ -105,7 +110,7 @@ page('returns','Returns and guarantee','14 days to return a Time Keeper without 
 <h2>4. A letter you can use</h2><p>You can write in your own words or use this text:</p><div class="box" style="margin-top:0"><p>To WHYTFNOT LLC, whytfnotinc@gmail.com. I cancel my order of: (object). Ordered on / received on: (date). My name: (name). My address: (address). Date: (date).</p></div>'''%(DATE,MAIL))
 page('privacy','Privacy policy','What data the Time Keeper site collects, why, where it is kept and how to delete it.','''<h1>Privacy policy</h1><p class="d">Effective %s</p>
 <h2>1. Who we are</h2><p>This site is run by %s. For any question about your data write to %s.</p>
-<h2>2. What we collect</h2><ul><li>Your email address.</li><li>In an order: your name, the objects and their number, and, if you write them, your country, your WhatsApp or Telegram and a comment.</li><li>The time when your count started on this site and the language of the page.</li><li>After you agree to buy: your delivery address and what is needed for the delivery.</li></ul><p>The day you choose to count from stays in your browser. This site does not send it to us.</p>
+<h2>2. What we collect</h2><ul><li>Your email address.</li><li>In an order: your name, the objects and their number, and, if you write them, your country, your WhatsApp or Telegram and a comment.</li><li>The time when your count started on this site and the language of the page.</li><li>After you agree to buy: your delivery address and what is needed for the delivery.</li></ul><p>The day you choose to count from stays in your browser. This site does not send it to us.</p><p>The photos, videos and notes of your life line also stay only in your browser. This site does not send them to us. If you clear the browser, they are lost, and your email cannot bring them back. Your email is kept in your browser too, so that you do not type it again.</p><p>The page of owners is public. We put a person there only if this person asks for it, with the name, the photo and the words that they choose, and we take it down when they ask.</p>@@P1@@
 <h2>3. Why</h2><ul><li>To answer your request, to agree on the price and the delivery, to take the payment and to send your order.</li><li>To keep records of sales, as the law requires.</li></ul><p>We send news and offers only if you asked for them.</p>
 <h2>4. On what basis</h2><p>We need the data to do what you asked for before a purchase and to fulfil the contract, the law requires us to keep records of sales, and for statistics and advertising we ask for your consent.</p>
 <h2>5. Who helps us</h2><ul><li>Google (Google Sheets and Gmail): keeps the requests and our letters.</li><li>GitHub: hosts this site and sees technical data, for example your IP address.</li><li>A payment company, for example Stripe: takes the payment. We do not get your card number.</li><li>Delivery companies: get your name, address and phone.</li></ul><p>These companies work in the USA and in other countries, so your data can be processed there. We do not sell your data.</p>
@@ -116,7 +121,7 @@ page('privacy','Privacy policy','What data the Time Keeper site collects, why, w
 <h2>10. Children</h2><p>The site is not for children under 16. If a child sent us data, write to us and we delete it.</p>
 <h2>11. Changes</h2><p>We post changes on this page and change the date at the top.</p>'''%(DATE,CO,MAIL,R,MAIL))
 page('cookies','Cookies','What the Time Keeper site keeps in your browser and how to change your choice.','''<h1>Cookies</h1><p class="d">Effective %s</p>
-<h2>1. What the site needs to work</h2><p>The site keeps a few notes in your browser: your cart, your email so that you do not type it again, the time when your count started, the language and your answer about statistics. They stay on your device. You can delete them in the settings of your browser.</p>
+<h2>1. What the site needs to work</h2><p>The site keeps a few notes in your browser: your cart, your email so that you do not type it again, the time when your count started, your life line, the language, your answer about statistics@@P2@@. You can delete them in the settings of your browser.</p>
 <h2>2. Statistics and advertising</h2><p>With your consent we can use Google Analytics (cookies that start with _ga, up to 2 years) and Meta Pixel (the cookie _fbp, up to 90 days). Without your “Yes” they do not load. The site works the same if you say “No”.</p>
 <h2>3. Your choice</h2><p id="ckNow">You can change your answer here at any time.</p><p><button class="btn" type="button" id="ckBtn">Ask me again</button></p>
 <script>document.getElementById('ckBtn').onclick=function(){try{localStorage.removeItem('tk_stat')}catch(e){}if(window.tkAsk&&tkAsk())return;document.getElementById('ckNow').textContent='Statistics and advertising are off on this site now, so there is nothing to choose.'}</script>'''%DATE)

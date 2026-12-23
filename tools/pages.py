@@ -48,9 +48,9 @@ page('what-you-get','What you get','Size, weight and what a Time Keeper does. Ho
 <p class="lead">Two objects can be ordered now: a keychain and a painting. Both show your seconds in red digits</p>
 <div class="two">
 <section><img src="%simg/w/keychain-main.webp" alt="Time Keeper keychain" width="900" height="675"><div class="hd"><h3>Keychain</h3><span>$96</span></div>
-<dl><div><dt>Size</dt><dd>40 × 40 mm</dd></div><div><dt>Weight</dt><dd>20 g</dd></div><div><dt>Body</dt><dd>Brushed metal</dd></div><div><dt>Connection</dt><dd>Wi‑Fi</dd></div><div><dt>One charge</dt><dd>About a month</dd></div><div><dt>Water</dt><dd>Keep it away from water</dd></div></dl></section>
+<dl><div><dt>Size</dt><dd>40 × 40 mm</dd></div><div><dt>Weight</dt><dd>20 g</dd></div><div><dt>Body</dt><dd>Brushed metal</dd></div><div><dt>Screen</dt><dd>9 red digits, enough for 31 years</dd></div><div><dt>Connection</dt><dd>Wi‑Fi</dd></div><div><dt>One charge</dt><dd>About a month</dd></div><div><dt>Water</dt><dd>Keep it away from water</dd></div></dl></section>
 <section><img src="%simg/w/painting-wall.webp" alt="Time Keeper painting on a wall" width="900" height="675"><div class="hd"><h3>Painting</h3><span>$477</span></div>
-<dl><div><dt>Body</dt><dd>Metal</dd></div><div><dt>Place</dt><dd>On the wall</dd></div><div><dt>Screen</dt><dd>One window, red digits</dd></div><div><dt>Size and weight</dt><dd>We write them to you before you pay</dd></div></dl></section>
+<dl><div><dt>Body</dt><dd>Metal</dd></div><div><dt>Place</dt><dd>On the wall</dd></div><div><dt>Screen</dt><dd>10 red digits, enough for 316 years</dd></div><div><dt>Size and weight</dt><dd>We write them to you before you pay</dd></div></dl></section>
 </div>
 <h2>What it does</h2>
 <div class="four">
@@ -69,7 +69,7 @@ page('what-you-get','What you get','Size, weight and what a Time Keeper does. Ho
 <div class="go"><a class="btn" href="%s#device">Order</a></div>
 <h2>Questions</h2>
 <details><summary>Do I pay now?</summary><p>No. You send a request. It is free, and you can change your mind</p></details>
-<details><summary>Can the count start in the past?</summary><p>Yes. Choose any date, for example your birthday, and the number will include every second since then</p></details>
+<details><summary>Can the count start in the past?</summary><p>Yes. Choose any date, for example your birthday, and the number will include every second since then. If that day was more than 31 years ago, choose the painting: the number is too long for the keychain</p></details>
 <details><summary>Can I return it?</summary><p>Yes, within 14 days after you get it, without a reason. <a href="%sreturns.html">How returns work</a></p></details>
 <details><summary>What if it breaks?</summary><p>We repair it, replace it or return your money. The guarantee is 1 year, and longer where the law gives you more. <a href="%sreturns.html">More about the guarantee</a></p></details>
 <details><summary>Can I order the watch or the pendant?</summary><p>Not yet. They are still in development</p></details>

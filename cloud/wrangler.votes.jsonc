@@ -1,0 +1,13 @@
+{
+ // THE VOTES OF THE POLL. Own Worker, own database, address on workers.dev. No domain, no DNS, nothing shared with orders. Deploy only after the owner's yes.
+ // 1. wrangler d1 create timekeeper-votes  -> put the id below   2. wrangler d1 execute VOTES --remote -c cloud/wrangler.votes.jsonc --file db/poll.sql
+ // 3. wrangler deploy -c cloud/wrangler.votes.jsonc              4. put https://<address>/api/poll into POLL_API in tools/build.py
+ "name":"timekeeper-votes",
+ "main":"votes.js",
+ "compatibility_date":"2026-12-01",
+ "workers_dev":true,
+ "preview_urls":false,
+ "vars":{"POLL_ORIGINS":"https://time.whytfnot.studio"},
+ "d1_databases":[{"binding":"VOTES","database_name":"timekeeper-votes","database_id":"00000000-0000-0000-0000-000000000000"}],
+ "ratelimits":[{"name":"LIMITER","namespace_id":"51002","simple":{"limit":20,"period":60}}]
+}

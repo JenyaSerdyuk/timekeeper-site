@@ -1973,7 +1973,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     inp.classList.remove('bad');
     const D=P[dev], f=[NK[D.k]].concat(D.vars?[D.vars[D.vi||0].n]:[]).concat([EDS[dev][D.ed||0]]).join(' · ');
     if($('pBtn').disabled) return; $('pBtn').disabled=true; $('pOk').hidden=true; const r=await holdMail(inp,()=>reserve(v,f)); if(r===null) return; $('pBtn').disabled=false; if(!r){ $('pOk').textContent=failText(); $('pOk').hidden=false; return } sentTo(inp);
-    $('pOk').textContent='रिज़र्व हो गया: '+f+'। आपका पल: '+startStr()+'। यह अभी '+held()+' सेकंड और आपके लिए रखा है। आपके ईमेल पर मैसेज भेजा जा रहा है'; $('pOk').hidden=false;
+    $('pOk').textContent="रिक्वेस्ट मिल गई"; $('pOk').hidden=false;
   });
 
 

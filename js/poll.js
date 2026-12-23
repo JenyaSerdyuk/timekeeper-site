@@ -74,7 +74,7 @@
       catch(e){ busy=false; list.classList.remove('wait'); go.textContent=change?t.save:t.go; if(no) no.disabled=false; ready(); live.textContent=''; line(t.err,true) } }
   }
   function focus(){ var b=acts.querySelector('button'); if(b) b.focus({preventScroll:true}) }
-  function results(move){ clear(); box.dataset.state='results'; line(people(res.people)+'. '+t.sum); pick=new Set(res.mine);
+  function results(move){ clear(); box.dataset.state='results'; line(people(res.people)+(/zh|ja/.test(lang)?'。':'. ')+t.sum); pick=new Set(res.mine);
     var still=!move||matchMedia('(prefers-reduced-motion:reduce)').matches;
     CFG.options.forEach(function(o,i){ var r=row(o,i), v=res.counts[o.id]/res.people, my=pick.has(o.id); r.pc.textContent=PF.format(v); if(my){ r.l.classList.add('my'); r.l.appendChild(el('span','pl-live',t.mine)) }
       if(still){ r.fill.style.transition='none'; r.fill.style.transform='scaleX('+v+')' } else { r.fill.getBoundingClientRect(); requestAnimationFrame(function(){ requestAnimationFrame(function(){ r.fill.style.transform='scaleX('+v+')' }) }) } });

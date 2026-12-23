@@ -3305,7 +3305,7 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
    underneath every frame; a sticky screen is re-placed a frame late in some browsers (and in the device preview), which made
    "Take your time" and the counter twitch. Fixed never moves with the page, so the screen stands perfectly still */
 (function(){ const S=[...document.querySelectorAll('.splitsec')].map(sec=>[sec,sec.querySelector('.stick')]).filter(x=>x[1]);
-  function pin(){ const H=innerHeight; S.forEach(([sec,st])=>{ const r=sec.getBoundingClientRect(), on=r.top<=0&&r.bottom>=H;
+  function pin(){ const H=innerHeight; S.forEach(([sec,st])=>{ const r=sec.getBoundingClientRect(), on=r.top<=.5&&r.bottom>=H-1; /* Safari measures in fractions of a pixel */
       if(on!==(st.dataset.pin==='1')){ st.dataset.pin=on?'1':''; if(on){ st.style.position='fixed'; st.style.top='0'; st.style.left='0'; st.style.width='100%' } else { st.style.position=st.style.top=st.style.left=st.style.width='' } } }) }
   // leaving the opening scene for the white page: the last strip of the dark scene under the top bar fades out as it goes up,
   // so the page arrives fully white, with no dark band lingering at the top

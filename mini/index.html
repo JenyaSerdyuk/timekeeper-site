@@ -1535,7 +1535,6 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
         <div class="rsv-row"><span class="rsv-in" id="llRegIn"><input type="email" id="llRegEmail" placeholder="" autocomplete="email" aria-label="Start your life line: your email"><label class="tl-lab" for="llRegEmail">Start your life line</label></span><button class="btn" type="submit">Start</button></div>
         <p class="mono ll-reg-msg" id="llRegMsg"></p>
       </form>
-      <p class="ll-warn" id="llWarn">Photos, videos and notes are kept only in this browser. If you clear it, they are gone. Your email cannot bring them back</p>
       <div class="ll-tiles" id="llTiles" hidden></div>
     </div>
     <div class="ll-ed" id="llEd" hidden>
@@ -2655,7 +2654,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       inp.classList.remove('bad'); const r=await holdMail(inp,()=>reserve(v,'life line')); if(r===null) return; if(!r){ $('llRegMsg').textContent=failText(); return } regEmail=v; showMine();
     });
     if(regEmail) showMine();
-    getCloud().then(c=>{ if(c) $('llWarn').hidden=$('llEdWarn').hidden=true });
+    getCloud().then(c=>{ if(c) $('llEdWarn').hidden=true });
 
     // ---------- month editor ----------
     let edE=null, edFiles=[null,null,null,null];

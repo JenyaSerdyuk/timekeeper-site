@@ -1014,9 +1014,8 @@ html body .intro #rsvEmail{text-align:center!important}
 .p-acts.off .p-buy,.p-acts.off .p-buy:hover{background:#fff!important;color:#6b6b6b!important;box-shadow:inset 0 0 0 1px rgba(10,10,10,.2)!important;cursor:default}
 html body .p-acts.off .p-buy{width:100%}
 .co-ps{grid-template-columns:repeat(2,1fr)!important}.co-ps img{aspect-ratio:16/10!important}
-.p-info{margin:0;text-align:center!important;text-align-last:center!important}.p-info a{color:#0a0a0a;font-size:15px;text-underline-offset:4px}
 .mini-lg{display:flex;flex-wrap:wrap;gap:4px 22px}.mini-lg a{color:#0a0a0a;text-underline-offset:4px;font-size:15px}
-.half .foot .lg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-bottom:12px}.half .foot .lg a{color:inherit;text-decoration:none;padding:6px 0}.half .foot .lg a:hover{color:#0a0a0a;text-decoration:underline}
+.half .foot .lg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-bottom:12px}@media (max-width:860px){.half .foot .lg{gap:0 14px;font-size:10px;letter-spacing:.02em;margin-bottom:6px}}.half .foot .lg a{color:inherit;text-decoration:none;padding:6px 0}.half .foot .lg a:hover{color:#0a0a0a;text-decoration:underline}
 
 html:has(#co:not([hidden])),html:has(#tlLb:not([hidden])),html:has(#llBox:not([hidden])),html:has(#llEd:not([hidden])){overflow:hidden;scrollbar-gutter:stable}.co-in{overscroll-behavior:contain}
 @media (orientation:landscape) and (max-height:430px) and (max-width:860px){html body .intro .launch .ltag,html body .intro .launch .phrase{font-size:14px!important;line-height:1.25!important}}
@@ -1038,7 +1037,7 @@ html body .nav .cartb{margin-inline-end:-10px}
     <ul>
       <li><a href="#uses">Uses</a></li>
       <li><a href="#device">Formats</a></li>
-      <li><a href="#how">How it works</a></li>
+      <li><a href="#explain">How it works</a></li>
       <li><a href="what-you-get.html">What you get</a></li>
     </ul>
     <div class="nav-r"><a class="btn" href="#device">Reserve</a><button type="button" class="cartb" id="cartB" aria-label="Cart"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cartn" id="cartN" hidden>0</span></button></div>
@@ -1091,40 +1090,6 @@ html body .nav .cartb{margin-inline-end:-10px}
 <section class="cw" id="explain">
   <h2>What it is</h2>
   <div class="cw-t"><p>Time Keeper is an object at the intersection of philosophy, hardware and art. From the moment you start it, it fixes that moment on the blockchain and counts forever. It is bound to you and your family line for generations, like a never-ending family work of art.<button type="button" class="q" data-q="The start moment is written to a public blockchain. Nobody can change or delete it, including us." aria-label="More about this" aria-expanded="false">?</button></p></div>
-</section>
-
-<style>
-/* how it works: three steps, one height, one edge */
-.hw{list-style:none;margin:clamp(6px,1vw,14px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px)}
-.hw li{display:grid;grid-template-rows:auto auto 1fr;align-content:start;min-width:0}
-.hw-p{position:relative;aspect-ratio:1;background:#0f0f0f;overflow:hidden}
-.hw-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hw-p canvas{position:absolute;display:block}
-.hw-d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(6px,.7vw,10px)}
-.hw-d span{padding:.62em 1.1em;border:1px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font-size:clamp(15px,1.4vw,20px);line-height:1;font-variant-numeric:tabular-nums}
-.hw h3{margin:18px 0 8px;font-weight:400;font-size:clamp(19px,1.6vw,23px);line-height:1.2;letter-spacing:-.01em;color:#0a0a0a}
-.hw h3 span{color:#b5b5b5;margin-right:.5em;font-variant-numeric:tabular-nums}
-.hw p{margin:0;font-size:clamp(15px,1.15vw,18px);line-height:1.6;color:#2a2a2a}
-@media (max-width:860px){.hw{grid-template-columns:1fr;gap:18px}.hw li{grid-template-columns:minmax(112px,34%) 1fr;grid-template-rows:auto 1fr;column-gap:16px}.hw-p{grid-row:1/3;align-self:start}.hw h3{margin:2px 0 6px}.hw-d{flex-direction:column}.hw-d span{font-size:13px;padding:.5em 1em}}
-/* questions: the title stays in place while answers open */
-@media (min-width:861px){#faq{align-items:start}#faq>h2{margin-top:8px}}
-.fq{border-top:1px solid rgba(10,10,10,.12)}
-.fq details{border-bottom:1px solid rgba(10,10,10,.12)}
-.fq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;cursor:pointer;list-style:none;font-size:clamp(17px,1.35vw,21px);line-height:1.3;color:#0a0a0a}
-.fq summary::-webkit-details-marker{display:none}
-.fq summary::after{content:'';flex:none;width:13px;height:13px;background:linear-gradient(currentColor,currentColor) center/13px 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 13px no-repeat}
-.fq details[open] summary::after{background:linear-gradient(currentColor,currentColor) center/13px 1px no-repeat}
-.fq summary:focus-visible{outline:2px solid #0a0a0a;outline-offset:3px}
-.fq details p{margin:0 0 18px!important}
-/* only in the prototype: waits for the owner's facts, the site build removes it */
-.fq [data-draft] summary,.fq [data-draft] p{color:#a0a0a0}
-</style>
-<section class="cw" id="how">
-  <h2>How it works</h2>
-  <ol class="cw-full hw">
-    <li><div class="hw-p"><div class="hw-d" aria-hidden="true"><span>5</span><span>Nov</span><span>1981</span></div></div><h3><span>1</span>Choose the moment</h3><p>A birthday, a wedding, the birth of a child or right now</p></li>
-    <li><div class="hw-p"><img src="img/w/keychain-main.webp" alt="Time Keeper keychain" loading="lazy" decoding="async"></div><h3><span>2</span>Get your Time Keeper</h3><p>A metal keychain or a painting. It shows how many seconds have passed since that day</p></li>
-    <li><div class="hw-p" data-live="painting" data-from="1981-11-05"><img src="img/tk/painting_base.webp" alt="Time Keeper painting, the seconds are counting" loading="lazy" decoding="async"></div><h3><span>3</span>The count never stops</h3><p>It grows every second of your life, then stays with your family</p></li>
-  </ol>
 </section>
 
 <section class="cw cw-idea" id="idea">
@@ -1219,7 +1184,6 @@ html body .nav .cartb{margin-inline-end:-10px}
         <div class="ue" id="pExtra" hidden></div>
         <div class="eds" id="pEds" role="group" aria-label="Edition" hidden></div>
         <div class="p-acts"><button type="button" class="btn p-buy" id="pBuy">Buy</button><button type="button" class="btn p-add" id="pAdd">Add to cart</button><div class="btn p-add p-step" id="pStep" hidden><button type="button" id="pMi" aria-label="Remove one"><span class="pm"></span></button><output id="pQ" aria-live="polite">1</output><button type="button" id="pPl" aria-label="Add one"><span class="pm pl"></span></button></div></div>
-        <p class="p-info"><a href="what-you-get.html">What you get</a></p>
         <p class="p-f1000">“First 1000” — the first and most valuable collection, noticed by the most perceptive</p>
         <form class="res" id="pForm" novalidate hidden>
           <input type="email" id="pEmail" placeholder="your@email.com" autocomplete="email" aria-label="Email">
@@ -1288,7 +1252,6 @@ function draw(it,val){var d=it.d; it.num.textContent=fmt(val); if(!it.at.complet
   var s=String(Math.floor(val)%Math.pow(10,d.n)).padStart(d.n,'0'); if(it.s===s) return; it.s=s; var x=it.x,k=it.k;
   x.globalCompositeOperation='source-over'; x.fillStyle='#000'; x.fillRect(0,0,it.cv.width,it.cv.height); x.globalCompositeOperation='lighten';
   for(var i=0;i<d.n;i++){var on=SMAP[+s[i]],p=d.cells[i]; for(var q=0;q<on.length;q++){var j=SEGS.indexOf(on[q]); x.drawImage(it.at,j*d.cw,0,d.cw,d.ch,p[0]*k,p[1]*k,d.cw*k,d.ch*k)}}}
-document.querySelectorAll('[data-live]').forEach(function(b){var key=b.dataset.live,d=C.D[key],im=b.querySelector('img'),cv=document.createElement('canvas'); im.src=C.img+'tk/'+key+'_blank.webp'; cv.width=d.R[2]; cv.height=d.R[3]; cv.style.cssText='left:'+(d.R[0]/d.S*100)+'%;top:'+(d.R[1]/d.S*100)+'%;width:'+(d.R[2]/d.S*100)+'%;height:'+(d.R[3]/d.S*100)+'%'; b.appendChild(cv); var at=new Image(); at.src=C.img+'tk/'+key+'_seg.png'; items.push({r:{t:new Date(b.dataset.from+'T00:00').getTime()},d:d,cv:cv,x:cv.getContext('2d'),k:1,at:at,num:{},s:null})});
 var last=-1; function tick(){var now=Date.now(), sec=Math.floor(now/1000); if(sec!==last){last=sec; items.forEach(function(it){draw(it,Math.max(0,(now-it.r.t)/1000))})} tkLoop(tick)}
 items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0,(Date.now()-it.r.t)/1000))}}); tick();
 })()</script>
@@ -1454,7 +1417,6 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
         <div class="rsv-row"><span class="rsv-in" id="llRegIn"><input type="email" id="llRegEmail" placeholder="" autocomplete="email" aria-label="Start your life line: your email"><label class="tl-lab" for="llRegEmail">Start your life line</label></span><button class="btn" type="submit">Start</button></div>
         <p class="mono ll-reg-msg" id="llRegMsg"></p>
       </form>
-      <p class="ll-warn" id="llWarn">Photos, videos and notes are kept only in this browser. If you clear it, they are gone. Your email cannot bring them back</p>
       <div class="ll-tiles" id="llTiles" hidden></div>
     </div>
     <div class="ll-ed" id="llEd" hidden>
@@ -1492,8 +1454,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   <div class="stick">
     <div class="under"><div class="oscene" id="oScene" aria-hidden="true"><img id="oImg" src="img/w/scene.webp" alt=""></div><div class="owin" id="oWin"><svg id="oDigits" viewBox="-12 -6.5 146 31" preserveAspectRatio="xMidYMid meet"></svg><span class="yours on-metal" id="oYours">Your time since start</span></div><div class="obd" id="oBd"><div class="omodes" role="group" aria-label="Counting mode"><button type="button" data-m="now" aria-pressed="true">From now</button><button type="button" data-m="life" aria-pressed="false">From 0 to now</button><button type="button" data-m="back" aria-pressed="false">Hardcore backwards mode</button></div><p class="ohint" id="oHint"></p><div class="obsel" id="oBdate" hidden><select id="obD" aria-label="Day"><option value="">Day</option></select><select id="obM" aria-label="Month"><option value="">Month</option></select><select id="obY" aria-label="Year"><option value="">Year</option></select></div></div><p class="ophrase" id="oPhrase">Time is the only irreplaceable resource</p><a class="oorder" id="oOrder" href="#device">Order “First 1000”</a></div>
     <style>.outro-in{display:grid;gap:clamp(18px,3vw,34px);justify-items:center}.oclock{font-family:var(--f-display);font-weight:300;font-size:clamp(52px,10vw,160px);line-height:1;letter-spacing:-.03em;white-space:nowrap}</style>
-    <div class="tk-dim" id="oDim"></div><div class="half l" id="oL"><span class="cap mono">WHY TF NOT startup-studio</span><a class="totop mono" href="#top">Back to top</a><span class="name" id="oNameL">Time</span><span class="foot mono"><span class="lg"><a href="terms.html">Terms</a><a href="shipping.html">Delivery</a><a href="returns.html">Returns</a><a href="privacy.html">Privacy</a></span>© 2026 Time</span></div>
-    <div class="half r" id="oR"><span class="cap mono">WHY TF NOT startup-studio</span><span class="name">Time</span><span class="foot mono"><span class="lg" aria-hidden="true"><a href="terms.html" tabindex="-1">Terms</a><a href="shipping.html" tabindex="-1">Delivery</a><a href="returns.html" tabindex="-1">Returns</a><a href="privacy.html" tabindex="-1">Privacy</a></span>© 2026 Time</span></div>
+    <div class="tk-dim" id="oDim"></div><div class="half l" id="oL"><span class="cap mono">WHY TF NOT startup-studio</span><a class="totop mono" href="#top">Back to top</a><span class="name" id="oNameL">Time</span><span class="foot mono"><span class="lg"><a href="what-you-get.html">What you get</a><a href="terms.html">Terms</a><a href="shipping.html">Delivery</a><a href="returns.html">Returns</a><a href="privacy.html">Privacy</a></span>© 2026 Time</span></div>
+    <div class="half r" id="oR"><span class="cap mono">WHY TF NOT startup-studio</span><span class="name">Time</span><span class="foot mono"><span class="lg" aria-hidden="true"><a href="what-you-get.html" tabindex="-1">What you get</a><a href="terms.html" tabindex="-1">Terms</a><a href="shipping.html" tabindex="-1">Delivery</a><a href="returns.html" tabindex="-1">Returns</a><a href="privacy.html" tabindex="-1">Privacy</a></span>© 2026 Time</span></div>
     <style>.outro .totop{position:absolute;top:calc(28px + env(safe-area-inset-top,0px));line-height:inherit;left:max(24px,env(safe-area-inset-left,0px));text-decoration:none;color:var(--black)}.outro .totop:hover{text-decoration:underline}@media (max-width:600px){.outro .half .cap{top:calc(52px + env(safe-area-inset-top,0px))}}</style>
   </div>
 </section>
@@ -2579,7 +2541,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       inp.classList.remove('bad'); const r=await holdMail(inp,()=>reserve(v,'life line')); if(r===null) return; if(!r){ $('llRegMsg').textContent=failText(); return } regEmail=v; showMine();
     });
     if(regEmail) showMine();
-    getCloud().then(c=>{ if(c) $('llWarn').hidden=$('llEdWarn').hidden=true });
+    getCloud().then(c=>{ if(c) $('llEdWarn').hidden=true });
 
     // ---------- month editor ----------
     let edE=null, edFiles=[null,null,null,null];

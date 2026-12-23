@@ -53,32 +53,33 @@
     if(want&&want.slice().sort().join()!==r.mine.slice().sort().join()) throw 0; return r }
 
   var el=function(tag,cls,text){ var e=d.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e };
-  var h=box.querySelector('h2'), sub=el('p','pl-sub'), list=el('ul','pl-list'), note=el('p','pl-note'), acts=el('div','pl-acts'), live=el('p','pl-live'), pick=new Set(), res=null, busy=false;
-  h.id='pollQ'; h.textContent=t.q; sub.id='pollSub'; live.setAttribute('role','status'); note.id='pollNote'; list.setAttribute('role','group'); list.setAttribute('aria-labelledby','pollQ'); list.setAttribute('aria-describedby','pollSub');
-  [sub,list,note,acts,live].forEach(function(e){ box.appendChild(e) });
+  var h=box.querySelector('h2'), sub=el('p','pl-sub'), list=el('ul','pl-list'), acts=el('li','pl-acts'), live=el('p','pl-live'), pick=new Set(), res=null, busy=false;
+  h.id='pollQ'; h.textContent=t.q; sub.id='pollSub'; live.setAttribute('role','status'); list.setAttribute('role','group'); list.setAttribute('aria-labelledby','pollQ'); list.setAttribute('aria-describedby','pollSub');
+  [sub,list,live].forEach(function(e){ box.appendChild(e) });
   var btn=function(text,fn,ghost){ var b=el('button','btn'+(ghost?' btn-ghost':''),text); b.type='button'; b.onclick=fn; acts.appendChild(b); return b };
   function row(o,i,kind){ var li=el('li'), l=el(kind==='form'?'label':'div','pl-row'), c, pc=el('span','pl-pc'), bar=el('span','pl-bar');
-    if(kind==='form'){ c=el('input'); c.type='checkbox'; c.value=o.id; c.checked=pick.has(o.id) } else { c=el('span','pl-ck'); c.setAttribute('aria-hidden','true') }
-    bar.appendChild(el('i')); l.appendChild(c); l.appendChild(el('span','pl-t',label(o,i))); l.appendChild(pc); l.appendChild(bar); li.appendChild(l); list.appendChild(li); return {li:li,c:c,pc:pc,fill:bar.firstChild,l:l} }
-  function clear(){ list.textContent=''; acts.textContent=''; note.className='pl-note'; note.removeAttribute('role') }
+    var ck=el('span','pl-ck'); ck.setAttribute('aria-hidden','true'); if(kind==='form'){ c=el('input'); c.type='checkbox'; c.value=o.id; c.checked=pick.has(o.id) }
+    bar.appendChild(el('i')); l.appendChild(bar); if(c) l.appendChild(c); l.appendChild(el('span','pl-t',label(o,i))); l.appendChild(ck); l.appendChild(pc); li.appendChild(l); list.appendChild(li); return {li:li,c:c,pc:pc,fill:bar.firstChild,l:l} }
+  function clear(){ list.textContent=''; acts.textContent=''; line(t.hint) }
+  function line(text,bad){ sub.textContent=text; sub.className='pl-sub'+(bad?' err':''); if(bad) sub.setAttribute('role','alert'); else sub.removeAttribute('role') }
   function say(text){ live.textContent=''; setTimeout(function(){ live.textContent=text },60) }
 
-  function form(change){ clear(); box.dataset.state='form'; sub.textContent=t.hint; note.textContent=t.sum; note.classList.add('off');
+  function form(change){ clear(); box.dataset.state='form'; 
     var go=btn(change?t.save:t.go,send), no=change&&btn(t.no,function(){ if(!busy){ results(false); focus() } },true);
     var ready=function(){ go.disabled=busy||!pick.size };
-    CFG.options.forEach(function(o,i){ var r=row(o,i,'form'); r.c.onchange=function(){ if(busy){ r.c.checked=pick.has(o.id); return } r.c.checked?pick.add(o.id):pick.delete(o.id); ready() } }); ready();
-    async function send(){ if(busy||!pick.size) return; busy=true; ready(); if(no) no.disabled=true; go.textContent=t.wait; list.classList.add('wait'); note.textContent=t.sum; note.className='pl-note off'; note.removeAttribute('role'); say(t.wait);
+    CFG.options.forEach(function(o,i){ var r=row(o,i,'form'); r.c.onchange=function(){ if(busy){ r.c.checked=pick.has(o.id); return } r.c.checked?pick.add(o.id):pick.delete(o.id); ready() } }); list.appendChild(acts); ready();
+    async function send(){ if(busy||!pick.size) return; busy=true; ready(); if(no) no.disabled=true; go.textContent=t.wait; list.classList.add('wait'); line(t.hint); say(t.wait);
       if(!voter) newVoter();
       try{ var want=IDS.filter(function(k){ return pick.has(k) }); res=await ask(want); busy=false; list.classList.remove('wait'); results(true); focus(); say(people(res.people)) }
-      catch(e){ busy=false; list.classList.remove('wait'); go.textContent=change?t.save:t.go; if(no) no.disabled=false; ready(); live.textContent=''; note.className='pl-note err'; note.setAttribute('role','alert'); note.textContent=t.err } }
+      catch(e){ busy=false; list.classList.remove('wait'); go.textContent=change?t.save:t.go; if(no) no.disabled=false; ready(); live.textContent=''; line(t.err,true) } }
   }
   function focus(){ var b=acts.querySelector('button'); if(b) b.focus({preventScroll:true}) }
-  function results(move){ clear(); box.dataset.state='results'; sub.textContent=people(res.people); note.textContent=t.sum; pick=new Set(res.mine);
+  function results(move){ clear(); box.dataset.state='results'; line(people(res.people)+'. '+t.sum); pick=new Set(res.mine);
     var still=!move||matchMedia('(prefers-reduced-motion:reduce)').matches;
     CFG.options.forEach(function(o,i){ var r=row(o,i), v=res.counts[o.id]/res.people, my=pick.has(o.id); r.pc.textContent=PF.format(v); if(my){ r.l.classList.add('my'); r.l.appendChild(el('span','pl-live',t.mine)) }
       if(still){ r.fill.style.transition='none'; r.fill.style.transform='scaleX('+v+')' } else { r.fill.getBoundingClientRect(); requestAnimationFrame(function(){ requestAnimationFrame(function(){ r.fill.style.transform='scaleX('+v+')' }) }) } });
-    btn(t.edit,function(){ pick=new Set(res.mine); form(true); var f=list.querySelector('input'); if(f) f.focus({preventScroll:true}) },true) }
-  function off(){ clear(); box.dataset.state='off'; sub.textContent=t.off; note.textContent=t.sum; note.classList.add('off'); CFG.options.forEach(function(o,i){ row(o,i) }); btn(t.again,load,true) }
+    list.appendChild(acts); btn(t.edit,function(){ pick=new Set(res.mine); form(true); var f=list.querySelector('input'); if(f) f.focus({preventScroll:true}) },true) }
+  function off(){ clear(); box.dataset.state='off'; line(t.off); CFG.options.forEach(function(o,i){ row(o,i) }); list.appendChild(acts); btn(t.again,load,true) }
   async function load(){ if(busy) return; busy=true; var b=acts.querySelector('button'); if(b) b.disabled=true;
     try{ var r=await ask(); busy=false; if(r.voted){ res=r; results(true) } else form(false) }catch(e){ busy=false; off() } }
 

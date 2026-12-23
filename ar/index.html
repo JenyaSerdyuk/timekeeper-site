@@ -975,9 +975,8 @@ html body .intro #rsvEmail{text-align:center!important}
 .p-acts.off .p-buy,.p-acts.off .p-buy:hover{background:#fff!important;color:#6b6b6b!important;box-shadow:inset 0 0 0 1px rgba(10,10,10,.2)!important;cursor:default}
 html body .p-acts.off .p-buy{width:100%}
 .co-ps{grid-template-columns:repeat(2,1fr)!important}.co-ps img{aspect-ratio:16/10!important}
-.p-info{margin:0;text-align:center!important;text-align-last:center!important}.p-info a{color:#0a0a0a;font-size:15px;text-underline-offset:4px}
 .mini-lg{display:flex;flex-wrap:wrap;gap:4px 22px}.mini-lg a{color:#0a0a0a;text-underline-offset:4px;font-size:15px}
-.half .foot .lg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-bottom:12px}.half .foot .lg a{color:inherit;text-decoration:none;padding:6px 0}.half .foot .lg a:hover{color:#0a0a0a;text-decoration:underline}
+.half .foot .lg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-bottom:12px}@media (max-width:860px){.half .foot .lg{gap:0 14px;font-size:10px;letter-spacing:.02em;margin-bottom:6px}}.half .foot .lg a{color:inherit;text-decoration:none;padding:6px 0}.half .foot .lg a:hover{color:#0a0a0a;text-decoration:underline}
 
 html:has(#co:not([hidden])),html:has(#tlLb:not([hidden])),html:has(#llBox:not([hidden])),html:has(#llEd:not([hidden])){overflow:hidden;scrollbar-gutter:stable}.co-in{overscroll-behavior:contain}
 @media (orientation:landscape) and (max-height:430px) and (max-width:860px){html body .intro .launch .ltag,html body .intro .launch .phrase{font-size:14px!important;line-height:1.25!important}}
@@ -1376,7 +1375,6 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
         <div class="rsv-row"><span class="rsv-in" id="llRegIn"><input type="email" id="llRegEmail" placeholder="" autocomplete="email" aria-label="ابدأ خط حياتك: بريدك الإلكتروني"><label class="tl-lab" for="llRegEmail">ابدأ خط حياتك</label></span><button class="btn" type="submit">ابدأ</button></div>
         <p class="mono ll-reg-msg" id="llRegMsg"></p>
       </form>
-      <p class="ll-warn" id="llWarn">تُحفظ الصور والفيديوهات والملاحظات في هذا المتصفح فقط. إذا مسحت بياناته فستضيع، ولا يمكن لبريدك الإلكتروني استعادتها</p>
       <div class="ll-tiles" id="llTiles" hidden></div>
     </div>
     <div class="ll-ed" id="llEd" hidden>
@@ -1414,8 +1412,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   <div class="stick">
     <div class="under"><div class="oscene" id="oScene" aria-hidden="true"><img id="oImg" src="/img/w/scene.webp" alt=""></div><div class="owin" id="oWin"><svg id="oDigits" viewBox="-12 -6.5 146 31" preserveAspectRatio="xMidYMid meet"></svg><span class="yours on-metal" id="oYours">وقتك منذ البداية</span></div><div class="obd" id="oBd"><div class="omodes" role="group" aria-label="وضع العد"><button type="button" data-m="now" aria-pressed="true">من الآن</button><button type="button" data-m="life" aria-pressed="false">من 0 حتى الآن</button><button type="button" data-m="back" aria-pressed="false">وضع العد العكسي القاسي</button></div><p class="ohint" id="oHint"></p><div class="obsel" id="oBdate" hidden><select id="obD" aria-label="يوم"><option value="">يوم</option></select><select id="obM" aria-label="شهر"><option value="">شهر</option></select><select id="obY" aria-label="سنة"><option value="">سنة</option></select></div></div><p class="ophrase" id="oPhrase">الوقت هو المورد الوحيد الذي لا يُعوَّض</p><a class="oorder" id="oOrder" href="#device">اطلب “First 1000”</a></div>
     <style>.outro-in{display:grid;gap:clamp(18px,3vw,34px);justify-items:center}.oclock{font-family:var(--f-display);font-weight:300;font-size:clamp(52px,10vw,160px);line-height:1;letter-spacing:-.03em;white-space:nowrap}</style>
-    <div class="tk-dim" id="oDim"></div><div class="half l" id="oL"><span class="cap mono">WHY TF NOT استوديو الشركات الناشئة</span><a class="totop mono" href="#top">العودة إلى الأعلى</a><span class="name" id="oNameL">Time</span><span class="foot mono"><span class="lg"><a href="/terms.html">الشروط</a><a href="/shipping.html">التوصيل</a><a href="/returns.html">الإرجاع</a><a href="../privacy.html">الخصوصية</a><span class="en">EN</span></span>© 2026 Time</span></div>
-    <div class="half r" id="oR"><span class="cap mono">WHY TF NOT استوديو الشركات الناشئة</span><span class="name">Time</span><span class="foot mono"><span class="lg" aria-hidden="true"><a href="/terms.html" tabindex="-1">الشروط</a><a href="/shipping.html" tabindex="-1">التوصيل</a><a href="/returns.html" tabindex="-1">الإرجاع</a><a href="../privacy.html" tabindex="-1">الخصوصية</a><span class="en">EN</span></span>© 2026 Time</span></div>
+    <div class="tk-dim" id="oDim"></div><div class="half l" id="oL"><span class="cap mono">WHY TF NOT استوديو الشركات الناشئة</span><a class="totop mono" href="#top">العودة إلى الأعلى</a><span class="name" id="oNameL">Time</span><span class="foot mono"><span class="lg"><a href="/what-you-get.html">ماذا ستحصل عليه</a><a href="/terms.html">الشروط</a><a href="/shipping.html">التوصيل</a><a href="/returns.html">الإرجاع</a><a href="../privacy.html">الخصوصية</a><span class="en">EN</span></span>© 2026 Time</span></div>
+    <div class="half r" id="oR"><span class="cap mono">WHY TF NOT استوديو الشركات الناشئة</span><span class="name">Time</span><span class="foot mono"><span class="lg" aria-hidden="true"><a href="/what-you-get.html" tabindex="-1">ماذا ستحصل عليه</a><a href="/terms.html" tabindex="-1">الشروط</a><a href="/shipping.html" tabindex="-1">التوصيل</a><a href="/returns.html" tabindex="-1">الإرجاع</a><a href="../privacy.html" tabindex="-1">الخصوصية</a><span class="en">EN</span></span>© 2026 Time</span></div>
     <style>.outro .totop{position:absolute;top:calc(28px + env(safe-area-inset-top,0px));line-height:inherit;left:max(24px,env(safe-area-inset-left,0px));text-decoration:none;color:var(--black)}.outro .totop:hover{text-decoration:underline}@media (max-width:600px){.outro .half .cap{top:calc(52px + env(safe-area-inset-top,0px))}}</style>
   </div>
 </section>
@@ -2502,7 +2500,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       inp.classList.remove('bad'); const r=await holdMail(inp,()=>reserve(v,'life line')); if(r===null) return; if(!r){ $('llRegMsg').textContent=failText(); return } regEmail=v; showMine();
     });
     if(regEmail) showMine();
-    getCloud().then(c=>{ if(c) $('llWarn').hidden=$('llEdWarn').hidden=true });
+    getCloud().then(c=>{ if(c) $('llEdWarn').hidden=true });
 
     // ---------- month editor ----------
     let edE=null, edFiles=[null,null,null,null];

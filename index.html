@@ -1704,7 +1704,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     const over=()=>{ const sr=st.getBoundingClientRect(), fm=$('rsvForm'); let b=0; fm.querySelectorAll('input,button').forEach(e=>{ const r=e.getBoundingClientRect(); if(r.height) b=Math.max(b,r.bottom-ty(e)) }); if(low) document.querySelectorAll('.intro .launch a,.intro .launch button,.intro .launch select').forEach(m=>{ const r=m.getBoundingClientRect(); if(r.height&&!m.closest('.ltag,.phrase')&&(!m.checkVisibility||m.checkVisibility({visibilityProperty:true}))&&(m.closest('#iModes,.launch')&&!(m.closest('#rsvForm')&&!$('rsvEmail').getClientRects().length))) b=Math.max(b,r.bottom-ty(m)) }); if(!b) return 0; { const m=$('rsvMsg'); if(m&&m.textContent.trim()&&!m.matches('.err,.ok')) b=Math.max(b,m.getBoundingClientRect().bottom-ty(m)) }
       const tg=$('lTag'), t=tg.getBoundingClientRect().top-ty(tg)-sr.top; return Math.max(0,b-sr.top-(H-minB))+Math.max(0,minT-t) };
     // the size is worked out once per screen size and then reused, so a repeated layout (fonts, a resize, the address bar) never moves anything
-    const key=innerWidth+'x'+H+(window.__tkSettled?'s':''); if(phoneShrink.key===key){ if(phoneShrink.k<1){ window.__scK=phoneShrink.k; sceneLayout0() } return }
+    const key=innerWidth+'x'+H+(window.__tkSettled?'s':''); if(phoneShrink.key===key){ if(phoneShrink.k<1){ window.__scK=phoneShrink.k; sceneLayout0() } if(over()<1) return; /* measured too early once (about 1 opening in 30 on a 320 px phone): the field must always fit, so it is worked out again */ window.__scK=1; sceneLayout0() }
     if(over()<1){ phoneShrink.key=key; phoneShrink.k=1; return } let lo=0.15, hi=1; for(let i=0;i<9;i++){ const m=(lo+hi)/2; window.__scK=m; sceneLayout0(); if(over()<1) lo=m; else hi=m }
     lo=Math.floor(lo*200)/200; phoneShrink.key=key; phoneShrink.k=lo; window.__scK=lo; sceneLayout0() }
   function sceneLayout0(){
@@ -2756,7 +2756,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   RV.forEach(([el])=>el.classList.add('rv'));
   let rvOn=false;
   function revealIntro(ty){ const want=rvOn?ty>0.3:ty>=0.6; if(want===rvOn) return; rvOn=want; RV=innerWidth<=860?RV_PH:RV_PC;
-    RV.forEach(([el,d])=>{ el.style.transitionDelay=want?d+'s':'0s'; el.classList.toggle('in',want) }); try{ sceneLayout() }catch(e){} }
+    RV.forEach(([el,d])=>{ el.style.transitionDelay=want?d+'s':'0s'; el.classList.toggle('in',want) }); try{ sceneLayout() }catch(e){} if(want&&innerWidth<=860) setTimeout(()=>{ if(rvOn) try{ sceneLayout() }catch(e){} },2200) /* once the texts have settled: a size measured while they were still arriving is checked again */ }
   function frame(now){
     if(lenis) lenis.raf(now);
     const nowMs=Date.now(), el=(now-t0)/1000, W=innerWidth;

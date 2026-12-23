@@ -35,7 +35,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 [hidden]{display:none!important}
 body{margin:0;background:var(--white);color:var(--black);font-family:var(--f-body);font-size:clamp(15px,1.15vw,18px);line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--white)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--tk-top,var(--white))}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
@@ -77,7 +77,7 @@ em{font-style:italic;font-weight:300}
 
 /* launch screen */
 .intro .under{background:var(--white);color:var(--black)}
-.intro .half{box-shadow:0 0 0 1px var(--line)}
+
 .launch{display:grid;gap:22px;justify-items:center;width:100%;max-width:980px}
 .steps-l{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;color:#b5b5b5}
 .steps-l span{transition:color .4s}
@@ -1502,16 +1502,18 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   });
 
   let lenis=null;
+  // a press in the menu wins over a scene that is still riding: the ride stops at once and the page goes where it was asked to
+  function stopRide(){ stopRide.n=(stopRide.n||0)+1; IS.a=null; IS.blk=false; IS.ga=false; OS.a=null; OS.ga=false; OS.q=0; autoGo=null; iGo.p=null }
   if(window.Lenis && !reduce){
     lenis=new Lenis({lerp:0.1}); window._lenis=lenis;
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
       const id=a.getAttribute('href'); const t=document.querySelector(id); if(!t) return; e.preventDefault();
-      window._navJump=true; if(lenis.isStopped) lenis.start(); /* started only now: starting it later, when a scene lets go, would cut this very move short */ lenis.scrollTo(t,{force:true,offset:id==='#top'?0:-58,onComplete:()=>{ window._navJump=false }}); setTimeout(()=>{ window._navJump=false },3500);
+      stopRide(); window._navJump=window._menuGo=true; const mine=stopRide.n; if(lenis.isStopped) lenis.start(); /* started only now: starting it later, when a scene lets go, would cut this very move short */ lenis.scrollTo(t,{force:true,offset:id==='#top'?0:-58,onComplete:()=>{ if(mine===stopRide.n) window._navJump=window._menuGo=false }}); setTimeout(()=>{ if(mine===stopRide.n) window._navJump=window._menuGo=false },3500);
     }));
   } else {
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
       const id=a.getAttribute('href'); let t=null; try{ t=document.querySelector(id) }catch(_){} if(!t) return; e.preventDefault();
-      window._navJump=true; scrollTo(0,id==='#top'?0:t.getBoundingClientRect().top+scrollY-58); setTimeout(()=>{ window._navJump=false },700);
+      stopRide(); window._navJump=true; scrollTo(0,id==='#top'?0:t.getBoundingClientRect().top+scrollY-58); setTimeout(()=>{ window._navJump=false },700);
     }));
   }
   // a link straight to a section (#device from an ad) skips the intro scene
@@ -1537,8 +1539,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       // so the curtains always part in the centre and never cut a letter
       const nm=[p[0].querySelector('.name'),p[1].querySelector('.name')]; nm.forEach(n=>n&&(n.style.translate='')); const g=seam(p[2],p[0]), mid=p[0].clientWidth/2, d=Math.round((mid-g)*10)/10;
       const dw=0; /* the word stays exactly in the centre; the curtains part in the gap between its letters closest to the middle */ const x=Math.round(g+dw); seams[i]=x; /* the word shifts a little and the gap between its letters lands practically in the centre (both moves stay small) */
-      p[0].style.clipPath='inset(0 '+(p[0].clientWidth-x-1)+'px 0 0)';
-      p[1].style.clipPath='inset(0 0 0 '+x+'px)';
+      p[0].style.clipPath='inset(0 '+(p[0].clientWidth-x-3)+'px -200px 0)';
+      p[1].style.clipPath='inset(0 0 -200px '+x+'px)';
       // first scene: the "WHY TF NOT startup-studio" line moves sideways just enough that the parting line runs through the space between two words, not through a letter
       if(i===0){ const cs=[p[0].querySelector('.cap'),p[1].querySelector('.cap')]; cs.forEach(c=>c&&(c.style.translate=''));
         const c=cs[0], t=c&&c.firstChild; if(t&&t.nodeType===3){ const r=document.createRange(), L=p[0].getBoundingClientRect().left; let best=null;
@@ -1662,7 +1664,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     bindLast();
     const S=SCENES.painting, st=document.querySelector('.intro .stick'), W=st.clientWidth, H=st.clientHeight, sr=st.getBoundingClientRect();
     const mx=Math.max(32,Math.round(W*0.045)), gap=Math.max(40,Math.round(W*0.04)), colW0=Math.round(W*0.56);
-    const fz=Math.max(17,Math.min(26,Math.round((W-2*mx-colW0-gap)/21)));
+    const low=H<430, fz=low?Math.max(12.5,Math.min(17,Math.round(H/22*2)/2)):Math.max(17,Math.min(26,Math.round((W-2*mx-colW0-gap)/21)));
     [tg,ph].forEach(e=>e.style.setProperty('font-size',fz+'px','important'));
     md.querySelectorAll('.omodes button').forEach(b=>{ b.style.height=Math.round(fz*1.45)+'px'; b.style.fontSize=(Math.round(fz*0.56*2)/2)+'px'; b.style.padding='0 '+Math.round(fz*0.75)+'px' });
     md.querySelectorAll('.obsel select').forEach(x=>{ x.style.height=Math.round(fz*1.6)+'px'; x.style.fontSize=Math.round(fz*0.7)+'px' });
@@ -1743,17 +1745,17 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       const R=e=>{ const k=e.style.transform; if(e!==md) e.style.transform='none'; const r=e.getBoundingClientRect(); if(e!==md) e.style.transform=k; return {t:r.top-sr.top,h:r.height} }, A=R(lt), B=R(ph), F=R(fm);
       // the modes always take the room they need with the date fields shown, so switching modes never moves anything
       const bd=$('iBdate'), bh=bd&&bd.hidden; if(bh){ bd.hidden=false; bd.style.visibility='hidden' } const M=R(md); if(bh){ bd.hidden=true; bd.style.visibility='' }
-      const phone=innerWidth<=860, minT=phone?36:12, minB=phone?24:12, avail=H-minT-minB, extra=avail-(A.h+P+M.h+B.h+F.h);
+      const phone=innerWidth<=860, low=H<430&&W>H, minT=phone&&!low?36:12, minB=phone?(low?8:24):12, avail=H-minT-minB, extra=avail-(A.h+P+M.h+B.h+F.h);
       // one rhythm: fixed spaces between the blocks (the modes belong to the painting, so they sit closest); whatever room is left
       // goes above and below the whole group, so the group stays together in the middle of the screen
       let gT=phone?28:22, g1=phone?14:12, gB=phone?46:6, gF=phone?24:18; /* phone: more air between the buttons and the text under them */ const sumG=gT+g1+gB+gF;
-      let free=extra-sumG; if(free<0){ const k=Math.max(0.5,(extra)/sumG); gT*=k; g1*=k; gB*=k; gF*=k; free=0 }
+      let free=extra-sumG; if(free<0){ const k=Math.max(low?0.2:0.5,(extra)/sumG); gT*=k; g1*=k; gB*=k; gF*=k; free=0 }
       const y0=minT+free/2, pT=y0+A.h+gT, pB=pT+P, yM=pB+g1, yB=yM+M.h+gB, yF=yB+B.h+gF;
       if(/[?&]top\b/.test(location.search)){ const z0=minT+free/2, zP=z0, zM=zP+P+g1, zA=zM+M.h+gB, zB=zA+A.h+gB*0.6, zF=zB+B.h+gF;
         top=zP-S.obj[1]*sc; sceneLayout.g1=g1; lt.style.translate='0 '+Math.round(zA-A.t)+'px'; md.style.top=Math.round(zM)+'px'; place2(ph,zB); place2(fm,zF) } else {
       top=pT-S.obj[1]*sc; sceneLayout.g1=g1;
       lt.style.translate='0 '+Math.round(y0-A.t)+'px'; md.style.top=Math.round(yM)+'px'; place2(ph,yB); place2(fm,yF) } }
-    const im=$('sceneImg'); im.style.width=S.W+'px'; im.style.height=S.H+'px'; im.style.transform='translate('+left+'px,'+top+'px) scale('+sc+')'; { const mk=(W<=860&&scKey==='painting'&&(window.__scK||1)<0.999)?'radial-gradient(closest-side,#000 55%,transparent 100%)':''; /* short phones: the smaller photo melts into the dark around it, no visible edge */ im.style.maskImage=mk; im.style.webkitMaskImage=mk; const scn=$('scene'); if(scn) scn.classList.toggle('tk-small',!!mk) }
+    const im=$('sceneImg'); im.style.width=S.W+'px'; im.style.height=S.H+'px'; im.style.transform='translate('+left+'px,'+top+'px) scale('+sc+')'; { const mk=(scKey==='painting'&&(W<=860&&(window.__scK||1)<0.999||H<430&&W>H))?'radial-gradient(closest-side,#000 55%,transparent 100%)':''; /* short phones: the smaller photo melts into the dark around it, no visible edge */ im.style.maskImage=mk; im.style.webkitMaskImage=mk; const scn=$('scene'); if(scn) scn.classList.toggle('tk-small',!!mk) }
     const w=$('sceneWin'); w.style.width=(S.w*sc)+'px'; w.style.height=(S.h*sc)+'px'; w.style.left=(left+S.cx*sc)+'px'; w.style.top=(top+S.cy*sc)+'px'; w.style.transform='translate(-50%,-50%) rotate('+S.ang+'deg)'; w.style.background=S.bg||'transparent'; if(scKey==='painting'){ const tp=$('tyt').firstElementChild; if(tp.dataset.pc) requestAnimationFrame(()=>{ try{ posTyt() }catch(e){} }); else tp.style.top=(top+S.cy*sc-S.h*sc/2-Math.max(28,S.h*sc*0.9))+'px';  } w.style.borderRadius=S.rad?(S.rad*sc)+'px':'3px';
     { const u='url("'+S.src+'")'; const sc0=$('scene'); if(sc0&&sc0.dataset.sbg!==u){ sc0.dataset.sbg=u; sc0.style.setProperty('--sbg',u) } const os=$('oScene'); if(os&&!os.dataset.sbg){ os.dataset.sbg=1; os.style.setProperty('--sbg','url("'+SCENES.painting.src+'")') } }
     if(scKey==='painting'){ sceneLayout.geo={sc,left,top,W,H}; if(typeof oLayout==='function') try{ oLayout() }catch(e){} }
@@ -1786,7 +1788,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     const rf=sceneLayout.ref||{top0:(stp.bottom-sr.top)+24,bot0:(bt.top-sr.top)-24}; const band=Math.max(120,rf.bot0-rf.top0); let sc=Math.min(0.80*W/S.obj[2],0.92*band/S.obj[3]), left=W/2-(S.obj[0]+S.obj[2]/2)*sc, top=H/2-(S.obj[1]+S.obj[3]/2)*sc;
     // the last screen's painting is exactly the first screen's: same size, same place
     { const g=sceneLayout.geo; if(g&&Math.abs(g.W-W)<2&&Math.abs(g.H-H)<2){ sc=g.sc; left=g.left; top=g.top } }
-    const im=$('oImg'); im.style.width=S.W+'px'; im.style.height=S.H+'px'; im.style.transform='translate('+left+'px,'+top+'px) scale('+sc+')';
+    const im=$('oImg'); im.style.width=S.W+'px'; im.style.height=S.H+'px'; im.style.transform='translate('+left+'px,'+top+'px) scale('+sc+')'; { const mk=H<430&&W>H?'radial-gradient(closest-side,#000 55%,transparent 100%)':''; im.style.maskImage=mk; im.style.webkitMaskImage=mk; $('oScene').classList.toggle('tk-small',!!mk) }
     const w=$('oWin'), cy=top+S.cy*sc, wh=S.h*sc; w.style.width=(S.w*sc)+'px'; w.style.height=wh+'px'; w.style.left=(left+S.cx*sc)+'px'; w.style.top=cy+'px';
     $('oPhrase').style.top=(top+S.obj[1]*sc-Math.max(18,H*0.03))+'px';
     // the buttons above the painting stay inside the painting's left and right edges (smaller when needed)
@@ -1821,7 +1823,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
         const S=SCENES.painting, m=new DOMMatrix(getComputedStyle($('oImg')).transform), pw=S.obj[2]*m.a; if(!(pw>0)) return; const tr=op.style.transform; op.style.transform='none'; const rg=document.createRange(); rg.selectNodeContents(op);
         let f=parseFloat(getComputedStyle(op).fontSize)||40, n=0; while(rg.getBoundingClientRect().width>pw&&f>14&&n<80){ f-=0.5; n++; op.style.fontSize=f+'px' } op.style.transform=tr; return }
       const S=SCENES.painting, m=new DOMMatrix(getComputedStyle($('oImg')).transform), W=document.querySelector('.outro .stick').clientWidth;
-      const l=m.e+S.obj[0]*m.a, r=W-(m.e+(S.obj[0]+S.obj[2])*m.a); if(!(l>=0&&r>=0)) return; op.style.left=Math.round(l)+'px'; op.style.right=Math.round(r)+'px'; op.style.paddingInline='0'; op.style.textWrap='balance';
+      const side=innerHeight<460&&W>innerHeight, l=side?40:m.e+S.obj[0]*m.a, r=side?40:W-(m.e+(S.obj[0]+S.obj[2])*m.a); if(!(l>=0&&r>=0)) return; op.style.left=Math.round(l)+'px'; op.style.right=Math.round(r)+'px'; op.style.paddingInline='0'; op.style.textWrap='balance';
       let f=parseFloat(getComputedStyle(op).fontSize)||24; op.style.whiteSpace='normal'; while(f>14&&op.scrollWidth>op.clientWidth+1){ f-=1; op.style.fontSize=f+'px' } },0) }
   // last screen on a computer: the painting stands where it stands on the first screen (left); buttons, Order and the line above follow it
   function oSplit(){ const ob=$('oBd'), od=$('oOrder'), op=$('oPhrase'); const on=document.documentElement.classList.contains('tk-split')&&innerWidth>860, g=sceneLayout.geo;
@@ -2621,7 +2623,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   // black screen with the counter: if the visitor does nothing for 1 s, the painting comes in by itself
   let lastIn=performance.now(), autoGo=null;
   let lastDir=1, tY=null;
-  ['wheel','touchmove','keydown','pointerdown'].forEach(ev=>addEventListener(ev,e=>{ lastIn=performance.now(); if(autoGo){ autoGo=null; window._navJump=false }
+  ['wheel','touchmove','keydown','pointerdown'].forEach(ev=>addEventListener(ev,e=>{ lastIn=performance.now(); if(autoGo){ autoGo=null; if(!window._menuGo) window._navJump=false }
     if(e.type==='wheel'&&e.deltaY) lastDir=e.deltaY>0?1:-1;
     if(e.type==='keydown'){ if(['ArrowDown','PageDown',' ','End'].includes(e.key)) lastDir=1; if(['ArrowUp','PageUp','Home'].includes(e.key)) lastDir=-1 }
     if(e.type==='touchmove'&&e.touches[0]){ const y=e.touches[0].clientY; if(tY!=null&&Math.abs(y-tY)>2) lastDir=y<tY?1:-1; tY=y } },{passive:true}));
@@ -2658,7 +2660,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     if(dir>0){ if(v<0.44) iTo(secY(GI,0.46),1500); else if(v<0.995) iTo(secY(GI,1),1190) }
     else { if(v>0.5) iTo(secY(GI,0.46),1500); else if(v>0.005) iTo(secY(GI,0),1500) } }
   function stepIntro(now){
-    if(IS.a){ if(IS.a.y0==null) IS.a.y0=scrollY; const k=Math.min(1,(now-IS.a.t0)/IS.a.dur); jumpTo(IS.a.y0+(IS.a.y1-IS.a.y0)*sm(k)); if(k>=1){ IS.blk=Math.abs(IS.a.y1-secY(GI,0.46))<2; IS.a=null; IS.arr=now; IS.ga=true; setTimeout(()=>{ if(!IS.a) window._navJump=false },60) } }
+    if(IS.a){ if(IS.a.y0==null) IS.a.y0=scrollY; const k=Math.min(1,(now-IS.a.t0)/IS.a.dur); jumpTo(IS.a.y0+(IS.a.y1-IS.a.y0)*sm(k)); if(k>=1){ IS.blk=Math.abs(IS.a.y1-secY(GI,0.46))<2; IS.a=null; IS.arr=now; IS.ga=true; setTimeout(()=>{ if(!IS.a&&!window._menuGo) window._navJump=false },60) } }
     // black screen with the counter: 1 s after it settles, if nothing was touched, the painting and its texts come in by themselves
     if(!IS.a&&IS.blk&&!iDone){ if(Math.abs(scrollY-secY(GI,0.46))>4) IS.blk=false; else if(now-Math.max(IS.arr,lastIn)>=150){ IS.blk=false; iGo(1) } /* the painting starts to show 1 s after the black screen settles */ }
     // coming back up from the page below: however fast the flick, the page stops exactly on the painting (it never flies on to black or TIME)
@@ -2723,9 +2725,9 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   addEventListener('wheel',e=>{ const n=performance.now(), a=Math.abs(e.deltaY); const sg=Math.sign(e.deltaY), fresh=n-OS.lastW>180||(a>=3&&a>OS.lastAbs*1.25+1)||(sg&&OS.sg&&sg!==OS.sg); OS.lastW=n; OS.lastAbs=a; if(sg) OS.sg=sg; if(fresh) OS.ga=false; if(!OS.z||e.ctrlKey) return; if(fresh&&a>0) oStep(e.deltaY>0?1:-1) },{passive:true});
   addEventListener('touchstart',e=>{ OS.ty0=e.touches[0]?e.touches[0].clientY:null; OS.td=false },{passive:true});
   addEventListener('touchmove',e=>{ if(!OS.z||OS.td||OS.ty0==null||!e.touches[0]) return; const d=OS.ty0-e.touches[0].clientY; if(Math.abs(d)>14){ OS.td=true; oStep(d>0?1:-1) } },{passive:true});
-  addEventListener('keydown',e=>{ if(!OS.z||OS.a||isField(e.target)) return; if(['ArrowDown','PageDown',' ','End'].includes(e.key)) oStep(1); else if(['ArrowUp','PageUp'].includes(e.key)) oStep(-1) });
+  addEventListener('keydown',e=>{ if(!OS.z||OS.a||isField(e.target)) return; const back=e.key===' '&&e.shiftKey; if(!back&&['ArrowDown','PageDown',' ','End'].includes(e.key)) oStep(1); else if(back||['ArrowUp','PageUp'].includes(e.key)) oStep(-1) });
   function outroHold(now){
-    if(OS.a){ const k=Math.min(1,(now-OS.a.t0)/OS.a.dur); jumpTo(OS.a.y0+(OS.a.y1-OS.a.y0)*sm(k)); if(k>=1){ OS.a=null; if(OS.out){ OS.out=false; OS.q=0 } OS.ga=true; if(OS.q){ const d=OS.q; OS.q=0; oStep(d) } if(!OS.a) setTimeout(()=>{ if(!OS.a) window._navJump=false },60) } }
+    if(OS.a){ const k=Math.min(1,(now-OS.a.t0)/OS.a.dur); jumpTo(OS.a.y0+(OS.a.y1-OS.a.y0)*sm(k)); if(k>=1){ OS.a=null; if(OS.out){ OS.out=false; OS.q=0 } OS.ga=true; if(OS.q){ const d=OS.q; OS.q=0; oStep(d) } if(!OS.a) setTimeout(()=>{ if(!OS.a&&!window._menuGo) window._navJump=false },60) } }
     // safety: the scroll is never left locked when no scene is playing
     if(window._navJump&&!OS.a&&!IS.a){ OS.njt=OS.njt||now; if(now-OS.njt>4000){ window._navJump=false; OS.njt=0 } } else OS.njt=0;
     if(OS.ga&&now-(OS.lastW||0)>200) OS.ga=false;
@@ -3225,7 +3227,7 @@ html.tk-split body .intro .launch:not(.ref) #lTag .tl2,html.tk-split body .intro
 (function(){
   function fit(){ document.querySelectorAll('.omodes').forEach(g=>{ const b=g.querySelectorAll('button'); if(b.length<3) return; const h=b[2]; h.style.removeProperty('width'); h.style.removeProperty('box-sizing'); { const d0=g.parentElement&&g.parentElement.querySelector('.obsel'); if(d0) ['width','max-width','margin-left','margin-right','position','left'].forEach(p=>d0.style.removeProperty(p)) }
       /* computer: the day / month / year row starts exactly under "From 0 to now" (the mode it belongs to), on both screens */
-      if(innerWidth>860){ const d=g.parentElement&&g.parentElement.querySelector('.obsel'); if(!d||!g.offsetParent) return; const hid=d.hidden; if(hid){ d.hidden=false; d.style.visibility='hidden' }
+      if(innerWidth>860&&innerHeight>=460 /* a phone on its side: centred, like on a phone */){ const d=g.parentElement&&g.parentElement.querySelector('.obsel'); if(!d||!g.offsetParent) return; const hid=d.hidden; if(hid){ d.hidden=false; d.style.visibility='hidden' }
         const s0=d.querySelector('select'); if(s0){ const sc=(b[1].offsetWidth?b[1].getBoundingClientRect().width/b[1].offsetWidth:1)||1, dx=(b[1].getBoundingClientRect().left-s0.getBoundingClientRect().left)/sc; if(Math.abs(dx)>0.3){ d.style.setProperty('position','relative','important'); d.style.setProperty('left',dx.toFixed(1)+'px','important') } }
         if(hid){ d.hidden=true; d.style.visibility='' } return }
       if(!g.offsetParent) return;
@@ -3321,7 +3323,7 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
   // only over the opening or closing scene (they fill the top of the screen); never over the page content
   function covers(e){ if(!e) return false; var r=e.getBoundingClientRect(); return r.top<=1&&r.bottom>=70 }
   function upd(){ busy=0; var off=!!(nav&&nav.classList.contains('on'))||!(covers(intro)||covers(outro));
-    if(!off&&innerWidth<=860&&tag&&intro){ var r=intro.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight&&parseFloat(getComputedStyle(tag).opacity)>0.05) off=true }
+    if(!off&&(innerWidth<=860||innerHeight<460)&&tag&&intro){ var r=intro.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight&&parseFloat(getComputedStyle(tag).opacity)>0.05) off=true }
     if(off) close(F); F.classList.toggle('off',off) }
   function q(){ if(!busy){ busy=1; requestAnimationFrame(upd) } }
   addEventListener('scroll',q,{passive:true}); addEventListener('resize',q); setInterval(upd,400); upd();
@@ -3351,7 +3353,10 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
   const I=S.find(x=>x[0].id==='top'); function tail(){ if(!I) return; const r=I[0].getBoundingClientRect(), st=I[1], H=innerHeight; let o='';
     if(r.bottom<H&&r.bottom>-2){ const nv=document.getElementById('nav'), nb=nv&&nv.classList.contains('on')?nv.getBoundingClientRect().bottom:0; o=String(Math.max(0,Math.min(1,(r.bottom-nb)/Math.max(80,H*0.2)))) }
     if(st.style.opacity!==o) st.style.opacity=o }
-  function loop(){ pin(); tail(); tkLoop(loop) } addEventListener('scroll',pin,{passive:true}); addEventListener('resize',pin); requestAnimationFrame(loop) })();
+  // Safari on iPhone paints the clock and its own bar in the page's background: while a dark scene fills the screen that colour is dark too, otherwise white
+  let tc=''; function tint(){ const x=S.find(([sec])=>{ const r=sec.getBoundingClientRect(); return r.top<=1&&r.bottom>=innerHeight-2 }), bg=x?x[0].style.backgroundColor+x[0].style.backgroundImage:'', c=x&&bg&&!/^(rgb\(255, 255, 255\)|#fff|white)/.test(bg)?(x[0].id==='top'?'#0c0c0c':'#1e1e1d'):'';
+    if(c===tc) return; tc=c; [document.documentElement,document.body].forEach(e=>c?e.style.setProperty('background-color',c,'important'):e.style.removeProperty('background-color')); S.forEach(([,st])=>{ st.style.backgroundColor=c }); let m=document.querySelector('meta[name=theme-color]'); if(!m){ m=document.createElement('meta'); m.name='theme-color'; document.head.appendChild(m) } m.content=c||'#ffffff'; document.documentElement.style.setProperty('--tk-top',c||'#fff') }
+  function loop(){ pin(); tail(); tint(); tkLoop(loop) } addEventListener('scroll',pin,{passive:true}); addEventListener('resize',pin); requestAnimationFrame(loop) })();
 </script>
 <style>
 /* life line Years / Months switch */
@@ -3383,4 +3388,17 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
 
 <script>/* founder's letter: the button opens and hides it */(function(){var b=document.querySelector('.fd-tg'),w=document.getElementById('fdBody');if(!b||!w)return;var TX=['A letter from the founder','Hide the letter'];b.addEventListener('click',function(){var o=w.hidden;w.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=TX[o?1:0]})})()</script>
 <script>/* safety: a scene transition flag never stays on by mistake. If it is on but the page has not moved for 2.5 s, it is switched off so the page always keeps scrolling */(function(){var y=-1,t=0;setInterval(function(){var n=Date.now();if(window._navJump){if(Math.abs(scrollY-y)>0.5){y=scrollY;t=n}else if(n-t>2500){window._navJump=false;t=n}}else{y=scrollY;t=n}},250)})()</script>
+<style id="tkBar">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* a phone on its side: the captions keep their size */
+/* phone browsers hide their bar while the page scrolls, and the window gets taller than the scene: the wall, the shade and the white curtains go on down to the real bottom, the texts and buttons stay where they are */
+@supports (height:1lvh) and (overflow:clip){
+.splitsec{--bar:calc(100lvh - 100svh);overflow:clip}
+.splitsec .stick{overflow:visible;clip-path:inset(0 0 calc(0px - var(--bar)) 0)}
+.splitsec .scene,.splitsec .oscene,html body .splitsec .tk-dim{bottom:calc(0px - var(--bar))}
+.splitsec .scene-shade{bottom:var(--bar);box-shadow:0 var(--bar) 0 rgba(10,10,10,.9)}
+.splitsec .half::after{content:'';position:absolute;left:0;right:0;top:100%;height:var(--bar);background:inherit;pointer-events:none}
+}
+@media (orientation:landscape) and (max-height:459px) and (min-width:861px){html body .obsel{flex-wrap:nowrap!important;gap:6px!important}html body .obsel select{flex:0 1 auto!important;min-width:0!important;font-size:10.5px!important;padding:0 18px 0 9px!important;background-position:calc(100% - 7px) 50%!important}html body .obsel select:first-child{flex-shrink:2.2!important}}
+.oscene.tk-small::before{background:radial-gradient(75% 110% at 50% 38%,#2b2b29,#1c1c1b 55%,#121212);filter:none} /* a phone on its side: plain wall around the smaller photo, no edge */
+</style>
 <style>.tk-cons{margin:0;font:400 11px/1.4 'Hanken Grotesk',sans-serif;color:#8b8b8b;text-align:center}.tk-cons a{color:inherit;text-decoration:underline}.tk-cons-float{position:absolute;left:0;right:0;top:calc(100% + 6px);opacity:0;pointer-events:none;transition:opacity .2s}.tk-cons-float.on{opacity:1;pointer-events:auto}.intro .tk-cons-float{color:rgba(255,255,255,.6)}</style><script>(function(){var T="By submitting, you agree to our <a href=\"privacy.html\" target=\"_blank\">privacy policy</a>";['rsvForm','pForm','tlForm','llReg'].forEach(function(id){var f=document.getElementById(id);if(!f)return;if(getComputedStyle(f).position==='static')f.style.position='relative';var p=document.createElement('p');p.className='tk-cons tk-cons-float';p.innerHTML=T;f.appendChild(p);f.addEventListener('focusin',function(){p.classList.add('on')})})})();</script></body></html>

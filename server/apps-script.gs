@@ -111,6 +111,74 @@ function tkClean(p) {
 }
 /* TK-END */
 
+/* Payment for Time Keeper orders. Off until the studio fills in the script properties (Project settings → Script properties):
+   STRIPE_KEY  a restricted key with one right: Checkout Sessions, write. It lives only there, never in this file.
+   SHIP_USD    delivery in dollars, 0 = free.  SHIP_TO  countries, for example US,DE,FR.
+   PAY_PART    how many percent to pay now, 100 when empty (a deposit is 1 to 99, the delivery is then paid with the rest).
+   Then run setupPay() once. The order is saved first; if a link cannot be made, the visitor sees the usual "we will write to you". */
+var TK_SALE = ['Keychain', 'Painting'];
+function payForm(o, order, id, P) {
+  var ship = P.SHIP_USD, to = String(P.SHIP_TO || '').toUpperCase().split(/[\s,]+/).filter(function (c) { return /^[A-Z]{2}$/.test(c); });
+  var part = P.PAY_PART === undefined || P.PAY_PART === null || P.PAY_PART === '' ? 100 : Number(P.PAY_PART);
+  if (!P.STRIPE_KEY || !/^\d+(\.\d{1,2})?$/.test(String(ship)) || !to.length || !(part >= 1 && part <= 100)) return null;
+  var f = { mode: 'payment', client_reference_id: id, 'metadata[order]': id, customer_email: o.email, success_url: 'https://time.whytfnot.studio/paid.html', cancel_url: 'https://time.whytfnot.studio/#device' }, cents = 0;
+  for (var i = 0; i < order.items.length; i++) {
+    var l = order.items[i], unit = Math.round(TK_CATALOG[l.product].price * part);
+    if (TK_SALE.indexOf(l.product) < 0) return null;
+    f['line_items[' + i + '][quantity]'] = String(l.qty);
+    f['line_items[' + i + '][price_data][currency]'] = 'usd';
+    f['line_items[' + i + '][price_data][unit_amount]'] = String(unit);
+    f['line_items[' + i + '][price_data][product_data][name]'] = 'Time Keeper ' + l.product.toLowerCase() + (part < 100 ? ' · deposit ' + part + '%' : '');
+    cents += unit * l.qty;
+  }
+  to.forEach(function (c, k) { f['shipping_address_collection[allowed_countries][' + k + ']'] = c; });
+  f['phone_number_collection[enabled]'] = 'true';
+  if (part === 100) {
+    var s = Math.round(Number(ship) * 100), k = 'shipping_options[0][shipping_rate_data]';
+    f[k + '[type]'] = 'fixed_amount'; f[k + '[display_name]'] = 'Delivery'; f[k + '[fixed_amount][amount]'] = String(s); f[k + '[fixed_amount][currency]'] = 'usd'; cents += s;
+  }
+  return { form: f, cents: cents };
+}
+function payLink(o, order, id) {
+  try {
+    var P = PropertiesService.getScriptProperties().getProperties(), q = payForm(o, order, id, P);
+    if (!q) return '';
+    /* the same order asks Stripe with the same key, so a repeat gives the same payment, not a second one */
+    var r = UrlFetchApp.fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'post', payload: q.form, headers: { Authorization: 'Bearer ' + P.STRIPE_KEY, 'Idempotency-Key': 'tk-' + id }, muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return '';
+    var x = JSON.parse(r.getContentText());
+    if (!/^https:\/\/checkout\.stripe\.com\//.test(x.url || '')) return '';
+    var t = payTab(), found = t.getRange('B:B').createTextFinder(id).matchEntireCell(true).findNext();
+    if (!found) t.appendRow([new Date(), id, x.id, q.cents / 100, 'waiting', '']);
+    return x.url;
+  } catch (e) { return ''; }
+}
+function payTab() {
+  var b = SpreadsheetApp.getActiveSpreadsheet(), t = b.getSheetByName('TK Payments');
+  if (!t) { t = b.insertSheet('TK Payments'); t.appendRow(['time', 'id', 'payment', 'sum', 'status', 'paid at']); }
+  return t;
+}
+/* asks Stripe about every waiting payment; "paid" is written only from Stripe's answer, never from the browser */
+function checkPayments() {
+  var key = PropertiesService.getScriptProperties().getProperty('STRIPE_KEY'), t = payTab(), n = t.getLastRow();
+  if (!key || n < 2) return;
+  var rows = t.getRange(2, 1, n - 1, 6).getValues();
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i][4] !== 'waiting') continue;
+    var r = UrlFetchApp.fetch('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(rows[i][2]), { headers: { Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) continue;
+    var x = JSON.parse(r.getContentText());
+    if (x.payment_status === 'paid') {
+      t.getRange(i + 2, 5, 1, 2).setValues([['paid', new Date()]]);
+      try { MailApp.sendEmail(NOTIFY, 'Time Keeper: оплачен заказ', 'id: ' + rows[i][1] + '\nсумма: $' + rows[i][3]); } catch (e) {}
+    } else if (x.status === 'expired') t.getRange(i + 2, 5).setValue('expired');
+  }
+}
+function setupPay() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'checkPayments') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('checkPayments').timeBased().everyMinutes(10).create(); payTab();
+}
+
 var NOTIFY = 'whytfnotinc@gmail.com';
 var TITLES = { reservation: 'Inner Ear: новый предзаказ', contact: 'Inner Ear: новое сообщение с сайта', partner: 'Inner Ear: новый партнёр', tk_order: 'Time Keeper: новый заказ', tk_draw: 'Time Keeper: запись на розыгрыш' };
 /* a letter to the studio; the row is already saved, so a letter that fails changes nothing for the visitor */
@@ -137,6 +205,8 @@ function cell(v) { return typeof v === 'string' && /^[=+\-@\t\r\d]/.test(v) ? "'
 
 function receipt(o, id) { return o.type === 'tk_order' ? { saved: true, id: id, total: o.total } : { saved: true, id: id }; }
 
+function withPay(r, o, p, id) { if (o.type === 'tk_order') { var u = payLink(o, JSON.parse(p.body).order, id); if (u) r.pay = u; } return r; }
+
 function doPost(e) {
   var lock = null, news = null;
   try {
@@ -161,7 +231,7 @@ function doPost(e) {
       /* the same request again: one row stays; another text under the same number is refused */
       var old = sheet.getRange(found.getRow(), 3, 1, row.length - 2).getValues()[0], bare = function (v) { return String(v).replace(/^'/, ''); };
       var same = row.slice(2).every(function (v, i) { return bare(v) === bare(old[i]); });
-      return answer(same ? receipt(o, id) : { saved: false, error: 409 });
+      return answer(same ? withPay(receipt(o, id), o, p, id) : { saved: false, error: 409 });
     }
     /* another number, but the same request is already in the sheet today: no second row */
     var last = sheet.getLastRow(), from = Math.max(2, last - 1999), key = twin(o), day = Date.now() - 864e5;
@@ -174,7 +244,7 @@ function doPost(e) {
       if (twin(was) === key) return answer({ saved: true, id: id, repeat: true });
     }
     sheet.appendRow(row); SpreadsheetApp.flush(); news = o;
-    return answer(receipt(o, id));
+    return answer(withPay(receipt(o, id), o, p, id));
   } catch (err) {
     return answer({ saved: false, error: 503 });
   } finally { if (lock) try { lock.releaseLock(); } catch (x) {} if (news) notify(news, id); }

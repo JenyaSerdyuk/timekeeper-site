@@ -3,6 +3,7 @@ import {chromium,devices} from 'playwright';
 import assert from 'node:assert/strict';
 import {start} from './serve.mjs';
 const S=await start(); const b=await chromium.launch(); let fails=0;
+S.all=true // see serve.mjs: versions are tested on the watch, which is not on sale
 const check=async(name,fn)=>{ try{ await fn(); console.log('ok  ',name) }catch(e){ fails++; console.log('FAIL',name,'—',e.message.split('\n')[0]) } };
 for(const [loc,dev] of [['/','iPhone 13'],['/','Desktop Chrome'],['/de/','iPhone 13'],['/ar/','Desktop Chrome'],['/mini/','iPhone 13']]){
  const c=await b.newContext({...devices[dev]}); const p=await c.newPage(); const errs=[]; const ext=[];

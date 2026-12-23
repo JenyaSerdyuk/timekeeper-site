@@ -1,6 +1,7 @@
 import {chromium} from 'playwright'
 import {start} from './serve.mjs'
-const S=await start(), b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--disable-gpu']})
+const S=await start(), b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--disable-gpu']});
+S.all=true // see serve.mjs: versions are tested on the watch, which is not on sale
 let bad=0
 try{
 for(const width of [390,1440]){

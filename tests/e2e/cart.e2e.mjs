@@ -3,6 +3,7 @@ import {chromium,devices} from 'playwright';
 import assert from 'node:assert/strict';
 import {start} from './serve.mjs';
 const S=await start(); const b=await chromium.launch(); let fails=0;
+S.all=true // see serve.mjs: versions are tested on the watch, which is not on sale
 const check=async(name,fn)=>{ try{ await fn(); console.log('ok  ',name) }catch(e){ fails++; console.log('FAIL',name,'—',e.message.split('\n').slice(0,4).join(' ')) } };
 const LOC=process.env.LOC?[process.env.LOC]:['/','/es/','/pt/','/fr/','/de/','/it/','/zh/','/ja/','/ko/','/hi/','/ar/','/mini/'];
 for(const loc of LOC){

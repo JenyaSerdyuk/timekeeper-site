@@ -3,6 +3,7 @@ import {chromium,devices} from 'playwright';
 import assert from 'node:assert/strict';
 import {start} from './serve.mjs';
 const S=await start(); const b=await chromium.launch(); let fails=0;
+S.all=true // see serve.mjs: versions are tested on the watch, which is not on sale
 const check=async(name,fn)=>{ try{ await fn(); console.log('ok  ',name) }catch(e){ fails++; console.log('FAIL',name,'—',e.message.split('\n').slice(0,3).join(' ')) } };
 const PROD=[['Keychain',96],['Pendant',133],['Watch',345],['Painting',477]];
 const ES=['Llavero','Colgante','Reloj','Cuadro']; // the page under test is Spanish: the name is shown in its language, the request keeps the product code

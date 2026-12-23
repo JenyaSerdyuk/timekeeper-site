@@ -970,7 +970,7 @@ html body .intro #rsvEmail{text-align:center!important}
 
 <style id="tk-edges">
 .ll-ed-msg{text-align:center!important;text-align-last:center!important}.ll-warn{margin:14px auto 18px;max-width:62ch;text-align:center!important;text-align-last:center!important;font-size:14px;line-height:1.5;color:#5a5a5a;text-wrap:balance}.ll-ed-in .ll-warn{margin:0}.ll-del{justify-self:center;border:0;background:none;padding:8px;font:inherit;font-size:15px;color:#0a0a0a;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.ll-del[hidden]{display:none}
-.co-np{margin:0;text-align:center!important;text-align-last:center!important;font-size:15px;line-height:1.45;color:#0a0a0a;text-wrap:balance}.half .foot .lg .en{padding:6px 0;opacity:.7}
+.p-yr{font-size:.62em;white-space:nowrap;margin-inline-start:.5em}.co-np .co-yr{display:block;margin-top:6px;font-size:13px;color:#5a5a5a}.co-np{margin:0;text-align:center!important;text-align-last:center!important;font-size:15px;line-height:1.45;color:#0a0a0a;text-wrap:balance}.half .foot .lg .en{padding:6px 0;opacity:.7}
 .p-acts.off .p-buy,.p-acts.off .p-buy:hover{background:#fff!important;color:#6b6b6b!important;box-shadow:inset 0 0 0 1px rgba(10,10,10,.2)!important;cursor:default}
 html body .p-acts.off .p-buy{width:100%}
 .co-ps{grid-template-columns:repeat(2,1fr)!important}.co-ps img{aspect-ratio:16/10!important}
@@ -1085,13 +1085,13 @@ html body .nav .cartb{margin-inline-end:-10px}
   <div class="shop">
     <div class="shop-it" data-i="3">
       <button type="button" class="shop-ph" data-k="painting" aria-label="Start the painting counting"><img class="b" src="/img/tk/painting_base.webp" alt="Time Keeper painting"><img class="z" src="/img/tk/painting_blank.webp" alt=""><canvas></canvas><span class="mono shop-hint">Tap to start</span></button>
-      <div class="shop-row"><b>Painting</b><span>$477</span></div>
+      <div class="shop-row"><b>Painting</b><span>$477<small class="p-yr">+ $12 a year</small></span></div>
       <p>A family art relic for future generations</p>
       <div class="shop-acts"><button type="button" class="btn shop-buy">Buy</button><button type="button" class="btn shop-add">Add to cart</button><div class="btn shop-step" hidden><button type="button" class="sm" aria-label="Remove one">−</button><output>1</output><button type="button" class="sp" aria-label="Add one">+</button></div></div>
     </div>
     <div class="shop-it" data-i="0">
       <button type="button" class="shop-ph" data-k="keychain" aria-label="Start the keychain counting"><img class="b" src="/img/tk/keychain_base.webp" alt="Time Keeper keychain"><img class="z" src="/img/tk/keychain_blank.webp" alt=""><canvas></canvas><span class="mono shop-hint">Tap to start</span></button>
-      <div class="shop-row"><b>Keychain</b><span>$96</span></div>
+      <div class="shop-row"><b>Keychain</b><span>$96<small class="p-yr">+ $12 a year</small></span></div>
       <p>Your personal art object, always with you</p>
       <div class="shop-acts"><button type="button" class="btn shop-buy">Buy</button><button type="button" class="btn shop-add">Add to cart</button><div class="btn shop-step" hidden><button type="button" class="sm" aria-label="Remove one">−</button><output>1</output><button type="button" class="sp" aria-label="Add one">+</button></div></div>
     </div>
@@ -1454,8 +1454,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   const items=[...document.querySelectorAll('#timeless .tl-th img')].map(el=>({el,src:el.dataset.full||el.getAttribute('src'),c:el.dataset.c||el.alt}));
   let i=0;
   const draw=()=>{const it=items[i]; if(im.getAttribute('src')!==it.src){ im.classList.add('fi'); im.classList.remove('ld'); im.src=it.src; if(im.complete&&im.naturalWidth) im.classList.add('ld') } im.alt=it.el.alt; cap.textContent=it.c; num.textContent=(i+1)+' / '+items.length};
-  const open=j=>{i=j; draw(); lb.hidden=false; requestAnimationFrame(()=>lb.classList.add('on')); if(window._lenis) window._lenis.stop(); document.documentElement.style.overflow='hidden'};
-  const close=()=>{lb.classList.remove('on'); setTimeout(()=>{lb.hidden=true},250); if(window._lenis) window._lenis.start(); document.documentElement.style.overflow=''};
+  const open=j=>{i=j; draw(); clearTimeout(open.t); lb.hidden=false; void lb.offsetWidth; lb.classList.add('on'); if(window._lenis) window._lenis.stop(); document.documentElement.style.overflow='hidden'};
+  const close=()=>{lb.classList.remove('on'); open.t=setTimeout(()=>{lb.hidden=true},250); if(window._lenis) window._lenis.start(); document.documentElement.style.overflow=''};
   const go=d=>{i=(i+d+items.length)%items.length; draw()};
   items.forEach((it,j)=>it.el.addEventListener('click',()=>open(j)));
   document.getElementById('tlLbX').onclick=close;
@@ -1596,7 +1596,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       <label class="co-gift"><input type="checkbox" id="coGift"><span>This is a gift</span><button type="button" class="q" data-q="It comes in a gift box. The person you give it to starts it themselves, at the moment they choose." aria-label="More about this" aria-expanded="false">?</button></label>
       <textarea id="coMsg" maxlength="500" rows="3" placeholder="Comment"></textarea>
       <p class="co-err" id="coErr"></p>
-      <p class="co-np">No payment today. We’ll email you the final price and shipping estimate</p><p class="tk-cons tk-cons-static">By sending, you agree to our <a href="/terms.html" target="_blank">terms of sale</a> and <a href="/privacy.html" target="_blank">privacy policy</a></p><button type="submit" class="btn co-send" id="coSend">Send request</button>
+      <p class="co-np">No payment today. We’ll email you the final price and shipping estimate<span class="co-yr">Time Keeper also has a subscription, $12 a year. This small sum goes to infrastructure support and development</span></p><p class="tk-cons tk-cons-static">By sending, you agree to our <a href="/terms.html" target="_blank">terms of sale</a> and <a href="/privacy.html" target="_blank">privacy policy</a></p><button type="submit" class="btn co-send" id="coSend">Send request</button>
     </form>
     <div class="co-done" id="coDone" hidden></div>
   </div>
@@ -2038,7 +2038,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     [...$('dThumbs').children].forEach((t,k)=>t.onclick=()=>setDImg(k));
     $('dThumbs').hidden=f.imgs.length<2;
     setDImg(0);
-    $('pName').textContent=f.k; $('pPrice').innerHTML=PR(f.p); $('pText').innerHTML=f.t.replace(/\.$/,''); $('pText').hidden=!f.t; pTextFit(); $('pDevN').hidden=true; $('pExtra').innerHTML=f.extra||''; $('pExtra').hidden=!f.extra;
+    $('pName').textContent=f.k; $('pPrice').innerHTML=PR(f.p)+(f.dev?'':'<span class="p-yr">+ $12 a year<button type="button" class="q" data-q="A subscription. This small sum goes to infrastructure support and development" aria-label="More about this" aria-expanded="false">?</button></span>'); $('pText').innerHTML=f.t.replace(/\.$/,''); $('pText').hidden=!f.t; pTextFit(); $('pDevN').hidden=true; $('pExtra').innerHTML=f.extra||''; $('pExtra').hidden=!f.extra;
     $('pBtn').textContent='Reserve the '+f.k.toLowerCase(); $('pBuy').textContent=f.dev?'In development':'Buy the '+f.k.toLowerCase(); $('pOk').hidden=true; drawEds(); if(window._syncAdd) window._syncAdd();
     const vt=$('vtabs'); vt.hidden=!f.vars;
     if(window.XV) XV.tab(f.k);
@@ -2239,8 +2239,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       $('coForm').hidden=false; $('coDone').hidden=true; $('coErr').textContent=sending?'':failMsg;
       [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='');
       try{ const em=localStorage.getItem('tk_email'); if(em&&!$('coEmail').value) $('coEmail').value=em }catch(e){} }
-      if(cart.length&&window.tkStat) tkStat('begin_checkout',cart.map(l=>[P[l.i].k,P[l.i].p,l.q])); co.hidden=false; requestAnimationFrame(()=>co.classList.add('on')); if(window._lenis) window._lenis.stop(); co.querySelector('.co-in').scrollTop=0; opener=document.activeElement; $('coX').focus({preventScroll:true}) }
-    let opener=null; function close(){ if(co.hidden||!co.classList.contains('on')) return; co.classList.remove('on'); if(opener&&opener.focus&&opener!==document.body) opener.focus({preventScroll:true}); opener=null; setTimeout(()=>{ co.hidden=true },250); if(window._lenis) window._lenis.start() }
+      if(cart.length&&window.tkStat) tkStat('begin_checkout',cart.map(l=>[P[l.i].k,P[l.i].p,l.q])); clearTimeout(closing); closing=0; co.hidden=false; void co.offsetWidth; co.classList.add('on'); /* at once, not in the next frame: a quick Escape must find the window open */ if(window._lenis) window._lenis.stop(); co.querySelector('.co-in').scrollTop=0; opener=document.activeElement; $('coX').focus({preventScroll:true}) }
+    let opener=null, closing=0; function close(){ if(co.hidden||closing) return; co.classList.remove('on'); if(opener&&opener.focus&&opener!==document.body) opener.focus({preventScroll:true}); opener=null; closing=setTimeout(()=>{ closing=0; co.hidden=true },250); if(window._lenis) window._lenis.start() }
     $('pBuy').addEventListener('click',()=>{ if(P[dev].dev) return; add(dev); open() });
     // the Add to cart button turns into − n + for the product on screen
     const curV=()=>P[dev].vars?(P[dev].vi||0):0;

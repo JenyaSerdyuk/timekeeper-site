@@ -9,13 +9,11 @@ Hi {name},
 Your Time Keeper will be ready later than we planned. {One honest sentence: what happened.}
 The new date is {date}. We had promised {old date}, and we are sorry.
 
-For waiting you get {gift}.
-
 You choose:
 1. Wait. You do not need to do anything. You can still cancel at any time before we send it.
 2. Cancel. Answer “cancel”, and we return all your money, {sum}, within 7 working days.
 
-This is our first batch, and people like you make it possible. If you can give us this time, it helps a lot.
+This is our first batch, and people like you make it possible. If you can give us this time, it helps a lot. You are a friend of WHYTFNOT now: if you want, we tell you first about everything we make, and you can take part in it.
 
 {signature}
 
@@ -27,7 +25,7 @@ Hi {name},
 We are not ready to send your Time Keeper by {old date}. {One honest sentence: what happened.}
 The new date is {date}.
 
-If you wait, you get {gift}. Answer “yes” by {old date}.
+If you can wait, answer “yes” by {old date}.
 If you do not want to wait, answer “cancel”, and we return all your money, {sum}, within 7 working days.
 If we do not hear from you by {old date}, we cancel the order and return the money ourselves.
 

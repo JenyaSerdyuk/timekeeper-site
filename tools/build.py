@@ -24,16 +24,18 @@ def tools_out(s):
     return s
 def build(proto,live):
     s=tools_out(drafts(proto))
-    # head: take the live head (lang, meta, icons, leads) up to and including the title
-    lt=live.index('</title>')+8; pt=s.index('</title>')+8
-    s=live[:lt]+s[pt:]
+    # head: the live head (lang, meta, icons, statistics) with the title inside it; the page itself comes from the prototype
+    pt=s.index('</title>')+8; hb=live.index('<body>'); head=live[:hb]
+    if '</title>' not in head: t=live[hb+6:live.index('</title>')+8]; assert t.startswith('<title>'); head=head.replace('</head>',t+'</head>',1)
+    if '/js/stats.js' not in head: head=head.replace('</head>','<script src="/js/stats.js" defer></script></head>',1)
+    s=head+'<body>'+s[pt:]
     s=re.sub(r'\n?<script>/\* prototype only: #preview[^<]*</script>','',s)
     s=re.sub(r'\n?<script>\n/\* TK-EMU:.*?</script>\n?','',s,flags=re.S)
     s=re.sub(r'<link rel="preconnect"[^>]*>\n?','',s)
     s=re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com[^"]*">','<link rel="stylesheet" href="fonts/fonts.css">',s)
     s=s.replace('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js','js/lenis.min.js')
-    # requests go to the site's own verified endpoint (functions/api/requests.js); no other address is allowed in the page
-    if 'window.TK_API=' not in s: s=s.replace('</head>','<script>window.TK_API="/api/requests"</script></head>',1)
+    # requests go to the studio's Google Sheet (server/apps-script.gs answers with a receipt); no other address is allowed in the page
+    s=re.sub(r'<script>window\.TK_API="[^"]*"</script>','',s); s=s.replace('</head>','<script>window.TK_API="https://script.google.com/macros/s/AKfycbwlFiNNGP6N2kFq-pUsi3Ta6pME2kFvvc7BXgNq2YiRtTakF9eQ5YUQwp2m9KZmTdPCpQ/exec"</script></head>',1)
     # on the site there is no local fallback: not stored on the server = not sent
     s=s.replace("return 'local'","return false")
     m=re.search(r'<p class="tk-cons tk-cons-static">.*?</p>',live); s=s.replace('<button type="submit" class="btn co-send" id="coSend">',m.group(0)+'<button type="submit" class="btn co-send" id="coSend">',1)

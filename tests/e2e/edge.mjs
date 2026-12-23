@@ -5,7 +5,7 @@ let bad=0
 try{
 for(const width of [390,1440]){
  const p=await b.newPage({viewport:{width,height:844},hasTouch:width===390,isMobile:width===390})
- await p.route('**/*',r=>r.request().url().startsWith(S.url+'/')?r.continue():r.abort())
+ await p.route('**/*',r=>[S.url+'/',S.api].some(x=>r.request().url().startsWith(x))?r.continue():r.abort())
  await p.goto(S.url+'/')
  const seed=async cart=>{
   await p.evaluate(x=>localStorage.setItem('tk_cart',JSON.stringify(x)),cart)

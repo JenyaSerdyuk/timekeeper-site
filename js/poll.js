@@ -28,7 +28,7 @@
   };
   var d=document, box=d.getElementById('poll'); if(!box) return;
   var lang=(d.documentElement.lang||'en').slice(0,2), t=T[lang]||T.en, KEY='tk_voter', UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/, IDS=CFG.options.map(function(o){ return o.id });
-  var NF=new Intl.NumberFormat(lang), PF=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0}), PR=new Intl.PluralRules(lang);
+  var LN=lang+'-u-nu-latn' /* the same digits as everywhere on the site: Safari has its own for Arabic */, NF=new Intl.NumberFormat(LN), PF=new Intl.NumberFormat(LN,{style:'percent',maximumFractionDigits:0}), PR=new Intl.PluralRules(lang);
   var people=function(n){ return (t.n[PR.select(n)]||t.n.other).replace('#',NF.format(n)) }, label=function(o,i){ return o.text?(o.text[lang]||o.text.en):'Вариант '+(i+1) };
   var voter=null; try{ voter=localStorage.getItem(KEY) }catch(e){} if(!UUID.test(voter||'')) voter=null;
   function newVoter(){ var b=crypto.getRandomValues(new Uint8Array(16)), h; b[6]=b[6]&15|64; b[8]=b[8]&63|128; h=[].map.call(b,function(x){ return (x+256).toString(16).slice(1) }).join('');

@@ -35,7 +35,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 [hidden]{display:none!important}
 body{margin:0;background:var(--white);color:var(--black);font-family:var(--f-body);font-size:clamp(15px,1.15vw,18px);line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--white)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--tk-top,var(--white))}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
@@ -77,7 +77,7 @@ em{font-style:italic;font-weight:300}
 
 /* launch screen */
 .intro .under{background:var(--white);color:var(--black)}
-.intro .half{box-shadow:0 0 0 1px var(--line)}
+
 .launch{display:grid;gap:22px;justify-items:center;width:100%;max-width:980px}
 .steps-l{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;color:#b5b5b5}
 .steps-l span{transition:color .4s}
@@ -970,12 +970,13 @@ html body .intro #rsvEmail{text-align:center!important}
 </style>
 
 <style id="tk-edges">
+.ll-ed-msg{text-align:center!important;text-align-last:center!important}.ll-warn{margin:14px auto 18px;max-width:62ch;text-align:center!important;text-align-last:center!important;font-size:14px;line-height:1.5;color:#5a5a5a;text-wrap:balance}.ll-ed-in .ll-warn{margin:0}.ll-del{justify-self:center;border:0;background:none;padding:8px;font:inherit;font-size:15px;color:#0a0a0a;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.ll-del[hidden]{display:none}
+.p-yr{font-size:.62em;white-space:nowrap;margin-inline-start:.5em}.co-np .co-yr{display:block;margin-top:6px;font-size:13px;color:#5a5a5a}.co-np{margin:0;text-align:center!important;text-align-last:center!important;font-size:15px;line-height:1.45;color:#0a0a0a;text-wrap:balance}.half .foot .lg .en{padding:6px 0;opacity:.7}
 .p-acts.off .p-buy,.p-acts.off .p-buy:hover{background:#fff!important;color:#6b6b6b!important;box-shadow:inset 0 0 0 1px rgba(10,10,10,.2)!important;cursor:default}
 html body .p-acts.off .p-buy{width:100%}
 .co-ps{grid-template-columns:repeat(2,1fr)!important}.co-ps img{aspect-ratio:16/10!important}
-.p-info{margin:0;text-align:center!important;text-align-last:center!important}.p-info a{color:#0a0a0a;font-size:15px;text-underline-offset:4px}
 .mini-lg{display:flex;flex-wrap:wrap;gap:4px 22px}.mini-lg a{color:#0a0a0a;text-underline-offset:4px;font-size:15px}
-.half .foot .lg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-bottom:12px}.half .foot .lg a{color:inherit;text-decoration:none;padding:6px 0}.half .foot .lg a:hover{color:#0a0a0a;text-decoration:underline}
+.half .foot .lg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-bottom:12px}@media (max-width:860px){.half .foot .lg{gap:0 14px;font-size:10px;letter-spacing:.02em;margin-bottom:6px}}.half .foot .lg a{color:inherit;text-decoration:none;padding:6px 0}.half .foot .lg a:hover{color:#0a0a0a;text-decoration:underline}
 
 html:has(#co:not([hidden])),html:has(#tlLb:not([hidden])),html:has(#llBox:not([hidden])),html:has(#llEd:not([hidden])){overflow:hidden;scrollbar-gutter:stable}.co-in{overscroll-behavior:contain}
 @media (orientation:landscape) and (max-height:430px) and (max-width:860px){html body .intro .launch .ltag,html body .intro .launch .phrase{font-size:14px!important;line-height:1.25!important}}
@@ -1114,6 +1115,8 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
 
 
 
+
+
 <section class="cw cw-dev" id="device">
   <h2>Wähle deinen Time Keeper<span class="h2-sub">Ein Produkt ohne Ablaufdatum</span></h2>
   <div class="cw-t">
@@ -1154,7 +1157,7 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
 <section class="cw cw-tl" id="timeless">
   <h2>Timeless-Serie</h2>
   <div class="cw-t">
-    <p>Eine limitierte Serie in Silber und Gold: nur 100 Stück pro Version<br>Ein einzigartiges Geschenk und zugleich eine Investition<button type="button" class="q" data-q="Jedes Timeless-Stück ist nummeriert und kommt mit einem Echtheitszertifikat. Das Gold hat höchste Reinheit. Es ist dafür gemacht, zusammen mit seinem Moment weitergegeben zu werden." aria-label="Mehr dazu" aria-expanded="false">?</button></p>
+    <p>Eine limitierte Serie in Silber und Gold: nur 100 Stück pro Version<br>Ein einzigartiges Geschenk und zugleich ein Sammlerstück<button type="button" class="q" data-q="Jedes Timeless-Stück ist nummeriert und kommt mit einem Echtheitszertifikat. Das Gold hat höchste Reinheit. Es ist dafür gemacht, zusammen mit seinem Moment weitergegeben zu werden." aria-label="Mehr dazu" aria-expanded="false">?</button></p>
   </div>
   <div class="cw-full tl-cmp"><figure class="tlc"><div class="tlc-in" role="slider" tabindex="0" aria-label="Schlüsselanhänger: Silber und Gold" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img class="s" src="/img/tc/keychain-silver.webp" alt="Schlüsselanhänger · Silber" draggable="false"><img class="g" src="/img/tc/keychain-gold.webp" alt="Schlüsselanhänger · Gold" draggable="false"><i class="tlc-ln"></i><span class="tlc-l">Silber</span><span class="tlc-r">Gold</span></div><figcaption>Schlüsselanhänger</figcaption></figure><figure class="tlc"><div class="tlc-in" role="slider" tabindex="0" aria-label="Anhänger: Silber und Gold" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img class="s" src="/img/tc/pendant-silver.webp?2" alt="Anhänger · Silber" draggable="false"><img class="g" src="/img/tc/pendant-gold.webp" alt="Anhänger · Gold" draggable="false"><i class="tlc-ln"></i><span class="tlc-l">Silber</span><span class="tlc-r">Gold</span></div><figcaption>Anhänger</figcaption></figure><figure class="tlc"><div class="tlc-in" role="slider" tabindex="0" aria-label="Wandbild: Silber und Gold" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img class="s" src="/img/tc/painting-silver.webp?5" alt="Wandbild · Silber" draggable="false"><img class="g" src="/img/tc/painting-gold.webp?5" alt="Wandbild · Gold" draggable="false"><i class="tlc-ln"></i><span class="tlc-l">Silber</span><span class="tlc-r">Gold</span></div><figcaption>Wandbild</figcaption></figure><figure class="tlc tlc-w"><div class="tlc-in" role="slider" tabindex="0" aria-label="Uhr: Silber und Gold" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img class="s" src="/img/tc/watch-silver.webp?2" alt="Uhr · Silber" draggable="false"><img class="g" src="/img/tc/watch-gold.webp?2" alt="Uhr · Gold" draggable="false"><i class="tlc-ln"></i><span class="tlc-l">Silber</span><span class="tlc-r">Gold</span><span class="tlc-sw" role="group" aria-label="Design"><button type="button" data-k="watch" aria-pressed="true">Rechner</button><button type="button" data-k="watch2" aria-pressed="false">Analog</button></span></div><figcaption>Uhr</figcaption></figure></div>
   <p class="cw-full tl-n">Je 100 Stück</p>
@@ -1291,8 +1294,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   const items=[...document.querySelectorAll('#timeless .tl-th img')].map(el=>({el,src:el.dataset.full||el.getAttribute('src'),c:el.dataset.c||el.alt}));
   let i=0;
   const draw=()=>{const it=items[i]; if(im.getAttribute('src')!==it.src){ im.classList.add('fi'); im.classList.remove('ld'); im.src=it.src; if(im.complete&&im.naturalWidth) im.classList.add('ld') } im.alt=it.el.alt; cap.textContent=it.c; num.textContent=(i+1)+' / '+items.length};
-  const open=j=>{i=j; draw(); lb.hidden=false; requestAnimationFrame(()=>lb.classList.add('on')); if(window._lenis) window._lenis.stop(); document.documentElement.style.overflow='hidden'};
-  const close=()=>{lb.classList.remove('on'); setTimeout(()=>{lb.hidden=true},250); if(window._lenis) window._lenis.start(); document.documentElement.style.overflow=''};
+  const open=j=>{i=j; draw(); clearTimeout(open.t); lb.hidden=false; void lb.offsetWidth; lb.classList.add('on'); if(window._lenis) window._lenis.stop(); document.documentElement.style.overflow='hidden'};
+  const close=()=>{lb.classList.remove('on'); open.t=setTimeout(()=>{lb.hidden=true},250); if(window._lenis) window._lenis.start(); document.documentElement.style.overflow=''};
   const go=d=>{i=(i+d+items.length)%items.length; draw()};
   items.forEach((it,j)=>it.el.addEventListener('click',()=>open(j)));
   document.getElementById('tlLbX').onclick=close;
@@ -1328,7 +1331,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
 
 <section class="cw" id="lost">
   <h2>Was, wenn ich meine Zeit verliere?</h2>
-  <div class="cw-t"><p>Alles ist auf der Blockchain gespeichert. Gegen eine Strafgebühr bekommst du wieder Zugang zu deiner Zeit, denn Zeit muss man schätzen</p></div>
+  <div class="cw-t"><p>Alles ist auf der Blockchain gespeichert. Gegen eine Strafgebühr bekommst du wieder Zugang zu deiner Zeit, denn Zeit muss man schätzen<button type="button" class="q" data-q="Die Sekunde deines Starts steht in der Blockchain. Die Strafe ist der Preis für unseren Dienst, der den Zugang wiederherstellt. Du siehst ihn, bevor du bestellst" aria-label="Mehr dazu" aria-expanded="false">?</button></p></div>
 </section>
 
 <section class="cw" id="heirloom">
@@ -1381,6 +1384,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
         <textarea id="llEdNote" class="ll-ed-note" rows="4" maxlength="800" placeholder="Ein kurzer Brief an dich selbst: Worum ging es in diesem Monat?"></textarea>
         <div class="ll-slots" id="llSlots"></div>
         <button class="btn" type="submit" id="llEdSave">Monat speichern</button>
+        <button type="button" class="ll-del" id="llEdDel" hidden>Monat löschen</button>
+        <p class="ll-warn" id="llEdWarn">Fotos, Videos und Notizen bleiben nur in diesem Browser. Wenn du ihn leerst, sind sie weg. Deine E-Mail kann sie nicht zurückholen</p>
         <p class="mono ll-ed-msg" id="llEdMsg">Fotos werden vor dem Speichern verkleinert. Video bis 20 MB</p>
       </form>
     </div>
@@ -1407,8 +1412,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   <div class="stick">
     <div class="under"><div class="oscene" id="oScene" aria-hidden="true"><img id="oImg" src="/img/w/scene.webp" alt=""></div><div class="owin" id="oWin"><svg id="oDigits" viewBox="-12 -6.5 146 31" preserveAspectRatio="xMidYMid meet"></svg><span class="yours on-metal" id="oYours">Deine Zeit seit dem Start</span></div><div class="obd" id="oBd"><div class="omodes" role="group" aria-label="Zählmodus"><button type="button" data-m="now" aria-pressed="true">Ab jetzt</button><button type="button" data-m="life" aria-pressed="false">Von 0 bis jetzt</button><button type="button" data-m="back" aria-pressed="false">Hardcore-Rückwärtsmodus</button></div><p class="ohint" id="oHint"></p><div class="obsel" id="oBdate" hidden><select id="obD" aria-label="Tag"><option value="">Tag</option></select><select id="obM" aria-label="Monat"><option value="">Monat</option></select><select id="obY" aria-label="Jahr"><option value="">Jahr</option></select></div></div><p class="ophrase" id="oPhrase">Zeit ist die einzige unersetzliche Ressource</p><a class="oorder" id="oOrder" href="#device">„First 1000“ bestellen</a></div>
     <style>.outro-in{display:grid;gap:clamp(18px,3vw,34px);justify-items:center}.oclock{font-family:var(--f-display);font-weight:300;font-size:clamp(52px,10vw,160px);line-height:1;letter-spacing:-.03em;white-space:nowrap}</style>
-    <div class="tk-dim" id="oDim"></div><div class="half l" id="oL"><span class="cap mono">WHY TF NOT Startup-Studio</span><a class="totop mono" href="#top">Nach oben</a><span class="name" id="oNameL">Time</span><span class="foot mono"><span class="lg"><a href="/terms.html">Bedingungen</a><a href="/shipping.html">Versand</a><a href="/returns.html">Rückgabe</a><a href="../privacy.html">Datenschutz</a></span>© 2026 Time</span></div>
-    <div class="half r" id="oR"><span class="cap mono">WHY TF NOT Startup-Studio</span><span class="name">Time</span><span class="foot mono"><span class="lg" aria-hidden="true"><a href="/terms.html" tabindex="-1">Bedingungen</a><a href="/shipping.html" tabindex="-1">Versand</a><a href="/returns.html" tabindex="-1">Rückgabe</a><a href="../privacy.html" tabindex="-1">Datenschutz</a></span>© 2026 Time</span></div>
+    <div class="tk-dim" id="oDim"></div><div class="half l" id="oL"><span class="cap mono">WHY TF NOT Startup-Studio</span><a class="totop mono" href="#top">Nach oben</a><span class="name" id="oNameL">Time</span><span class="foot mono"><span class="lg"><a href="/what-you-get.html">Was du bekommst</a><a href="/terms.html">Bedingungen</a><a href="/shipping.html">Versand</a><a href="/returns.html">Rückgabe</a><a href="../privacy.html">Datenschutz</a><span class="en">EN</span></span>© 2026 Time</span></div>
+    <div class="half r" id="oR"><span class="cap mono">WHY TF NOT Startup-Studio</span><span class="name">Time</span><span class="foot mono"><span class="lg" aria-hidden="true"><a href="/what-you-get.html" tabindex="-1">Was du bekommst</a><a href="/terms.html" tabindex="-1">Bedingungen</a><a href="/shipping.html" tabindex="-1">Versand</a><a href="/returns.html" tabindex="-1">Rückgabe</a><a href="../privacy.html" tabindex="-1">Datenschutz</a><span class="en">EN</span></span>© 2026 Time</span></div>
     <style>.outro .totop{position:absolute;top:calc(28px + env(safe-area-inset-top,0px));line-height:inherit;left:max(24px,env(safe-area-inset-left,0px));text-decoration:none;color:var(--black)}.outro .totop:hover{text-decoration:underline}@media (max-width:600px){.outro .half .cap{top:calc(52px + env(safe-area-inset-top,0px))}}</style>
   </div>
 </section>
@@ -1431,7 +1436,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       <label class="co-gift"><input type="checkbox" id="coGift"><span>Das ist ein Geschenk</span><button type="button" class="q" data-q="Es kommt in einer Geschenkbox. Die beschenkte Person startet es selbst, in einem Moment ihrer Wahl." aria-label="Mehr dazu" aria-expanded="false">?</button></label>
       <textarea id="coMsg" maxlength="500" rows="3" placeholder="Kommentar"></textarea>
       <p class="co-err" id="coErr"></p>
-      <p class="tk-cons tk-cons-static">Mit dem Absenden stimmst du unserer <a href="/privacy.html" target="_blank">Datenschutzerklärung</a> zu · <a href="/terms.html" target="_blank">Verkaufsbedingungen</a></p><button type="submit" class="btn co-send" id="coSend">Anfrage senden</button>
+      <p class="co-np">Heute zahlst du nichts. Wir schicken dir den Endpreis und die geschätzten Versandkosten per E-Mail<span class="co-yr">Zu Time Keeper gehört auch ein Abo für $12 pro Jahr. Dieser kleine Betrag fließt in die Infrastruktur und die Weiterentwicklung</span></p><p class="tk-cons tk-cons-static">Mit dem Absenden stimmst du unserer <a href="/privacy.html" target="_blank">Datenschutzerklärung</a> zu · <a href="/terms.html" target="_blank">Verkaufsbedingungen</a></p><button type="submit" class="btn co-send" id="coSend">Anfrage senden</button>
     </form>
     <div class="co-done" id="coDone" hidden></div>
   </div>
@@ -1455,16 +1460,18 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   });
 
   let lenis=null;
+  // a press in the menu wins over a scene that is still riding: the ride stops at once and the page goes where it was asked to
+  function stopRide(){ stopRide.n=(stopRide.n||0)+1; IS.a=null; IS.blk=false; IS.ga=false; OS.a=null; OS.ga=false; OS.q=0; autoGo=null; iGo.p=null }
   if(window.Lenis && !reduce){
     lenis=new Lenis({lerp:0.1}); window._lenis=lenis;
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
       const id=a.getAttribute('href'); const t=document.querySelector(id); if(!t) return; e.preventDefault();
-      window._navJump=true; if(lenis.isStopped) lenis.start(); /* started only now: starting it later, when a scene lets go, would cut this very move short */ lenis.scrollTo(t,{force:true,offset:id==='#top'?0:-58,onComplete:()=>{ window._navJump=false }}); setTimeout(()=>{ window._navJump=false },3500);
+      stopRide(); window._navJump=window._menuGo=true; const mine=stopRide.n; if(lenis.isStopped) lenis.start(); /* started only now: starting it later, when a scene lets go, would cut this very move short */ lenis.scrollTo(t,{force:true,offset:id==='#top'?0:-58,onComplete:()=>{ if(mine===stopRide.n) window._navJump=window._menuGo=false }}); setTimeout(()=>{ if(mine===stopRide.n) window._navJump=window._menuGo=false },3500);
     }));
   } else {
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
       const id=a.getAttribute('href'); let t=null; try{ t=document.querySelector(id) }catch(_){} if(!t) return; e.preventDefault();
-      window._navJump=true; scrollTo(0,id==='#top'?0:t.getBoundingClientRect().top+scrollY-58); setTimeout(()=>{ window._navJump=false },700);
+      stopRide(); window._navJump=true; scrollTo(0,id==='#top'?0:t.getBoundingClientRect().top+scrollY-58); setTimeout(()=>{ window._navJump=false },700);
     }));
   }
   // a link straight to a section (#device from an ad) skips the intro scene
@@ -1490,8 +1497,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       // so the curtains always part in the centre and never cut a letter
       const nm=[p[0].querySelector('.name'),p[1].querySelector('.name')]; nm.forEach(n=>n&&(n.style.translate='')); const g=seam(p[2],p[0]), mid=p[0].clientWidth/2, d=Math.round((mid-g)*10)/10;
       const dw=0; /* the word stays exactly in the centre; the curtains part in the gap between its letters closest to the middle */ const x=Math.round(g+dw); seams[i]=x; /* the word shifts a little and the gap between its letters lands practically in the centre (both moves stay small) */
-      p[0].style.clipPath='inset(0 '+(p[0].clientWidth-x-1)+'px 0 0)';
-      p[1].style.clipPath='inset(0 0 0 '+x+'px)';
+      p[0].style.clipPath='inset(0 '+(p[0].clientWidth-x-3)+'px -200px 0)';
+      p[1].style.clipPath='inset(0 0 -200px '+x+'px)';
       // first scene: the "WHY TF NOT startup-studio" line moves sideways just enough that the parting line runs through the space between two words, not through a letter
       if(i===0){ const cs=[p[0].querySelector('.cap'),p[1].querySelector('.cap')]; cs.forEach(c=>c&&(c.style.translate=''));
         const c=cs[0], t=c&&c.firstChild; if(t&&t.nodeType===3){ const r=document.createRange(), L=p[0].getBoundingClientRect().left; let best=null;
@@ -1615,7 +1622,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     bindLast();
     const S=SCENES.painting, st=document.querySelector('.intro .stick'), W=st.clientWidth, H=st.clientHeight, sr=st.getBoundingClientRect();
     const mx=Math.max(32,Math.round(W*0.045)), gap=Math.max(40,Math.round(W*0.04)), colW0=Math.round(W*0.56);
-    const fz=Math.max(17,Math.min(26,Math.round((W-2*mx-colW0-gap)/21)));
+    const low=H<430, fz=low?Math.max(12.5,Math.min(17,Math.round(H/22*2)/2)):Math.max(17,Math.min(26,Math.round((W-2*mx-colW0-gap)/21)));
     [tg,ph].forEach(e=>e.style.setProperty('font-size',fz+'px','important'));
     md.querySelectorAll('.omodes button').forEach(b=>{ b.style.height=Math.round(fz*1.45)+'px'; b.style.fontSize=(Math.round(fz*0.56*2)/2)+'px'; b.style.padding='0 '+Math.round(fz*0.75)+'px' });
     md.querySelectorAll('.obsel select').forEach(x=>{ x.style.height=Math.round(fz*1.6)+'px'; x.style.fontSize=Math.round(fz*0.7)+'px' });
@@ -1655,7 +1662,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     const over=()=>{ const sr=st.getBoundingClientRect(), fm=$('rsvForm'); let b=0; fm.querySelectorAll('input,button').forEach(e=>{ const r=e.getBoundingClientRect(); if(r.height) b=Math.max(b,r.bottom-ty(e)) }); if(low) document.querySelectorAll('.intro .launch a,.intro .launch button,.intro .launch select').forEach(m=>{ const r=m.getBoundingClientRect(); if(r.height&&!m.closest('.ltag,.phrase')&&(!m.checkVisibility||m.checkVisibility({visibilityProperty:true}))&&(m.closest('#iModes,.launch')&&!(m.closest('#rsvForm')&&!$('rsvEmail').getClientRects().length))) b=Math.max(b,r.bottom-ty(m)) }); if(!b) return 0; { const m=$('rsvMsg'); if(m&&m.textContent.trim()&&!m.matches('.err,.ok')) b=Math.max(b,m.getBoundingClientRect().bottom-ty(m)) }
       const tg=$('lTag'), t=tg.getBoundingClientRect().top-ty(tg)-sr.top; return Math.max(0,b-sr.top-(H-minB))+Math.max(0,minT-t) };
     // the size is worked out once per screen size and then reused, so a repeated layout (fonts, a resize, the address bar) never moves anything
-    const key=innerWidth+'x'+H+(window.__tkSettled?'s':''); if(phoneShrink.key===key){ if(phoneShrink.k<1){ window.__scK=phoneShrink.k; sceneLayout0() } return }
+    const key=innerWidth+'x'+H+(window.__tkSettled?'s':''); if(phoneShrink.key===key){ if(phoneShrink.k<1){ window.__scK=phoneShrink.k; sceneLayout0() } if(over()<1) return; /* measured too early once (about 1 opening in 30 on a 320 px phone): the field must always fit, so it is worked out again */ window.__scK=1; sceneLayout0() }
     if(over()<1){ phoneShrink.key=key; phoneShrink.k=1; return } let lo=0.15, hi=1; for(let i=0;i<9;i++){ const m=(lo+hi)/2; window.__scK=m; sceneLayout0(); if(over()<1) lo=m; else hi=m }
     lo=Math.floor(lo*200)/200; phoneShrink.key=key; phoneShrink.k=lo; window.__scK=lo; sceneLayout0() }
   function sceneLayout0(){
@@ -1696,17 +1703,17 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       const R=e=>{ const k=e.style.transform; if(e!==md) e.style.transform='none'; const r=e.getBoundingClientRect(); if(e!==md) e.style.transform=k; return {t:r.top-sr.top,h:r.height} }, A=R(lt), B=R(ph), F=R(fm);
       // the modes always take the room they need with the date fields shown, so switching modes never moves anything
       const bd=$('iBdate'), bh=bd&&bd.hidden; if(bh){ bd.hidden=false; bd.style.visibility='hidden' } const M=R(md); if(bh){ bd.hidden=true; bd.style.visibility='' }
-      const phone=innerWidth<=860, minT=phone?36:12, minB=phone?24:12, avail=H-minT-minB, extra=avail-(A.h+P+M.h+B.h+F.h);
+      const phone=innerWidth<=860, low=H<430&&W>H, minT=phone&&!low?36:12, minB=phone?(low?8:24):12, avail=H-minT-minB, extra=avail-(A.h+P+M.h+B.h+F.h);
       // one rhythm: fixed spaces between the blocks (the modes belong to the painting, so they sit closest); whatever room is left
       // goes above and below the whole group, so the group stays together in the middle of the screen
       let gT=phone?28:22, g1=phone?14:12, gB=phone?46:6, gF=phone?24:18; /* phone: more air between the buttons and the text under them */ const sumG=gT+g1+gB+gF;
-      let free=extra-sumG; if(free<0){ const k=Math.max(0.5,(extra)/sumG); gT*=k; g1*=k; gB*=k; gF*=k; free=0 }
+      let free=extra-sumG; if(free<0){ const k=Math.max(low?0.2:0.5,(extra)/sumG); gT*=k; g1*=k; gB*=k; gF*=k; free=0 }
       const y0=minT+free/2, pT=y0+A.h+gT, pB=pT+P, yM=pB+g1, yB=yM+M.h+gB, yF=yB+B.h+gF;
       if(/[?&]top\b/.test(location.search)){ const z0=minT+free/2, zP=z0, zM=zP+P+g1, zA=zM+M.h+gB, zB=zA+A.h+gB*0.6, zF=zB+B.h+gF;
         top=zP-S.obj[1]*sc; sceneLayout.g1=g1; lt.style.translate='0 '+Math.round(zA-A.t)+'px'; md.style.top=Math.round(zM)+'px'; place2(ph,zB); place2(fm,zF) } else {
       top=pT-S.obj[1]*sc; sceneLayout.g1=g1;
       lt.style.translate='0 '+Math.round(y0-A.t)+'px'; md.style.top=Math.round(yM)+'px'; place2(ph,yB); place2(fm,yF) } }
-    const im=$('sceneImg'); im.style.width=S.W+'px'; im.style.height=S.H+'px'; im.style.transform='translate('+left+'px,'+top+'px) scale('+sc+')'; { const mk=(W<=860&&scKey==='painting'&&(window.__scK||1)<0.999)?'radial-gradient(closest-side,#000 55%,transparent 100%)':''; /* short phones: the smaller photo melts into the dark around it, no visible edge */ im.style.maskImage=mk; im.style.webkitMaskImage=mk; const scn=$('scene'); if(scn) scn.classList.toggle('tk-small',!!mk) }
+    const im=$('sceneImg'); im.style.width=S.W+'px'; im.style.height=S.H+'px'; im.style.transform='translate('+left+'px,'+top+'px) scale('+sc+')'; { const mk=(scKey==='painting'&&(W<=860&&(window.__scK||1)<0.999||H<430&&W>H))?'radial-gradient(closest-side,#000 55%,transparent 100%)':''; /* short phones: the smaller photo melts into the dark around it, no visible edge */ im.style.maskImage=mk; im.style.webkitMaskImage=mk; const scn=$('scene'); if(scn) scn.classList.toggle('tk-small',!!mk) }
     const w=$('sceneWin'); w.style.width=(S.w*sc)+'px'; w.style.height=(S.h*sc)+'px'; w.style.left=(left+S.cx*sc)+'px'; w.style.top=(top+S.cy*sc)+'px'; w.style.transform='translate(-50%,-50%) rotate('+S.ang+'deg)'; w.style.background=S.bg||'transparent'; if(scKey==='painting'){ const tp=$('tyt').firstElementChild; if(tp.dataset.pc) requestAnimationFrame(()=>{ try{ posTyt() }catch(e){} }); else tp.style.top=(top+S.cy*sc-S.h*sc/2-Math.max(28,S.h*sc*0.9))+'px';  } w.style.borderRadius=S.rad?(S.rad*sc)+'px':'3px';
     { const u='url("'+S.src+'")'; const sc0=$('scene'); if(sc0&&sc0.dataset.sbg!==u){ sc0.dataset.sbg=u; sc0.style.setProperty('--sbg',u) } const os=$('oScene'); if(os&&!os.dataset.sbg){ os.dataset.sbg=1; os.style.setProperty('--sbg','url("'+SCENES.painting.src+'")') } }
     if(scKey==='painting'){ sceneLayout.geo={sc,left,top,W,H}; if(typeof oLayout==='function') try{ oLayout() }catch(e){} }
@@ -1739,7 +1746,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     const rf=sceneLayout.ref||{top0:(stp.bottom-sr.top)+24,bot0:(bt.top-sr.top)-24}; const band=Math.max(120,rf.bot0-rf.top0); let sc=Math.min(0.80*W/S.obj[2],0.92*band/S.obj[3]), left=W/2-(S.obj[0]+S.obj[2]/2)*sc, top=H/2-(S.obj[1]+S.obj[3]/2)*sc;
     // the last screen's painting is exactly the first screen's: same size, same place
     { const g=sceneLayout.geo; if(g&&Math.abs(g.W-W)<2&&Math.abs(g.H-H)<2){ sc=g.sc; left=g.left; top=g.top } }
-    const im=$('oImg'); im.style.width=S.W+'px'; im.style.height=S.H+'px'; im.style.transform='translate('+left+'px,'+top+'px) scale('+sc+')';
+    const im=$('oImg'); im.style.width=S.W+'px'; im.style.height=S.H+'px'; im.style.transform='translate('+left+'px,'+top+'px) scale('+sc+')'; { const mk=H<430&&W>H?'radial-gradient(closest-side,#000 55%,transparent 100%)':''; im.style.maskImage=mk; im.style.webkitMaskImage=mk; $('oScene').classList.toggle('tk-small',!!mk) }
     const w=$('oWin'), cy=top+S.cy*sc, wh=S.h*sc; w.style.width=(S.w*sc)+'px'; w.style.height=wh+'px'; w.style.left=(left+S.cx*sc)+'px'; w.style.top=cy+'px';
     $('oPhrase').style.top=(top+S.obj[1]*sc-Math.max(18,H*0.03))+'px';
     // the buttons above the painting stay inside the painting's left and right edges (smaller when needed)
@@ -1774,7 +1781,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
         const S=SCENES.painting, m=new DOMMatrix(getComputedStyle($('oImg')).transform), pw=S.obj[2]*m.a; if(!(pw>0)) return; const tr=op.style.transform; op.style.transform='none'; const rg=document.createRange(); rg.selectNodeContents(op);
         let f=parseFloat(getComputedStyle(op).fontSize)||40, n=0; while(rg.getBoundingClientRect().width>pw&&f>14&&n<80){ f-=0.5; n++; op.style.fontSize=f+'px' } op.style.transform=tr; return }
       const S=SCENES.painting, m=new DOMMatrix(getComputedStyle($('oImg')).transform), W=document.querySelector('.outro .stick').clientWidth;
-      const l=m.e+S.obj[0]*m.a, r=W-(m.e+(S.obj[0]+S.obj[2])*m.a); if(!(l>=0&&r>=0)) return; op.style.left=Math.round(l)+'px'; op.style.right=Math.round(r)+'px'; op.style.paddingInline='0'; op.style.textWrap='balance';
+      const side=innerHeight<460&&W>innerHeight, l=side?40:m.e+S.obj[0]*m.a, r=side?40:W-(m.e+(S.obj[0]+S.obj[2])*m.a); if(!(l>=0&&r>=0)) return; op.style.left=Math.round(l)+'px'; op.style.right=Math.round(r)+'px'; op.style.paddingInline='0'; op.style.textWrap='balance';
       let f=parseFloat(getComputedStyle(op).fontSize)||24; op.style.whiteSpace='normal'; while(f>14&&op.scrollWidth>op.clientWidth+1){ f-=1; op.style.fontSize=f+'px' } },0) }
   // last screen on a computer: the painting stands where it stands on the first screen (left); buttons, Order and the line above follow it
   function oSplit(){ const ob=$('oBd'), od=$('oOrder'), op=$('oPhrase'); const on=document.documentElement.classList.contains('tk-split')&&innerWidth>860, g=sceneLayout.geo;
@@ -1822,11 +1829,12 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
      spec:[['Ort','An der Wand'],['Display','Ein Fenster, rote Ziffern'],['Konzepte','Metall, Stein'],['Idee','Es zeigt nicht die Uhrzeit. Es zeigt das Fließen']]}
   ];
 
+  const DEMO=/[?&]demo\b/.test(location.search);
   let birth=null, oMode='now';
   /* one caption under the digits for every mode: pressing a mode button never changes or moves it */
   const OM={now:['&nbsp;','Deine Zeit'],life:['&nbsp;','Deine Zeit'],back:['&nbsp;','Deine Zeit']};
   const YN='Kann Angst auslösen';
-  function setOMode(m){ oMode=m; document.querySelectorAll('.omodes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m)); $('oHint').innerHTML=OM[m][0]; if($('iHint')){ $('iHint').innerHTML=OM[m][0]; $('iHint').style.visibility=(m==='life'||m==='back')?'hidden':'' } $('oYours').textContent=OM[m][1]; $('oBdate').hidden=!(m==='life'||m==='back'); if($('iBdate')) $('iBdate').hidden=!(m==='life'||m==='back'); if($('yours')){ $('yours').textContent=OM[m][1];  } oLayout(); if(typeof sceneLayout==='function'){ try{ sceneLayout() }catch(e){} requestAnimationFrame(()=>{ try{ sceneLayout() }catch(e){} }); setTimeout(()=>{ try{ sceneLayout() }catch(e){} },120) } }
+  function setOMode(m){ oMode=m; document.querySelectorAll('.omodes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m)); $('oHint').innerHTML=OM[m][0]; if($('iHint')){ $('iHint').innerHTML=OM[m][0]; $('iHint').style.visibility=(m==='life'||m==='back')?'hidden':'' } $('oYours').textContent=OM[m][1]; $('oBdate').hidden=!(m==='life'||m==='back'); if($('iBdate')) $('iBdate').hidden=!(m==='life'||m==='back'); if($('yours')){ $('yours').textContent=OM[m][1];  } /* the row of dates always keeps its room, so a mode changes only what is written. The first screen is laid out once here, never on a press: nothing may move under the finger */ if(!setOMode.laid){ setOMode.laid=1; oLayout(); if(typeof sceneLayout!=='function') return; try{ sceneLayout() }catch(e){} requestAnimationFrame(()=>{ try{ sceneLayout() }catch(e){} }); setTimeout(()=>{ try{ sceneLayout() }catch(e){} },120) } }
   document.querySelectorAll('.omodes button').forEach(b=>b.addEventListener('click',()=>setOMode(b.dataset.m)));
   // birth date: the same pickers on the first and the last screen, kept in sync
   (()=>{ const sets=[['obD','obM','obY'],['ibD','ibM','ibY']].map(a=>a.map(id=>$(id))).filter(a=>a.every(Boolean)), yr=new Date().getFullYear();
@@ -1836,10 +1844,9 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     const upd=src=>{ const [D,M,Y]=src; if(D.value!==''&&M.value!==''&&Y.value!==''){ const dt=new Date(+Y.value,+M.value,+D.value); if(dt.getMonth()!==+M.value){ D.value=String(new Date(+Y.value,+M.value+1,0).getDate()); return upd(src) } birth=dt.getTime()<Date.now()?dt.getTime():null } else birth=null;
       sets.forEach(o=>{ if(o!==src){ o[0].value=D.value; o[1].value=M.value; o[2].value=Y.value } }) };
     sets.forEach(set=>set.forEach(el=>el.addEventListener('change',()=>upd(set))));
-    // demo for the investor: the birth date is already filled in (5 November 1981)
-    if(sets.length){ const [D,M,Y]=sets[0]; D.value='5'; M.value='10'; Y.value='1981'; upd(sets[0]) } })();
-  // demo for the investor: the counting starts in From 0 to now mode (birth date already filled in)
-  setOMode('life');
+    // the investor's demo (…/?demo): the birth date is already filled in, 5 November 1981. A visitor chooses the day himself
+    if(DEMO&&sets.length){ const [D,M,Y]=sets[0]; D.value='5'; M.value='10'; Y.value='1981'; upd(sets[0]) } })();
+  setOMode(DEMO?'life':'now');
   const uses=[];
 
   // ---------- side panel ----------
@@ -1873,8 +1880,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     [...$('dThumbs').children].forEach((t,k)=>t.onclick=()=>setDImg(k));
     $('dThumbs').hidden=f.imgs.length<2;
     setDImg(0);
-    $('pName').textContent=NK[f.k]; $('pPrice').innerHTML=PR(f.p); $('pText').innerHTML=f.t.replace(/\.$/,''); $('pText').hidden=!f.t; pTextFit(); $('pDevN').hidden=true; $('pExtra').innerHTML=f.extra||''; $('pExtra').hidden=!f.extra;
-    $('pBtn').textContent=NKR[f.k]; $('pBuy').textContent=f.dev?'In Entwicklung':NKB[f.k]; $('pOk').hidden=true; drawEds(); drawNote(); if(window._syncAdd) window._syncAdd();
+    $('pName').textContent=NK[f.k]; $('pPrice').innerHTML=PR(f.p)+(f.dev?'':'<span class="p-yr">+ $12 pro Jahr<button type="button" class="q" data-q="Das ist ein Abo. Dieser kleine Betrag fließt in die Infrastruktur und die Weiterentwicklung" aria-label="Mehr dazu" aria-expanded="false">?</button></span>'); $('pText').innerHTML=f.t.replace(/\.$/,''); $('pText').hidden=!f.t; pTextFit(); $('pDevN').hidden=true; $('pExtra').innerHTML=f.extra||''; $('pExtra').hidden=!f.extra;
+    $('pBtn').textContent=NKR[f.k]; $('pBuy').textContent=f.dev?'In Entwicklung':NKB[f.k]; $('pOk').hidden=true; drawEds(); if(window._syncAdd) window._syncAdd();
     const vt=$('vtabs'); vt.hidden=!f.vars;
     if(window.XV) XV.tab(f.k);
     if(f.vars){ vt.innerHTML=f.vars.map((v,j)=>'<button type="button" class="vtab mono" aria-pressed="'+(j===(f.vi||0))+'">'+v.n+'</button>').join(''); [...vt.children].forEach((b,j)=>b.onclick=()=>setVar(j)); setVar(f.vi||0); return }
@@ -1891,9 +1898,6 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     [...el.children].forEach((b,j)=>b.onclick=()=>setEd(j)) }
   function setEd(j){ const f=P[dev]; f.ed=j; [...$('pEds').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
     const n=EDS[dev][j]; if(n.startsWith('Timeless')){ const want=n+(f.vars&&f.vars[f.vi||0].key==='watch2'&&n.endsWith('Gold')?', analog':''); let k=f.imgs.findIndex(m=>m[1]===want); if(k<0) k=f.imgs.findIndex(m=>m[1].startsWith(n)); if(k>=0) setDImg(k) } }
-  function drawNote(){ const f=P[dev], bat=f.k!=='Painting';
-    $('pNote').innerHTML='<span>Kostenlose Reservierung'+QB(T_FREE)+'</span><span>Lieferung'+QB(T_DEL)+'</span>'+(bat?'<span>Akku'+QB(T_BAT)+'</span>':'') }
-  const T_FREE="Die Reservierung ist kostenlos und unverbindlich. Wir speichern deine Anfrage, und der Moment, der auf dieser Seite läuft, gehört dir. Er wird 10.000.000 Sekunden lang gehalten, etwa 116 Tage: Kauf und verbinde deinen Time Keeper bis dahin, sonst verschwindet der Moment.", T_DEL="Standardversand. Vor dem Versand schicken wir dir die Termine per E-Mail.", T_BAT="Eine Ladung hält etwa einen Monat. Beim Laden synchronisiert er sich mit deinem Moment, so geht keine Sekunde verloren. Der Wasserschutz ist minimal, also halte ihn von Wasser fern.";
   function QB(t){ return '<button type="button" class="q" data-q="'+t.replace(/"/g,'&quot;')+'" aria-label="Mehr dazu" aria-expanded="false">?</button>' }
   function setVar(j){
     const f=P[dev]; f.vi=j; const v=f.vars[j];
@@ -1926,7 +1930,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     if(!tkStart){ tkStart=Date.now(); try{ localStorage.setItem('tk_start',String(tkStart)) }catch(e){} }
     try{ localStorage.setItem('tk_email',email) }catch(e){}
     if(window.TK_API){ const o=extra&&extra.order, lang=(document.documentElement.lang||'').slice(0,8);
-      const payload=o?{type:'order',email,order:{name:o.name,items:o.items.map(l=>({product:l.product,version:l.version||'',qty:l.qty})),gift:!!o.gift,comment:o.comment||'',country:o.country||'',chat:o.chat||''},lang}
+      const payload=o?{type:'order',email,order:{name:o.name,items:o.items.map(l=>({product:l.product,version:l.version||'',qty:l.qty})),gift:!!o.gift,comment:o.comment||'',country:o.country||'',chat:o.chat||''},start:Math.round(tkStart),lang}
                      :{type:'reservation',email,format:String(format||'').slice(0,200),start:Math.round(tkStart),lang};
       try{ const rec=await saveRequest(payload); if(window.tkStat&&!o) tkStat('email',[]); return o&&/^https:\/\/(checkout|buy)\.stripe\.com\//.test(rec.pay||'')?rec.pay:true }catch(e){ return false } }
     try{
@@ -1968,20 +1972,11 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     if(!okEmail(v)){ inp.classList.add('bad'); inp.focus(); return }
     inp.classList.remove('bad');
     const D=P[dev], f=[NK[D.k]].concat(D.vars?[D.vars[D.vi||0].n]:[]).concat([EDS[dev][D.ed||0]]).join(' · ');
-    if($('pBtn').disabled) return; $('pBtn').disabled=true; const r=await holdMail(inp,()=>reserve(v,f)); if(r===null) return; $('pBtn').disabled=false; if(!r){ $('pOk').textContent=failText(); $('pOk').hidden=false; return } sentTo(inp);
-    const held=()=>{ const left=Math.max(0,Math.round(tkStart/1000+1e7-Date.now()/1000)); return left.toLocaleString('de-DE') };
-    const msg=()=>{ $('pOk').textContent='Reserviert: '+f+'. Dein Moment: '+startStr()+'. Er wird noch '+held()+' Sekunden gehalten. Eine Nachricht ist unterwegs in dein Postfach' };
-    msg(); $('pOk').hidden=false; clearInterval(window._holdT); window._holdT=setInterval(()=>{ if($('pOk').hidden){ clearInterval(window._holdT); return } msg() },1000);
+    if($('pBtn').disabled) return; $('pBtn').disabled=true; $('pOk').hidden=true; const r=await holdMail(inp,()=>reserve(v,f)); if(r===null) return; $('pBtn').disabled=false; if(!r){ $('pOk').textContent=failText(); $('pOk').hidden=false; return } sentTo(inp);
+    $('pOk').textContent="Anfrage erhalten"; $('pOk').hidden=false;
   });
 
 
-  if($('mForm')) $('mForm').addEventListener('submit',async e=>{
-    e.preventDefault(); const inp=$('mEmail'), v=inp.value.trim();
-    if(!okEmail(v)){ inp.classList.add('bad'); inp.focus(); return }
-    inp.classList.remove('bad'); const r=await holdMail(inp,()=>reserve(v,'seconds')); if(r===null) return; if(!r){ $('mOk').textContent=failText(); $('mOk').hidden=false; return } sentTo(inp);
-    const msg=()=>{ const left=Math.max(0,Math.round(tkStart/1000+1e7-Date.now()/1000)); $('mOk').textContent='Reserviert. Dein Moment: '+startStr()+'. Er wird noch '+left.toLocaleString('de-DE')+' Sekunden gehalten. Eine Nachricht ist unterwegs in dein Postfach' };
-    msg(); $('mOk').hidden=false; clearInterval(window._holdM); window._holdM=setInterval(msg,1000);
-  });
 
   // Timeless reservation: the field says "Reserve Timeless series" until it is clicked
   [['tlIn','tlEmail'],['mIn','mEmail'],['llRegIn','llRegEmail']].forEach(([wi,ii])=>{ const w=$(wi), i=$(ii); if(!w||!i) return;
@@ -2093,8 +2088,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       $('coForm').hidden=false; $('coDone').hidden=true; $('coErr').textContent=sending?'':failMsg;
       [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='');
       try{ const em=localStorage.getItem('tk_email'); if(em&&!$('coEmail').value) $('coEmail').value=em }catch(e){} }
-      if(cart.length&&window.tkStat) tkStat('begin_checkout',cart.map(l=>[P[l.i].k,P[l.i].p,l.q])); co.hidden=false; requestAnimationFrame(()=>co.classList.add('on')); if(window._lenis) window._lenis.stop(); co.querySelector('.co-in').scrollTop=0; opener=document.activeElement; $('coX').focus({preventScroll:true}) }
-    let opener=null; function close(){ if(co.hidden||!co.classList.contains('on')) return; co.classList.remove('on'); if(opener&&opener.focus&&opener!==document.body) opener.focus({preventScroll:true}); opener=null; setTimeout(()=>{ co.hidden=true },250); if(window._lenis) window._lenis.start() }
+      if(cart.length&&window.tkStat) tkStat('begin_checkout',cart.map(l=>[P[l.i].k,P[l.i].p,l.q])); clearTimeout(closing); closing=0; co.hidden=false; void co.offsetWidth; co.classList.add('on'); /* at once, not in the next frame: a quick Escape must find the window open */ if(window._lenis) window._lenis.stop(); co.querySelector('.co-in').scrollTop=0; opener=document.activeElement; $('coX').focus({preventScroll:true}) }
+    let opener=null, closing=0; function close(){ if(co.hidden||closing) return; co.classList.remove('on'); if(opener&&opener.focus&&opener!==document.body) opener.focus({preventScroll:true}); opener=null; closing=setTimeout(()=>{ closing=0; co.hidden=true },250); if(window._lenis) window._lenis.start() }
     $('pBuy').addEventListener('click',()=>{ if(P[dev].dev) return; add(dev); open() });
     // the Add to cart button turns into − n + for the product on screen
     const curV=()=>P[dev].vars?(P[dev].vi||0):0;
@@ -2462,9 +2457,9 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
 
     // ---------- my life line: storage (cloud via db+assets, else this browser via IndexedDB) ----------
     const idb=(()=>{ let p=null; const open=()=>p||(p=new Promise((res,rej)=>{ try{ const r=indexedDB.open('timekeeper',1); r.onupgradeneeded=()=>r.result.createObjectStore('months'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error) }catch(e){ rej(e) } }));
-      const tx=(m,f)=>open().then(db=>new Promise((res,rej)=>{ const t=db.transaction('months',m), st=t.objectStore('months'); const r=f(st); t.oncomplete=()=>res(r&&r.result); t.onerror=()=>rej(t.error) }));
+      const tx=(m,f)=>open().then(db=>new Promise((res,rej)=>{ const t=db.transaction('months',m), st=t.objectStore('months'); const r=f(st); t.oncomplete=()=>res(r&&r.result); t.onerror=t.onabort=()=>rej(t.error||(r&&r.error)) }));
       return { all:()=>open().then(db=>new Promise((res,rej)=>{ const out={}, t=db.transaction('months'), c=t.objectStore('months').openCursor(); c.onsuccess=()=>{ const cur=c.result; if(cur){ out[cur.key]=cur.value; cur.continue() } else res(out) }; c.onerror=()=>rej(c.error) })),
-               put:(k,v)=>tx('readwrite',st=>st.put(v,k)) } })();
+               put:(k,v)=>tx('readwrite',st=>st.put(v,k)), del:k=>tx('readwrite',st=>st.delete(k)) } })();
     let cloud=null; // {db,assets,id}
     async function getCloud(){
       if(cloud!==null) return cloud;
@@ -2507,6 +2502,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       inp.classList.remove('bad'); const r=await holdMail(inp,()=>reserve(v,'life line')); if(r===null) return; if(!r){ $('llRegMsg').textContent=failText(); return } regEmail=v; showMine();
     });
     if(regEmail) showMine();
+    getCloud().then(c=>{ if(c) $('llEdWarn').hidden=true });
 
     // ---------- month editor ----------
     let edE=null, edFiles=[null,null,null,null];
@@ -2521,8 +2517,11 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
           if(j===3&&f.size>20*1024*1024){ $('llEdMsg').textContent='Dieses Video ist größer als 20 MB. Wähle ein kürzeres'; return }
           edFiles[j]=f; sl.querySelectorAll('img,video').forEach(x=>x.remove()); const m=document.createElement(j<3?'img':'video'); m.src=URL.createObjectURL(f); if(j===3){m.muted=true;m.playsInline=true} sl.appendChild(m); sl.querySelector('span').textContent='' });
       });
+      const D=$('llEdDel'); D.hidden=!e.raw; D.textContent='Monat löschen'; D.dataset.sure='';
       $('llEd').hidden=false;
     }
+    $('llEdDel').onclick=async()=>{ const D=$('llEdDel'), e=edE; if(!e||D.disabled) return; if(!D.dataset.sure){ D.dataset.sure='1'; D.textContent='Zum Löschen noch einmal drücken'; return }
+      D.disabled=true; try{ const c=await getCloud(); if(c) await c.db.collection('data/users/'+c.id).doc(e.key).delete(); else await idb.del(e.key); $('llEd').hidden=true; await showMine() }catch(x){ $('llEdMsg').textContent=failText() } D.disabled=false };
     async function shrink(file){ try{ const bmp=await createImageBitmap(file); const k=Math.min(1,1600/Math.max(bmp.width,bmp.height)); const c=document.createElement('canvas'); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k); c.getContext('2d').drawImage(bmp,0,0,c.width,c.height); return await new Promise(r=>c.toBlob(r,'image/jpeg',.86)) }catch(e){ return file } }
     $('llEdClose').onclick=()=>$('llEd').hidden=true;
     $('llEd').addEventListener('click',e=>{ if(e.target===$('llEd')) $('llEd').hidden=true });
@@ -2542,7 +2541,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
           await idb.put(edE.key,doc);
         }
         $('llEd').hidden=true; await showMine();
-      }catch(e){ $('llEdMsg').textContent='Dieser Monat konnte nicht gespeichert werden. Prüf die Dateien und versuch es noch mal' }
+      }catch(e){ $('llEdMsg').textContent=/quota/i.test(String(e&&(e.name+' '+e.message)))?'In diesem Browser ist kein Platz mehr. Wähle ein kleineres Video':'Dieser Monat konnte nicht gespeichert werden. Prüf die Dateien und versuch es noch mal' }
       btn.disabled=false; btn.textContent='Monat speichern';
     });
   })();
@@ -2583,7 +2582,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   // black screen with the counter: if the visitor does nothing for 1 s, the painting comes in by itself
   let lastIn=performance.now(), autoGo=null;
   let lastDir=1, tY=null;
-  ['wheel','touchmove','keydown','pointerdown'].forEach(ev=>addEventListener(ev,e=>{ lastIn=performance.now(); if(autoGo){ autoGo=null; window._navJump=false }
+  ['wheel','touchmove','keydown','pointerdown'].forEach(ev=>addEventListener(ev,e=>{ lastIn=performance.now(); if(autoGo){ autoGo=null; if(!window._menuGo) window._navJump=false }
     if(e.type==='wheel'&&e.deltaY) lastDir=e.deltaY>0?1:-1;
     if(e.type==='keydown'){ if(['ArrowDown','PageDown',' ','End'].includes(e.key)) lastDir=1; if(['ArrowUp','PageUp','Home'].includes(e.key)) lastDir=-1 }
     if(e.type==='touchmove'&&e.touches[0]){ const y=e.touches[0].clientY; if(tY!=null&&Math.abs(y-tY)>2) lastDir=y<tY?1:-1; tY=y } },{passive:true}));
@@ -2620,7 +2619,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     if(dir>0){ if(v<0.44) iTo(secY(GI,0.46),1500); else if(v<0.995) iTo(secY(GI,1),1190) }
     else { if(v>0.5) iTo(secY(GI,0.46),1500); else if(v>0.005) iTo(secY(GI,0),1500) } }
   function stepIntro(now){
-    if(IS.a){ if(IS.a.y0==null) IS.a.y0=scrollY; const k=Math.min(1,(now-IS.a.t0)/IS.a.dur); jumpTo(IS.a.y0+(IS.a.y1-IS.a.y0)*sm(k)); if(k>=1){ IS.blk=Math.abs(IS.a.y1-secY(GI,0.46))<2; IS.a=null; IS.arr=now; IS.ga=true; setTimeout(()=>{ if(!IS.a) window._navJump=false },60) } }
+    if(IS.a){ if(IS.a.y0==null) IS.a.y0=scrollY; const k=Math.min(1,(now-IS.a.t0)/IS.a.dur); jumpTo(IS.a.y0+(IS.a.y1-IS.a.y0)*sm(k)); if(k>=1){ IS.blk=Math.abs(IS.a.y1-secY(GI,0.46))<2; IS.a=null; IS.arr=now; IS.ga=true; setTimeout(()=>{ if(!IS.a&&!window._menuGo) window._navJump=false },60) } }
     // black screen with the counter: 1 s after it settles, if nothing was touched, the painting and its texts come in by themselves
     if(!IS.a&&IS.blk&&!iDone){ if(Math.abs(scrollY-secY(GI,0.46))>4) IS.blk=false; else if(now-Math.max(IS.arr,lastIn)>=150){ IS.blk=false; iGo(1) } /* the painting starts to show 1 s after the black screen settles */ }
     // coming back up from the page below: however fast the flick, the page stops exactly on the painting (it never flies on to black or TIME)
@@ -2685,9 +2684,9 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   addEventListener('wheel',e=>{ const n=performance.now(), a=Math.abs(e.deltaY); const sg=Math.sign(e.deltaY), fresh=n-OS.lastW>180||(a>=3&&a>OS.lastAbs*1.25+1)||(sg&&OS.sg&&sg!==OS.sg); OS.lastW=n; OS.lastAbs=a; if(sg) OS.sg=sg; if(fresh) OS.ga=false; if(!OS.z||e.ctrlKey) return; if(fresh&&a>0) oStep(e.deltaY>0?1:-1) },{passive:true});
   addEventListener('touchstart',e=>{ OS.ty0=e.touches[0]?e.touches[0].clientY:null; OS.td=false },{passive:true});
   addEventListener('touchmove',e=>{ if(!OS.z||OS.td||OS.ty0==null||!e.touches[0]) return; const d=OS.ty0-e.touches[0].clientY; if(Math.abs(d)>14){ OS.td=true; oStep(d>0?1:-1) } },{passive:true});
-  addEventListener('keydown',e=>{ if(!OS.z||OS.a||isField(e.target)) return; if(['ArrowDown','PageDown',' ','End'].includes(e.key)) oStep(1); else if(['ArrowUp','PageUp'].includes(e.key)) oStep(-1) });
+  addEventListener('keydown',e=>{ if(!OS.z||OS.a||isField(e.target)) return; const back=e.key===' '&&e.shiftKey; if(!back&&['ArrowDown','PageDown',' ','End'].includes(e.key)) oStep(1); else if(back||['ArrowUp','PageUp'].includes(e.key)) oStep(-1) });
   function outroHold(now){
-    if(OS.a){ const k=Math.min(1,(now-OS.a.t0)/OS.a.dur); jumpTo(OS.a.y0+(OS.a.y1-OS.a.y0)*sm(k)); if(k>=1){ OS.a=null; if(OS.out){ OS.out=false; OS.q=0 } OS.ga=true; if(OS.q){ const d=OS.q; OS.q=0; oStep(d) } if(!OS.a) setTimeout(()=>{ if(!OS.a) window._navJump=false },60) } }
+    if(OS.a){ const k=Math.min(1,(now-OS.a.t0)/OS.a.dur); jumpTo(OS.a.y0+(OS.a.y1-OS.a.y0)*sm(k)); if(k>=1){ OS.a=null; if(OS.out){ OS.out=false; OS.q=0 } OS.ga=true; if(OS.q){ const d=OS.q; OS.q=0; oStep(d) } if(!OS.a) setTimeout(()=>{ if(!OS.a&&!window._menuGo) window._navJump=false },60) } }
     // safety: the scroll is never left locked when no scene is playing
     if(window._navJump&&!OS.a&&!IS.a){ OS.njt=OS.njt||now; if(now-OS.njt>4000){ window._navJump=false; OS.njt=0 } } else OS.njt=0;
     if(OS.ga&&now-(OS.lastW||0)>200) OS.ga=false;
@@ -2716,7 +2715,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   RV.forEach(([el])=>el.classList.add('rv'));
   let rvOn=false;
   function revealIntro(ty){ const want=rvOn?ty>0.3:ty>=0.6; if(want===rvOn) return; rvOn=want; RV=innerWidth<=860?RV_PH:RV_PC;
-    RV.forEach(([el,d])=>{ el.style.transitionDelay=want?d+'s':'0s'; el.classList.toggle('in',want) }); try{ sceneLayout() }catch(e){} }
+    RV.forEach(([el,d])=>{ el.style.transitionDelay=want?d+'s':'0s'; el.classList.toggle('in',want) }); try{ sceneLayout() }catch(e){} if(want&&innerWidth<=860) setTimeout(()=>{ if(rvOn) try{ sceneLayout() }catch(e){} },2200) /* once the texts have settled: a size measured while they were still arriving is checked again */ }
   function frame(now){
     if(lenis) lenis.raf(now);
     const nowMs=Date.now(), el=(now-t0)/1000, W=innerWidth;
@@ -3187,7 +3186,7 @@ html.tk-split body .intro .launch:not(.ref) #lTag .tl2,html.tk-split body .intro
 (function(){
   function fit(){ document.querySelectorAll('.omodes').forEach(g=>{ const b=g.querySelectorAll('button'); if(b.length<3) return; const h=b[2]; h.style.removeProperty('width'); h.style.removeProperty('box-sizing'); { const d0=g.parentElement&&g.parentElement.querySelector('.obsel'); if(d0) ['width','max-width','margin-left','margin-right','position','left'].forEach(p=>d0.style.removeProperty(p)) }
       /* computer: the day / month / year row starts exactly under "From 0 to now" (the mode it belongs to), on both screens */
-      if(innerWidth>860){ const d=g.parentElement&&g.parentElement.querySelector('.obsel'); if(!d||!g.offsetParent) return; const hid=d.hidden; if(hid){ d.hidden=false; d.style.visibility='hidden' }
+      if(innerWidth>860&&innerHeight>=460 /* a phone on its side: centred, like on a phone */){ const d=g.parentElement&&g.parentElement.querySelector('.obsel'); if(!d||!g.offsetParent) return; const hid=d.hidden; if(hid){ d.hidden=false; d.style.visibility='hidden' }
         const s0=d.querySelector('select'); if(s0){ const sc=(b[1].offsetWidth?b[1].getBoundingClientRect().width/b[1].offsetWidth:1)||1, dx=(b[1].getBoundingClientRect().left-s0.getBoundingClientRect().left)/sc; if(Math.abs(dx)>0.3){ d.style.setProperty('position','relative','important'); d.style.setProperty('left',dx.toFixed(1)+'px','important') } }
         if(hid){ d.hidden=true; d.style.visibility='' } return }
       if(!g.offsetParent) return;
@@ -3283,7 +3282,7 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
   // only over the opening or closing scene (they fill the top of the screen); never over the page content
   function covers(e){ if(!e) return false; var r=e.getBoundingClientRect(); return r.top<=1&&r.bottom>=70 }
   function upd(){ busy=0; var off=!!(nav&&nav.classList.contains('on'))||!(covers(intro)||covers(outro));
-    if(!off&&innerWidth<=860&&tag&&intro){ var r=intro.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight&&parseFloat(getComputedStyle(tag).opacity)>0.05) off=true }
+    if(!off&&(innerWidth<=860||innerHeight<460)&&tag&&intro){ var r=intro.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight&&parseFloat(getComputedStyle(tag).opacity)>0.05) off=true }
     if(off) close(F); F.classList.toggle('off',off) }
   function q(){ if(!busy){ busy=1; requestAnimationFrame(upd) } }
   addEventListener('scroll',q,{passive:true}); addEventListener('resize',q); setInterval(upd,400); upd();
@@ -3306,14 +3305,17 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
    underneath every frame; a sticky screen is re-placed a frame late in some browsers (and in the device preview), which made
    "Take your time" and the counter twitch. Fixed never moves with the page, so the screen stands perfectly still */
 (function(){ const S=[...document.querySelectorAll('.splitsec')].map(sec=>[sec,sec.querySelector('.stick')]).filter(x=>x[1]);
-  function pin(){ const H=innerHeight; S.forEach(([sec,st])=>{ const r=sec.getBoundingClientRect(), on=r.top<=0&&r.bottom>=H;
+  function pin(){ const H=innerHeight; S.forEach(([sec,st])=>{ const r=sec.getBoundingClientRect(), on=r.top<=.5&&r.bottom>=H-1; /* Safari measures in fractions of a pixel */
       if(on!==(st.dataset.pin==='1')){ st.dataset.pin=on?'1':''; if(on){ st.style.position='fixed'; st.style.top='0'; st.style.left='0'; st.style.width='100%' } else { st.style.position=st.style.top=st.style.left=st.style.width='' } } }) }
   // leaving the opening scene for the white page: the last strip of the dark scene under the top bar fades out as it goes up,
   // so the page arrives fully white, with no dark band lingering at the top
   const I=S.find(x=>x[0].id==='top'); function tail(){ if(!I) return; const r=I[0].getBoundingClientRect(), st=I[1], H=innerHeight; let o='';
     if(r.bottom<H&&r.bottom>-2){ const nv=document.getElementById('nav'), nb=nv&&nv.classList.contains('on')?nv.getBoundingClientRect().bottom:0; o=String(Math.max(0,Math.min(1,(r.bottom-nb)/Math.max(80,H*0.2)))) }
     if(st.style.opacity!==o) st.style.opacity=o }
-  function loop(){ pin(); tail(); tkLoop(loop) } addEventListener('scroll',pin,{passive:true}); addEventListener('resize',pin); requestAnimationFrame(loop) })();
+  // Safari on iPhone paints the clock and its own bar in the page's background: while a dark scene fills the screen that colour is dark too, otherwise white
+  let tc=''; function tint(){ const x=S.find(([sec])=>{ const r=sec.getBoundingClientRect(); return r.top<=1&&r.bottom>=innerHeight-2 }), bg=x?x[0].style.backgroundColor+x[0].style.backgroundImage:'', c=x&&bg&&!/^(rgb\(255, 255, 255\)|#fff|white)/.test(bg)?(x[0].id==='top'?'#0c0c0c':'#1e1e1d'):'';
+    if(c===tc) return; tc=c; [document.documentElement,document.body].forEach(e=>c?e.style.setProperty('background-color',c,'important'):e.style.removeProperty('background-color')); S.forEach(([,st])=>{ st.style.backgroundColor=c }); let m=document.querySelector('meta[name=theme-color]'); if(!m){ m=document.createElement('meta'); m.name='theme-color'; document.head.appendChild(m) } m.content=c||'#ffffff'; document.documentElement.style.setProperty('--tk-top',c||'#fff') }
+  function loop(){ pin(); tail(); tint(); tkLoop(loop) } addEventListener('scroll',pin,{passive:true}); addEventListener('resize',pin); requestAnimationFrame(loop) })();
 </script>
 <style>
 /* life line Years / Months switch */
@@ -3345,4 +3347,17 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
 <style>
 /* language: de */
 html body .intro .launch:not(.ref) #lTag .tl1::after{content:'.'!important}
-</style><script>/* safety: a scene transition flag never stays on by mistake. If it is on but the page has not moved for 2.5 s, it is switched off so the page always keeps scrolling */(function(){var y=-1,t=0;setInterval(function(){var n=Date.now();if(window._navJump){if(Math.abs(scrollY-y)>0.5){y=scrollY;t=n}else if(n-t>2500){window._navJump=false;t=n}}else{y=scrollY;t=n}},250)})()</script><style>.tk-cons{margin:0;font:400 11px/1.4 'Hanken Grotesk',sans-serif;color:#8b8b8b;text-align:center}.tk-cons a{color:inherit;text-decoration:underline}.tk-cons-float{position:absolute;left:0;right:0;top:calc(100% + 6px);opacity:0;pointer-events:none;transition:opacity .2s}.tk-cons-float.on{opacity:1;pointer-events:auto}.intro .tk-cons-float{color:rgba(255,255,255,.6)}</style><script>(function(){var T="Mit dem Absenden stimmst du unserer <a href=\"/privacy.html\" target=\"_blank\">Datenschutzerklärung</a> zu";['rsvForm','pForm','tlForm','llReg'].forEach(function(id){var f=document.getElementById(id);if(!f)return;if(getComputedStyle(f).position==='static')f.style.position='relative';var p=document.createElement('p');p.className='tk-cons tk-cons-float';p.innerHTML=T;f.appendChild(p);f.addEventListener('focusin',function(){p.classList.add('on')})})})();</script></body></html>
+</style><script>/* safety: a scene transition flag never stays on by mistake. If it is on but the page has not moved for 2.5 s, it is switched off so the page always keeps scrolling */(function(){var y=-1,t=0;setInterval(function(){var n=Date.now();if(window._navJump){if(Math.abs(scrollY-y)>0.5){y=scrollY;t=n}else if(n-t>2500){window._navJump=false;t=n}}else{y=scrollY;t=n}},250)})()</script>
+<style id="tkBar">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* a phone on its side: the captions keep their size */
+/* phone browsers hide their bar while the page scrolls, and the window gets taller than the scene: the wall, the shade and the white curtains go on down to the real bottom, the texts and buttons stay where they are */
+@supports (height:1lvh) and (overflow:clip){
+.splitsec{--bar:calc(100lvh - 100svh);overflow:clip}
+.splitsec .stick{overflow:visible;clip-path:inset(0 0 calc(0px - var(--bar)) 0)}
+.splitsec .scene,.splitsec .oscene,html body .splitsec .tk-dim{bottom:calc(0px - var(--bar))}
+.splitsec .scene-shade{bottom:var(--bar);box-shadow:0 var(--bar) 0 rgba(10,10,10,.9)}
+.splitsec .half::after{content:'';position:absolute;left:0;right:0;top:100%;height:var(--bar);background:inherit;pointer-events:none}
+}
+@media (orientation:landscape) and (max-height:459px) and (min-width:861px){html body .obsel{flex-wrap:nowrap!important;gap:6px!important}html body .obsel select{flex:0 1 auto!important;min-width:0!important;font-size:10.5px!important;padding:0 18px 0 9px!important;background-position:calc(100% - 7px) 50%!important}html body .obsel select:first-child{flex-shrink:2.2!important}}
+.oscene.tk-small::before{background:radial-gradient(75% 110% at 50% 38%,#2b2b29,#1c1c1b 55%,#121212);filter:none} /* a phone on its side: plain wall around the smaller photo, no edge */
+</style><style>.tk-cons{margin:0;font:400 11px/1.4 'Hanken Grotesk',sans-serif;color:#8b8b8b;text-align:center}.tk-cons a{color:inherit;text-decoration:underline}.tk-cons-float{position:absolute;left:0;right:0;top:calc(100% + 6px);opacity:0;pointer-events:none;transition:opacity .2s}.tk-cons-float.on{opacity:1;pointer-events:auto}.intro .tk-cons-float{color:rgba(255,255,255,.6)}</style><script>(function(){var T="Mit dem Absenden stimmst du unserer <a href=\"/privacy.html\" target=\"_blank\">Datenschutzerklärung</a> zu";['rsvForm','pForm','tlForm','llReg'].forEach(function(id){var f=document.getElementById(id);if(!f)return;if(getComputedStyle(f).position==='static')f.style.position='relative';var p=document.createElement('p');p.className='tk-cons tk-cons-float';p.innerHTML=T;f.appendChild(p);f.addEventListener('focusin',function(){p.classList.add('on')})})})();</script></body></html>

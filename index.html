@@ -744,6 +744,7 @@ u,.ul,.intro .launch .to-rsv,.intro .rsv-cta,.tl-lab{text-decoration-line:underl
 .co-vs button{height:34px;padding:0 14px;border:1px solid rgba(10,10,10,.2);border-radius:999px;background:#fff;color:#0a0a0a;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .co-vs button[aria-pressed="true"]{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
 .co-gift{justify-self:center}
+.co-pay{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}.co-pay label{position:relative;cursor:pointer}.co-f .co-pay input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.co-pay span{display:grid;place-items:center;height:48px;border:1px solid rgba(10,10,10,.25);border-radius:999px;font-size:15px;white-space:nowrap}.co-pay input:checked+span{border-color:#0a0a0a;box-shadow:inset 0 0 0 1px #0a0a0a}.co-pay input:focus-visible+span{outline:2px solid #0a0a0a;outline-offset:2px}@media (max-width:480px){.co-pay{grid-template-columns:1fr 1fr;gap:10px}}
 .nav-r{display:flex;align-items:center;gap:8px}
 .cartb{position:relative;width:40px;height:40px;border:0;border-radius:999px;background:none;color:var(--black);display:grid;place-items:center;cursor:pointer;padding:0}
 .cartn{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--black);color:var(--white);font-family:var(--f-mono);font-size:10px;line-height:18px;text-align:center}
@@ -1455,10 +1456,12 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       <div class="co-row"><input type="email" id="coEmail" maxlength="254" placeholder="Email" autocomplete="email" required><input type="text" id="coName" maxlength="120" placeholder="Name" autocomplete="name" required></div>
       <p class="co-lab">Optional</p>
       <div class="co-row"><input type="text" id="coCountry" maxlength="500" placeholder="Country" autocomplete="country-name"><input type="text" id="coChat" maxlength="500" placeholder="WhatsApp or Telegram"></div>
-      <label class="co-gift"><input type="checkbox" id="coGift"><span>This is a gift</span><button type="button" class="q" data-q="It comes in a gift box. The person you give it to starts it themselves, at the moment they choose." aria-label="More about this" aria-expanded="false">?</button></label>
+      <label class="co-gift"><input type="checkbox" id="coGift"><span>This is a gift</span></label>
       <textarea id="coMsg" maxlength="500" rows="3" placeholder="Comment"></textarea>
       <p class="co-err" id="coErr"></p>
-      <p class="co-np">No payment today. We’ll email you the final price and shipping estimate<span class="co-yr">Time Keeper also has a subscription, $12 a year. This small sum goes to infrastructure support and development</span></p><p class="tk-cons tk-cons-static">By sending, you agree to our <a href="terms.html" target="_blank">terms of sale</a> and <a href="privacy.html" target="_blank">privacy policy</a></p><button type="submit" class="btn co-send" id="coSend">Send request</button>
+      <p class="co-lab">Payment</p>
+      <div class="co-pay" id="coPay" role="radiogroup" aria-label="Payment"><label><input type="radio" name="pay" value="PayPal" checked><span>PayPal</span></label><label><input type="radio" name="pay" value="Card"><span>Card</span></label><label><input type="radio" name="pay" value="Apple Pay"><span>Apple Pay</span></label><label><input type="radio" name="pay" value="Google Pay"><span>Google Pay</span></label></div>
+      <p class="tk-cons tk-cons-static">By sending, you agree to our <a href="terms.html" target="_blank">terms of sale</a> and <a href="privacy.html" target="_blank">privacy policy</a></p><button type="submit" class="btn co-send" id="coSend">Continue to payment</button>
     </form>
     <div class="co-done" id="coDone" hidden></div>
   </div>
@@ -2052,7 +2055,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     const rng=p=>{ const m=String(p).match(/\d[\d,]*/g)||['0']; const a=+m[0].replace(/,/g,''), b=+(m[1]||m[0]).replace(/,/g,''); return [a,b] };
     const money=([a,b])=>'$'+a.toLocaleString('en-US')+(b!==a?'–'+b.toLocaleString('en-US'):'');
     const lname=l=>{ const f=P[l.i]; return f.k+(f.vars?' · '+f.vars[l.v].n:'')+(f.dev?' · pre-order':'') };
-    const limg=l=>{ const f=P[l.i]; return TH(f.imgs[f.vars?f.vars[l.v].img:0][0]) };
+    const TK=['keychain','pendant','watch','painting'], limg=(l,wide)=>P[l.i].k==='Painting'?I(wide?'painting-wall':'painting-wall-sq'):'img/tk/'+(P[l.i].vars?P[l.i].vars[l.v].key.replace('watch3','watch'):TK[l.i])+'_base.webp';
     const count=()=>cart.reduce((n,l)=>n+l.q,0);
     function badge(bump){ const n=count(), el=$('cartN'); el.textContent=n; el.hidden=!n; if(bump){ const b=$('cartB'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump') } }
     function add(i,v){ const f=P[i]; if(f.dev) return false; v=f.vars?(v==null?(f.vi||0):v):0; if(sending) return false; const l=cart.find(x=>x.i===i&&x.v===v); if(l&&l.q>=MAX) return false; if(l) l.q++; else cart.push({i,v,q:1}); save(); badge(true); if(window.tkStat) tkStat('add_to_cart',[{i,q:1}].map(l=>[P[l.i].k,P[l.i].p,l.q])); return true }
@@ -2072,14 +2075,15 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       ul.hidden=!cart.length; $('coEmpty').hidden=!!cart.length;
       const t=cart.reduce((s,l)=>{ const r=rng(P[l.i].p); return [s[0]+r[0]*l.q,s[1]+r[1]*l.q] },[0,0]);
       $('coTot').innerHTML=cart.length?'<span>Total</span>'+money(t):'';
-      $('coTitle').textContent=cart.length?'Your cart · '+count():'Your cart';
-      $('coPs').innerHTML=ORD.map(i=>{ const f=P[i]; return '<button type="button"'+(f.dev?' class="dev"':'')+' aria-label="Add '+f.k+'"><img class="fi" src="'+TH(f.imgs[0][0])+'" alt="">'+'<b>'+f.k+'</b><span>'+PR(f.p)+'</span><i><span class="pm pl"></span></i></button>' }).join('');
+      $('coTitle').textContent=cart.length?'Your cart · '+count():byOrder||'Your cart'; if(byOrder) $('coEmpty').hidden=true;
+      $('coPs').innerHTML=ORD.map(i=>{ const f=P[i]; return '<button type="button"'+(f.dev?' class="dev"':'')+' aria-label="Add '+f.k+'"><img class="fi" src="'+limg({i,v:0},1)+'" alt="">'+'<b>'+f.k+'</b><span>'+PR(f.p)+'</span><i><span class="pm pl"></span></i></button>' }).join('');
       [...$('coPs').children].forEach((b,k)=>b.onclick=()=>{ const ok=add(ORD[k]); draw(); if(!ok&&!sending) note(TK_MAX) });
       markLd(co); lock() }
     // while the request is on its way nothing in the cart can change, also after it is closed and opened again
     function lock(){ co.querySelectorAll('.co-in button:not(#coX),.co-in input,.co-in select,.co-in textarea').forEach(e=>{ if(!e.closest('#coDone')) e.disabled=sending||(e.matches('.co-qty button:last-child')&&cart[[...$('coLines').children].indexOf(e.closest('li'))]?.q>=MAX) }); $('coSend').disabled=sending||!cart.length; co.setAttribute('aria-busy',String(sending)) }
     function setSending(on){ sending=on; const b=$('coSend'); if(on){ b.dataset.t=b.textContent; b.textContent=SENDING } else if(b.dataset.t) b.textContent=b.dataset.t; draw(); window._syncAdd(); document.dispatchEvent(new Event('tkcart')) }
-    function open(){ $('coChat').placeholder=innerWidth<=480?'WhatsApp / TG':'WhatsApp or Telegram'; 
+    let byOrder=false; document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('.oorder'); if(!a) return; e.preventDefault(); e.stopImmediatePropagation(); byOrder=a.textContent; open() },true);
+    function open(ev){ if(ev&&ev.type) byOrder=false; $('coChat').placeholder=innerWidth<=480?'WhatsApp / TG':'WhatsApp or Telegram'; 
       const seen=unseen; unseen=false; if(!(seen&&!cart.length)){ draw(); if(seen) note('Request sent'); else if(capped){ capped=false; note(TK_MAX) }
       $('coForm').hidden=false; $('coDone').hidden=true; $('coErr').textContent=sending?'':failMsg;
       [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='');
@@ -2102,8 +2106,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       if(!okEmail(email)){ $('coEmail').classList.add('bad'); bad=true } if(!name){ $('coName').classList.add('bad'); bad=true }
       if(bad){ $('coErr').textContent=!okEmail(email)&&email?'Enter a valid email, like name@mail.com':'Please enter your email and name'; return }
       const gift=$('coGift').checked, items=cart.map(l=>({product:P[l.i].k,version:P[l.i].vars?P[l.i].vars[l.v].key:'',qty:l.q,price:P[l.i].p}));
-      const item=cart.map(l=>lname(l)+' × '+l.q).join(', ')+(gift?' · Gift':''), total=$('coTot').textContent.replace('Total','');
-      failMsg=''; $('coErr').textContent=''; const snap=JSON.stringify(cart), order={item,items,total,gift,name,comment:$('coMsg').value.trim(),country:$('coCountry').value.trim(),chat:$('coChat').value.trim(),at:Date.now()}; setSending(true);
+      const item=cart.map(l=>lname(l)+' × '+l.q).join(', ')+(gift?' · Gift':''), pay=(co.querySelector('#coPay input:checked')||{}).value||'', total=$('coTot').textContent.replace('Total','');
+      failMsg=''; $('coErr').textContent=''; const snap=JSON.stringify(cart), order={item,items,total,gift,name,comment:[pay&&'Payment: '+pay,$('coMsg').value.trim()].filter(Boolean).join('. '),country:$('coCountry').value.trim(),chat:$('coChat').value.trim(),at:Date.now()}; setSending(true);
       let sentOk=false; try{ sentOk=await reserve(email,item,{order}) }finally{ setSending(false) }
       const away=co.hidden||!co.classList.contains('on');
       if(sentOk&&window.tkStat) tkStat('order',items.map(l=>[l.product,l.price,l.qty]));
@@ -2111,9 +2115,9 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       // only what was sent leaves the cart: if another tab changed it meanwhile, the other tab's cart stays
       let now=null; try{ now=localStorage.getItem('tk_cart') }catch(e){} cart=now===null||now===snap?[]:read(); unseen=away; save(); badge(); draw();
       $('coForm').hidden=true; $('coSend').disabled=false; /* the form is closed and an empty cart is never sent; opening the cart sets the button again */
-      [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='none'); $('coTitle').textContent='Request sent';
+      [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='none'); $('coTitle').textContent='Order saved';
       const d=$('coDone'); d.hidden=false; d.innerHTML='';
-      const t=document.createElement('p'); t.textContent='Thank you, '+name+'. Your request is sent: '+item+'. We will write to '+email+' with the final price, delivery and a secure payment link.'; d.appendChild(t);
+      const t=document.createElement('p'); t.textContent='Thank you, '+name+'. Your order is saved: '+item+'. We will send a payment link to '+email+(pay?' · '+pay:''); d.appendChild(t);
       if(typeof sentOk==='string'){ const pay=document.createElement('a'); pay.className='btn'; pay.href=sentOk; pay.textContent='Pay now'; d.appendChild(pay); if(!away) location.assign(sentOk) }
       const ok=document.createElement('button'); ok.type='button'; ok.className='btn'; ok.textContent='Done'; ok.onclick=close; d.appendChild(ok); if(!away) ok.focus({preventScroll:true}) });
     // the cart is the same in every open tab

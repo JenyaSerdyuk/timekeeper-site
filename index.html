@@ -402,14 +402,14 @@ em{font-style:italic;font-weight:300}
 /* founder's letter: opens under a button in "Why Time Keeper exists"; empty for now, to be filled in */
 .fd{display:grid;justify-items:start;margin-top:1.4em}
 .fd-note{margin:0 0 12px!important}
-.fd-body{width:100%;margin-top:clamp(18px,2.2vw,26px);padding:clamp(20px,2.4vw,32px);border:1px dashed rgba(10,10,10,.25);display:grid;gap:1em}
+.fd-body{width:100%;margin-top:clamp(18px,2.2vw,26px);padding:clamp(20px,2.4vw,32px);border:1px solid rgba(10,10,10,.14);display:grid;gap:1em}
 .fd-body:not([hidden]){animation:fdIn .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes fdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .fd-ph{color:#b4b4b4!important}
 .fd-sign{display:flex;align-items:center;gap:12px;margin-top:.4em}
-.fd-photo{width:48px;height:48px;border-radius:50%;border:1px dashed rgba(10,10,10,.3);flex:none}
 .fd-sign b{display:block;font-weight:500}
 .fd-body p+p{margin-top:0!important}
+@media (max-width:860px){html body .fd-body p{text-align:start!important;text-align-last:start!important;text-wrap:wrap}}
 .fd-sign small{display:block;margin-top:2px}
 
 /* opinions: one quote on the screen, the arrows or a swipe change it; add a person = one more <figure class="op"> */
@@ -1090,7 +1090,7 @@ html body .nav .cartb{margin-inline-end:-10px}
 <section class="cw cw-idea" id="idea">
   <h2>Why Time Keeper exists</h2>
   <div class="cw-t">
-    <p>We invested our own money, time, soul, depression and nerves to release this product, because it is beautiful and it has to exist. Even if this product improves the lives of 100 people, it will mean our work was not for nothing.</p>
+    <p>We invested our last money, time, soul, depression and nerves to release this product, because it is beautiful and it has to exist. Even if this product improves the lives of 100 people, it will mean our work was not for nothing.</p>
     <p>It was made because people spend their time as if it were endless. It would be good to leave something behind for your descendants for hundreds of years. We believe there are others just like us who would also like such a product.</p>
     
   </div>

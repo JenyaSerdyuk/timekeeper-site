@@ -1478,8 +1478,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     </form>
   </div>
 </div>
-<script>/* the funnel: page → order → choose → pay_click → queue_join. Each step once per visit; goes to Google Analytics and Meta Pixel when they are on the page */
-(function(){var done={},FB={page:'ViewContent',order:'InitiateCheckout',choose:'AddToCart',pay_click:'AddPaymentInfo',queue_join:'Lead'},GA={page:'view_item',order:'begin_checkout',choose:'add_to_cart',pay_click:'add_payment_info',queue_join:'generate_lead'};window.tkFunnel=[];window.tkEv=function(n,d){if(done[n])return;done[n]=1;tkFunnel.push(n);try{if(window.gtag)gtag('event',GA[n],d||{});if(window.fbq)fbq('track',FB[n],d||{})}catch(e){}};addEventListener('load',function(){tkEv('page')});window.tkStat=function(w){if(w==='begin_checkout')tkEv('order');if(w==='add_to_cart')tkEv('choose')}})()</script>
+<script>/* the funnel: page, order, choose, pay_click, queue_join. Each step once per visit, only its name, never an email. A step made before the visitor says Yes to statistics waits and is sent after it; after No nothing is sent */
+(function(){var done={},wait=[],FB={page:'ViewContent',order:'*OrderOpen',choose:'AddToCart',pay_click:'InitiateCheckout',queue_join:'Lead'},GA={page:'view_item',order:'order_open',choose:'add_to_cart',pay_click:'begin_checkout',queue_join:'generate_lead'};window.tkFunnel=[];function send(n,d){try{if(window.gtag)gtag('event',GA[n],d);if(window.fbq)fbq(FB[n][0]==='*'?'trackCustom':'track',FB[n].replace('*',''),d)}catch(e){}}window.tkEv=function(n,d){if(done[n])return;done[n]=1;tkFunnel.push(n);d=d||{};if(window.fbq||window.gtag)send(n,d);else wait.push([n,d])};addEventListener('tkstat',function(){wait.splice(0).forEach(function(x){send(x[0],x[1])})});addEventListener('load',function(){tkEv('page')});window.tkStep=function(w){if(w==='begin_checkout')tkEv('order');if(w==='add_to_cart')tkEv('choose')}})()</script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (function(){
@@ -1970,7 +1970,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     if(window.TK_API){ const o=extra&&extra.order, lang=(document.documentElement.lang||'').slice(0,8);
       const payload=o?{type:'order',email,order:{name:o.name,items:o.items.map(l=>({product:l.product,version:l.version||'',qty:l.qty})),gift:!!o.gift,comment:o.comment||'',country:o.country||'',chat:o.chat||''},start:Math.round(tkStart),lang}
                      :{type:'reservation',email,format:String(format||'').slice(0,200),start:Math.round(tkStart),lang};
-      try{ const rec=await saveRequest(payload); if(window.tkStat&&!o) tkStat('email',[]); return o&&/^https:\/\/(checkout|buy)\.stripe\.com\//.test(rec.pay||'')?rec.pay:true }catch(e){ return false } }
+      try{ const rec=await saveRequest(payload); if(window.tkStep&&!o) tkStep('email',[]); return o&&/^https:\/\/(checkout|buy)\.stripe\.com\//.test(rec.pay||'')?rec.pay:true }catch(e){ return false } }
     try{
       const C=window.claude; if(!C||!C.use) return 'local';
       const [db,user]=await Promise.all([C.use('db'),C.use('user')]);
@@ -2072,7 +2072,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     const TK=['keychain','pendant','watch','painting'], limg=(l,wide)=>P[l.i].k==='Painting'?I(wide?'painting-wall':'painting-wall-sq'):'img/tk/'+(P[l.i].vars?P[l.i].vars[l.v].key.replace('watch3','watch'):TK[l.i])+'_base.webp';
     const count=()=>cart.reduce((n,l)=>n+l.q,0);
     function badge(bump){ const n=count(), el=$('cartN'); el.textContent=n; el.hidden=!n; if(bump){ const b=$('cartB'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump') } }
-    function add(i,v){ const f=P[i]; if(f.dev) return false; v=f.vars?(v==null?(f.vi||0):v):0; if(sending) return false; const l=cart.find(x=>x.i===i&&x.v===v); if(l&&l.q>=MAX) return false; if(l) l.q++; else cart.push({i,v,q:1}); save(); badge(true); if(window.tkStat) tkStat('add_to_cart',[{i,q:1}].map(l=>[P[l.i].k,P[l.i].p,l.q])); return true }
+    function add(i,v){ const f=P[i]; if(f.dev) return false; v=f.vars?(v==null?(f.vi||0):v):0; if(sending) return false; const l=cart.find(x=>x.i===i&&x.v===v); if(l&&l.q>=MAX) return false; if(l) l.q++; else cart.push({i,v,q:1}); save(); badge(true); if(window.tkStep) tkStep('add_to_cart',[{i,q:1}].map(l=>[P[l.i].k,P[l.i].p,l.q])); return true }
     function merge(){ const out=[]; cart.forEach(l=>{ const m=out.find(x=>x.i===l.i&&x.v===l.v); if(m) m.q+=l.q; else out.push(l) }); cart=out }
     function draw(){ note(''); const ul=$('coLines'); ul.innerHTML='';
       cart.forEach((l,k)=>{ const f=P[l.i], li=document.createElement('li');
@@ -2102,7 +2102,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       $('coForm').hidden=false; $('coDone').hidden=true; $('coErr').textContent=sending?'':failMsg;
       [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='');
       }
-      tkEv('order'); if(cart.length&&window.tkStat) tkStat('begin_checkout',cart.map(l=>[P[l.i].k,P[l.i].p,l.q])); clearTimeout(closing); closing=0; co.hidden=false; void co.offsetWidth; co.classList.add('on'); /* at once, not in the next frame: a quick Escape must find the window open */ if(window._lenis) window._lenis.stop(); co.querySelector('.co-in').scrollTop=0; opener=document.activeElement; $('coX').focus({preventScroll:true}) }
+      tkEv('order'); if(cart.length&&window.tkStep) tkStep('begin_checkout',cart.map(l=>[P[l.i].k,P[l.i].p,l.q])); clearTimeout(closing); closing=0; co.hidden=false; void co.offsetWidth; co.classList.add('on'); /* at once, not in the next frame: a quick Escape must find the window open */ if(window._lenis) window._lenis.stop(); co.querySelector('.co-in').scrollTop=0; opener=document.activeElement; $('coX').focus({preventScroll:true}) }
     let opener=null, closing=0; function close(){ if(co.hidden||closing) return; co.classList.remove('on'); if(opener&&opener.focus&&opener!==document.body) opener.focus({preventScroll:true}); opener=null; closing=setTimeout(()=>{ closing=0; co.hidden=true },250); if(window._lenis) window._lenis.start() }
     $('pBuy').addEventListener('click',()=>{ if(P[dev].dev) return; add(dev); open() });
     // the Add to cart button turns into − n + for the product on screen

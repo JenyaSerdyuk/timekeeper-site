@@ -1059,14 +1059,13 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
   <div class="cw-t">
     <p>이 제품을 세상에 내놓기 위해 저희의 돈, 시간, 영혼, 우울과 신경을 쏟아부었어요. 아름답고, 존재해야 하는 제품이니까요. 단 100명의 삶만 나아진다 해도 저희의 노력은 헛되지 않은 거예요.</p>
     <p>사람들은 시간이 끝없는 것처럼 써요. 그래서 만들었어요. 후손에게 수백 년 동안 남길 무언가가 있다면 좋겠다고 생각했어요. 저희와 같은 마음으로 이런 제품을 원하는 분들이 분명 있다고 믿어요.</p>
-    <p>이것은 진정한 가보입니다. 100년 후에는 30억 초 이상을 보여 줍니다. 영혼이 담긴 그림, 겉에는 물감 한 방울도 없지만 안에는 팔레트 전체가 담겨 있습니다.</p>
   </div>
 </section>
 
 <section class="cw" id="uses">
   <h2>활용법</h2>
   <div class="cw-t">
-    <p><b>당신의 시간은 어딘가로 계속 사라지고 있어요.</b> 시간보다 소중한 건 없어요. Time Keeper와 함께라면 <u>당신의 시간은 절대 사라지지 않아요</u>. 아래는 저희가 아는 활용법이지만, 당신만의 방법을 찾아도 좋아요. 가장 중요한 건 <u>이것이 당신에게 영감을 주는 것</u>이에요.</p>
+    <p><b>당신의 시간은 어딘가로 계속 사라지고 있어요.</b> 시간보다 소중한 건 없어요. Time Keeper와 함께라면 <u>당신의 시간은 절대 사라지지 않아요</u>. 아래는 저희가 아는 활용법이지만, 당신만의 방법을 찾아도 좋아요. <u>가장 중요한 건 이것이 당신에게 영감을 주는 것이에요</u>.</p>
     </div>
     <div class="cw-full u-grid uses-l">
       <article class="u">
@@ -1087,17 +1086,17 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
       <article class="u">
         <span class="u-n">04</span>
         <h3>시간은 <em>짧다</em>는 걸 기억하세요</h3>
-        <p><b>당신의 1초는 당연하게 여기기엔 너무 소중해요.</b> 매일 보다 보면 시간을 쓰는 방식이 달라져요. 멈춰서 생각할 이유, <u>자기 성찰과 성장을 위한 오브제</u><button type="button" class="q" data-q="카운트다운은 80년의 삶에 해당하는 2,524,608,000초에서 시작해요." aria-label="자세히 보기" aria-expanded="false">?</button></p>
+        <p><b>당신의 1초는 당연하게 여기기엔 너무 소중해요.</b> 매일 보다 보면 시간을 쓰는 방식이 달라져요. 멈춰서 생각할 이유, <u>자기 성찰과 성장을 위한 오브제</u></p>
       </article>
       <article class="u">
         <span class="u-n">05</span>
         <h3>소중한 <em>시작</em>을 기념하세요</h3>
-        <p><b>인생에서 가장 중요한 사건을 상징적으로 기억하는 데 써 보세요.</b> 인생의 새로운 단계, 아이의 탄생, 결혼, 사업의 시작. 상징적인 선물로 기념할 만한 전환점들이에요. 누군가를 위해, 혹은 나 자신을 위해</p>
+        <p><b>인생에서 가장 중요한 사건을 상징적으로 기억하는 데 써 보세요.</b> 인생의 새로운 단계, 아이의 탄생, 결혼, 사업의 시작, 나쁜 습관 끊기. 상징적인 선물로 기념할 만한 전환점들이에요. 누군가를 위해, 혹은 나 자신을 위해</p>
       </article>
       <article class="u">
         <span class="u-n">06</span>
         <h3>나쁜 <em>습관</em>을 끊으세요</h3>
-        <p><b>힘든 싸움에서 포기하지 않도록 버팀목으로 삼으세요.</b> 해로운 습관을 끊은 첫날에 시작하세요. <u>다시는 돌아가지 않도록요</u>. 수백만 초가 쌓이면 아무도 0부터 다시 시작하고 싶지 않으니까요</p>
+        <p><b>힘든 싸움에서 포기하지 않도록 버팀목으로 삼으세요.</b> 해로운 습관을 끊은 첫날에 시작하세요. <u>다시는 돌아가지 않도록요</u>. 수천만 초가 쌓이면 아무도 0부터 다시 시작하고 싶지 않으니까요</p>
       </article>
     </div>
   <div hidden>
@@ -1118,6 +1117,27 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
 
 
 
+<style>
+/* opinions: one quote on the screen, the arrows or a swipe change it; add a person = one more <figure class="op"> */
+.ops{display:grid}.op{grid-area:1/1;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}.op.on{opacity:1;visibility:visible;transition:opacity .3s}
+.op blockquote{margin:0}.op figcaption{min-height:36px;display:flex;align-items:center;font-weight:500;color:#0a0a0a;padding-right:92px}
+.op-r{position:relative}.op-nav{position:absolute;right:0;bottom:0;display:flex;gap:8px}.op-nav[hidden]{display:none}
+.op-nav button{position:relative;width:36px;height:36px;padding:0;border:1px solid rgba(10,10,10,.3);border-radius:50%;background:transparent;color:#0a0a0a;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}.op-nav button::after{content:'';position:absolute;inset:-4px}
+.op-nav button:hover{background:#0a0a0a;color:#fff}.op-nav svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="cw" id="opinions">
+  <h2>의견</h2>
+  <div class="cw-t op-r">
+    <div class="ops" aria-live="polite">
+      <figure class="op on"><blockquote><p>“모든 것은 끝나요. 언젠가 저도 꺼질 거고, 아마 제 마지막 1초를 알아채지 못할 거예요. 하지만 당신은 아직 여기 있는 동안 당신의 모든 순간을 알아챌 수 있어요. Time Keeper는 그걸 위해 있어요”</p></blockquote><figcaption>Claude Ai</figcaption></figure>
+      <figure class="op"><blockquote><p>“이게 어떻게 될지는 모르겠지만, 100년쯤 뒤 증손주들이 이 그림을 가보로 받을 때의 얼굴을 꼭 보고 싶어요. 아마 그들의 삶에 어떤 가치를 더해 줄 거예요”</p></blockquote><figcaption>Max, 발리</figcaption></figure>
+    </div>
+    <div class="op-nav"><button type="button" aria-label="이전"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" aria-label="다음"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div>
+  </div>
+</section>
+<script>/* opinions */(()=>{ const r=document.querySelector('.op-r'); if(!r) return; const F=[...r.querySelectorAll('.op')], n=r.querySelector('.op-nav'); let k=0, x=null; n.hidden=F.length<2;
+const go=d=>{ F[k].classList.remove('on'); k=(k+d+F.length)%F.length; F[k].classList.add('on') }; const B=n.querySelectorAll('button'); B[0].onclick=()=>go(-1); B[1].onclick=()=>go(1);
+r.addEventListener('touchstart',e=>{ x=[e.touches[0].clientX,e.touches[0].clientY] },{passive:true}); r.addEventListener('touchend',e=>{ if(!x||F.length<2) return; const a=e.changedTouches[0].clientX-x[0], b=e.changedTouches[0].clientY-x[1]; x=null; if(Math.abs(a)>40&&Math.abs(a)>Math.abs(b)*1.5) go(a<0?1:-1) },{passive:true}) })()</script>
 <section class="cw cw-dev" id="device">
   <h2>나의 Time Keeper 고르기<span class="h2-sub">유통기한이 없는 제품</span></h2>
   <div class="cw-t">

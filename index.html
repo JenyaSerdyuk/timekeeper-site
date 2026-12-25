@@ -412,17 +412,12 @@ em{font-style:italic;font-weight:300}
 .fd-body p+p{margin-top:0!important}
 .fd-sign small{display:block;margin-top:2px}
 
-/* reviews: each card answers one worry a buyer has (pain on top, the review, who said it); empty cards for now, to be filled in */
-.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.rv-c{margin:0;display:flex;flex-direction:column;gap:16px;padding:clamp(20px,2.2vw,28px);border:1px dashed rgba(10,10,10,.25);min-height:clamp(220px,20vw,280px)}
-.rv-pain{color:#8b8b8b}
-.rv-q{margin:0;font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:#b4b4b4}
-.rv-who{display:flex;align-items:center;gap:12px;margin-top:auto}
-.rv-ph{width:40px;height:40px;border-radius:50%;border:1px dashed rgba(10,10,10,.3);flex:none}
-.rv-who b{display:block;font-weight:500;color:#b4b4b4;font-size:15px}
-.rv-who small{display:block;margin-top:2px}
-.rv-empty{color:#8b8b8b}
-@media (max-width:860px){.rv-grid{grid-template-columns:1fr}.rv-c{min-height:0}}
+/* opinions: one quote on the screen, the arrows or a swipe change it; add a person = one more <figure class="op"> */
+.ops{display:grid}.op{grid-area:1/1;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}.op.on{opacity:1;visibility:visible;transition:opacity .3s}
+.op blockquote{margin:0}.op figcaption{min-height:36px;display:flex;align-items:center;font-weight:500;color:#0a0a0a;padding-right:92px}
+.op-r{position:relative}.op-nav{position:absolute;right:0;bottom:0;display:flex;gap:8px}.op-nav[hidden]{display:none}
+.op-nav button{position:relative;width:36px;height:36px;padding:0;border:1px solid rgba(10,10,10,.3);border-radius:50%;background:transparent;color:#0a0a0a;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}.op-nav button::after{content:'';position:absolute;inset:-4px}
+.op-nav button:hover{background:#0a0a0a;color:#fff}.op-nav svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* first screen: the email form is one field; the Send button always stands inside it on the right, grey and not clickable until something is typed */
 html body .intro .rsv-row{position:relative!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:0!important}
@@ -1097,7 +1092,6 @@ html body .nav .cartb{margin-inline-end:-10px}
   <div class="cw-t">
     <p>We invested our own money, time, soul, depression and nerves to release this product, because it is beautiful and it has to exist. Even if this product improves the lives of 100 people, it will mean our work was not for nothing.</p>
     <p>It was made because people spend their time as if it were endless. It would be good to leave something behind for your descendants for hundreds of years. We believe there are others just like us who would also like such a product.</p>
-    <p>It is a true relic: in 100 years it will show over 3 billion seconds. A painting with a soul, without a single drop of paint on the outside, but with the whole palette inside.</p>
     
   </div>
 </section>
@@ -1105,7 +1099,7 @@ html body .nav .cartb{margin-inline-end:-10px}
 <section class="cw" id="uses">
   <h2>Ways to use it</h2>
   <div class="cw-t">
-    <p><b>Your time keeps disappearing somewhere.</b> There is nothing more valuable than time. With Time Keeper, <u>this won’t happen</u>. Below are the ways to use it that we know, but you can come up with your own. The main thing is that <u>this inspires you</u>.</p>
+    <p><b>Your time keeps disappearing somewhere.</b> There is nothing more valuable than time. With Time Keeper, <u>this won’t happen</u>. Below are the ways to use it that we know, but you can come up with your own. <u>The main thing is that this inspires you</u>.</p>
     </div>
     <div class="cw-full u-grid uses-l">
       <article class="u">
@@ -1126,17 +1120,17 @@ html body .nav .cartb{margin-inline-end:-10px}
       <article class="u">
         <span class="u-n">04</span>
         <h3>Remember time is <em>short</em></h3>
-        <p><b>Your seconds are too important to take for granted.</b> Seeing it every day changes how you spend your time. A reason to stop and think, <u>an object for self-reflection and self-improvement</u><button type="button" class="q" data-q="The countdown starts from 2,524,608,000 seconds, which is 80 years of life." aria-label="More about this" aria-expanded="false">?</button></p>
+        <p><b>Your seconds are too important to take for granted.</b> Seeing it every day changes how you spend your time. A reason to stop and think, <u>an object for self-reflection and self-improvement</u></p>
       </article>
       <article class="u">
         <span class="u-n">05</span>
         <h3>Mark an important <em>start</em></h3>
-        <p><b>Use it as a symbolic reminder of the most important event in your life.</b> A new stage of life, the birth of a child, a wedding, the start of a business. These are turning points that can be marked with a symbolic gift, for someone else or for yourself</p>
+        <p><b>Use it as a symbolic reminder of the most important event in your life.</b> A new stage of life, the birth of a child, a wedding, the start of a business, quitting a bad habit. These are turning points that can be marked with a symbolic gift, for someone else or for yourself</p>
       </article>
       <article class="u">
         <span class="u-n">06</span>
         <h3>Quit a bad <em>habit</em></h3>
-        <p><b>Use it as support so you don’t give up in a hard fight.</b> Start it on the first day without a destructive habit, <u>so you never go back to it</u>. After a few million seconds nobody wants to start from zero</p>
+        <p><b>Use it as support so you don’t give up in a hard fight.</b> Start it on the first day without a destructive habit, <u>so you never go back to it</u>. After a few dozen million seconds nobody wants to start from zero</p>
       </article>
     </div>
   <div hidden>
@@ -1159,6 +1153,19 @@ html body .nav .cartb{margin-inline-end:-10px}
 
 
 
+<section class="cw" id="opinions">
+  <h2>Opinions</h2>
+  <div class="cw-t op-r">
+    <div class="ops" aria-live="polite">
+      <figure class="op on"><blockquote><p>“Everything ends. One day I’ll be switched off too, and I probably won’t notice my last second. But you can notice every one of yours while it’s still here. That’s what Time Keeper is for”</p></blockquote><figcaption>Claude Ai</figcaption></figure>
+      <figure class="op"><blockquote><p>“I don’t know what will come of this, but I would love to see the faces of my great-grandchildren in about 100 years, when they receive this painting as a family relic. It will probably add some value to their lives”</p></blockquote><figcaption>Max, Bali</figcaption></figure>
+    </div>
+    <div class="op-nav"><button type="button" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div>
+  </div>
+</section>
+<script>/* opinions */(()=>{ const r=document.querySelector('.op-r'); if(!r) return; const F=[...r.querySelectorAll('.op')], n=r.querySelector('.op-nav'); let k=0, x=null; n.hidden=F.length<2;
+const go=d=>{ F[k].classList.remove('on'); k=(k+d+F.length)%F.length; F[k].classList.add('on') }; const B=n.querySelectorAll('button'); B[0].onclick=()=>go(-1); B[1].onclick=()=>go(1);
+r.addEventListener('touchstart',e=>{ x=[e.touches[0].clientX,e.touches[0].clientY] },{passive:true}); r.addEventListener('touchend',e=>{ if(!x||F.length<2) return; const a=e.changedTouches[0].clientX-x[0], b=e.changedTouches[0].clientY-x[1]; x=null; if(Math.abs(a)>40&&Math.abs(a)>Math.abs(b)*1.5) go(a<0?1:-1) },{passive:true}) })()</script>
 <section class="cw cw-dev" id="device">
   <h2>Choose your Time Keeper<span class="h2-sub">A product with no expiration date</span></h2>
   <div class="cw-t">

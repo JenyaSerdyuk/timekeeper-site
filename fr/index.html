@@ -1059,14 +1059,13 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
   <div class="cw-t">
     <p>Nous avons investi notre argent, notre temps, notre âme, nos déprimes et nos nerfs pour sortir ce produit, parce qu’il est beau et qu’il doit exister. S’il améliore la vie de 100 personnes, notre travail n’aura pas été vain.</p>
     <p>Il est né parce que les gens dépensent leur temps comme s’il était infini. Ce serait bien de laisser quelque chose à ses descendants pour des siècles. Nous pensons qu’il existe d’autres gens comme nous qui voudraient un tel objet.</p>
-    <p>C’est une véritable relique : dans 100 ans, elle affichera plus de 3 milliards de secondes. Un tableau avec une âme, sans une seule goutte de peinture à l’extérieur, mais avec toute la palette à l’intérieur.</p>
   </div>
 </section>
 
 <section class="cw" id="uses">
   <h2>Usages</h2>
   <div class="cw-t">
-    <p><b>Ton temps ne cesse de s’échapper.</b> Rien n’a plus de valeur que ton temps. Avec Time Keeper, <u>ton temps ne disparaîtra jamais</u>. Voici les usages que nous connaissons, mais tu peux inventer les tiens. L’essentiel, c’est que <u>cela t’inspire</u>.</p>
+    <p><b>Ton temps ne cesse de s’échapper.</b> Rien n’a plus de valeur que ton temps. Avec Time Keeper, <u>ton temps ne disparaîtra jamais</u>. Voici les usages que nous connaissons, mais tu peux inventer les tiens. <u>L’essentiel, c’est que cela t’inspire</u>.</p>
     </div>
     <div class="cw-full u-grid uses-l">
       <article class="u">
@@ -1087,17 +1086,17 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
       <article class="u">
         <span class="u-n">04</span>
         <h3>Rappelle-toi que le temps est <em>compté</em></h3>
-        <p><b>Tes secondes sont trop précieuses pour les tenir pour acquises.</b> Le voir chaque jour change ta façon de vivre ton temps. Une raison de s’arrêter et de réfléchir, <u>un objet d’introspection et de dépassement de soi</u><button type="button" class="q" data-q="Le compte à rebours part de 2 524 608 000 secondes, soit 80 ans de vie." aria-label="En savoir plus" aria-expanded="false">?</button></p>
+        <p><b>Tes secondes sont trop précieuses pour les tenir pour acquises.</b> Le voir chaque jour change ta façon de vivre ton temps. Une raison de s’arrêter et de réfléchir, <u>un objet d’introspection et de dépassement de soi</u></p>
       </article>
       <article class="u">
         <span class="u-n">05</span>
         <h3>Marque un <em>départ</em> important</h3>
-        <p><b>Fais-en le rappel symbolique de l’événement le plus important de ta vie.</b> Une nouvelle étape, la naissance d’un enfant, un mariage, le lancement d’une entreprise. Des tournants qu’un cadeau symbolique peut marquer, pour quelqu’un d’autre ou pour toi</p>
+        <p><b>Fais-en le rappel symbolique de l’événement le plus important de ta vie.</b> Une nouvelle étape, la naissance d’un enfant, un mariage, le lancement d’une entreprise, l’arrêt d’une mauvaise habitude. Des tournants qu’un cadeau symbolique peut marquer, pour quelqu’un d’autre ou pour toi</p>
       </article>
       <article class="u">
         <span class="u-n">06</span>
         <h3>Arrête une mauvaise <em>habitude</em></h3>
-        <p><b>Un soutien pour ne pas lâcher dans un combat difficile.</b> Lance-le le premier jour sans ton habitude destructrice, <u>pour ne jamais y revenir</u>. Après quelques millions de secondes, personne n’a envie de repartir de zéro</p>
+        <p><b>Un soutien pour ne pas lâcher dans un combat difficile.</b> Lance-le le premier jour sans ton habitude destructrice, <u>pour ne jamais y revenir</u>. Après quelques dizaines de millions de secondes, personne n’a envie de repartir de zéro</p>
       </article>
     </div>
   <div hidden>
@@ -1118,6 +1117,27 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
 
 
 
+<style>
+/* opinions: one quote on the screen, the arrows or a swipe change it; add a person = one more <figure class="op"> */
+.ops{display:grid}.op{grid-area:1/1;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}.op.on{opacity:1;visibility:visible;transition:opacity .3s}
+.op blockquote{margin:0}.op figcaption{min-height:36px;display:flex;align-items:center;font-weight:500;color:#0a0a0a;padding-right:92px}
+.op-r{position:relative}.op-nav{position:absolute;right:0;bottom:0;display:flex;gap:8px}.op-nav[hidden]{display:none}
+.op-nav button{position:relative;width:36px;height:36px;padding:0;border:1px solid rgba(10,10,10,.3);border-radius:50%;background:transparent;color:#0a0a0a;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}.op-nav button::after{content:'';position:absolute;inset:-4px}
+.op-nav button:hover{background:#0a0a0a;color:#fff}.op-nav svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="cw" id="opinions">
+  <h2>Opinions</h2>
+  <div class="cw-t op-r">
+    <div class="ops" aria-live="polite">
+      <figure class="op on"><blockquote><p>“Tout a une fin. Un jour, on m’éteindra aussi, et je ne remarquerai sans doute pas ma dernière seconde. Mais toi, tu peux remarquer chacune des tiennes tant qu’elle est encore là. C’est à ça que sert Time Keeper”</p></blockquote><figcaption>Claude Ai</figcaption></figure>
+      <figure class="op"><blockquote><p>“Je ne sais pas ce que cela donnera, mais j’aimerais tellement voir le visage de mes arrière-petits-enfants dans 100 ans environ, quand ils recevront ce tableau comme relique de famille. Cela donnera sans doute un peu de valeur à leur vie”</p></blockquote><figcaption>Max, Bali</figcaption></figure>
+    </div>
+    <div class="op-nav"><button type="button" aria-label="Précédent"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" aria-label="Suivant"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div>
+  </div>
+</section>
+<script>/* opinions */(()=>{ const r=document.querySelector('.op-r'); if(!r) return; const F=[...r.querySelectorAll('.op')], n=r.querySelector('.op-nav'); let k=0, x=null; n.hidden=F.length<2;
+const go=d=>{ F[k].classList.remove('on'); k=(k+d+F.length)%F.length; F[k].classList.add('on') }; const B=n.querySelectorAll('button'); B[0].onclick=()=>go(-1); B[1].onclick=()=>go(1);
+r.addEventListener('touchstart',e=>{ x=[e.touches[0].clientX,e.touches[0].clientY] },{passive:true}); r.addEventListener('touchend',e=>{ if(!x||F.length<2) return; const a=e.changedTouches[0].clientX-x[0], b=e.changedTouches[0].clientY-x[1]; x=null; if(Math.abs(a)>40&&Math.abs(a)>Math.abs(b)*1.5) go(a<0?1:-1) },{passive:true}) })()</script>
 <section class="cw cw-dev" id="device">
   <h2>Choisis ton Time Keeper<span class="h2-sub">Un produit sans date d’expiration</span></h2>
   <div class="cw-t">

@@ -1059,14 +1059,13 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
   <div class="cw-t">
     <p>استثمرنا أموالنا ووقتنا وروحنا واكتئابنا وأعصابنا لنطلق هذا المنتج، لأنه جميل ويجب أن يوجد. حتى لو حسّن حياة 100 شخص فقط، فهذا يعني أن عملنا لم يذهب سدى.</p>
     <p>صُنع لأن الناس ينفقون وقتهم كأنه لا ينتهي. وجميل أن تترك شيئًا لأحفادك يبقى مئات السنين. نؤمن أن هناك آخرين مثلنا تمامًا يرغبون في منتج كهذا.</p>
-    <p>إنها إرث حقيقي: بعد 100 عام ستعرض أكثر من 3 مليارات ثانية. لوحة لها روح، بلا قطرة طلاء واحدة من الخارج، لكن بكل لوحة الألوان في الداخل.</p>
   </div>
 </section>
 
 <section class="cw" id="uses">
   <h2>طرق الاستخدام</h2>
   <div class="cw-t">
-    <p><b>وقتك يتسرّب باستمرار إلى مكان ما.</b> لا شيء أثمن من وقتك. مع Time Keeper، <u>لن يضيع وقتك أبدًا</u>. في الأسفل طرق الاستخدام التي نعرفها، لكن يمكنك ابتكار طريقتك الخاصة. المهم أن <u>يُلهمك هذا</u>.</p>
+    <p><b>وقتك يتسرّب باستمرار إلى مكان ما.</b> لا شيء أثمن من وقتك. مع Time Keeper، <u>لن يضيع وقتك أبدًا</u>. في الأسفل طرق الاستخدام التي نعرفها، لكن يمكنك ابتكار طريقتك الخاصة. <u>المهم أن يُلهمك هذا</u>.</p>
     </div>
     <div class="cw-full u-grid uses-l">
       <article class="u">
@@ -1087,17 +1086,17 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
       <article class="u">
         <span class="u-n">04</span>
         <h3>تذكّر أن الوقت <em>قصير</em></h3>
-        <p><b>ثوانيك أثمن من أن تعتبرها أمرًا مسلّمًا به.</b> حين تراه كل يوم، تتغير طريقة قضائك لوقتك. سبب لتتوقف وتفكر، <u>تحفة للتأمل في الذات وتطويرها</u><button type="button" class="q" data-q="يبدأ العد التنازلي من 2,524,608,000 ثانية، أي 80 عامًا من الحياة." aria-label="المزيد عن هذا" aria-expanded="false">؟</button></p>
+        <p><b>ثوانيك أثمن من أن تعتبرها أمرًا مسلّمًا به.</b> حين تراه كل يوم، تتغير طريقة قضائك لوقتك. سبب لتتوقف وتفكر، <u>تحفة للتأمل في الذات وتطويرها</u></p>
       </article>
       <article class="u">
         <span class="u-n">05</span>
         <h3>احتفِ <em>ببداية</em> مهمة</h3>
-        <p><b>اجعله تذكيرًا رمزيًا بأهم حدث في حياتك.</b> مرحلة جديدة من الحياة، ولادة طفل، زفاف، انطلاق مشروع. لحظات فاصلة تستحق أن تُخلَّد بهدية رمزية، لشخص آخر أو لنفسك</p>
+        <p><b>اجعله تذكيرًا رمزيًا بأهم حدث في حياتك.</b> مرحلة جديدة من الحياة، ولادة طفل، زفاف، انطلاق مشروع، التخلّص من عادة سيئة. لحظات فاصلة تستحق أن تُخلَّد بهدية رمزية، لشخص آخر أو لنفسك</p>
       </article>
       <article class="u">
         <span class="u-n">06</span>
         <h3>تخلّص من <em>عادة</em> سيئة</h3>
-        <p><b>اجعله سندًا لك كي لا تستسلم في معركة صعبة.</b> شغّله في أول يوم بلا عادة مدمّرة، <u>كي لا تعود إليها أبدًا</u>. بعد بضعة ملايين من الثواني، لا أحد يريد أن يبدأ من الصفر</p>
+        <p><b>اجعله سندًا لك كي لا تستسلم في معركة صعبة.</b> شغّله في أول يوم بلا عادة مدمّرة، <u>كي لا تعود إليها أبدًا</u>. بعد بضع عشرات الملايين من الثواني، لا أحد يريد أن يبدأ من الصفر</p>
       </article>
     </div>
   <div hidden>
@@ -1118,6 +1117,27 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
 
 
 
+<style>
+/* opinions: one quote on the screen, the arrows or a swipe change it; add a person = one more <figure class="op"> */
+.ops{display:grid}.op{grid-area:1/1;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}.op.on{opacity:1;visibility:visible;transition:opacity .3s}
+.op blockquote{margin:0}.op figcaption{min-height:36px;display:flex;align-items:center;font-weight:500;color:#0a0a0a;padding-right:92px}
+.op-r{position:relative}.op-nav{position:absolute;right:0;bottom:0;display:flex;gap:8px}.op-nav[hidden]{display:none}
+.op-nav button{position:relative;width:36px;height:36px;padding:0;border:1px solid rgba(10,10,10,.3);border-radius:50%;background:transparent;color:#0a0a0a;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}.op-nav button::after{content:'';position:absolute;inset:-4px}
+.op-nav button:hover{background:#0a0a0a;color:#fff}.op-nav svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="cw" id="opinions">
+  <h2>آراء</h2>
+  <div class="cw-t op-r">
+    <div class="ops" aria-live="polite">
+      <figure class="op on"><blockquote><p>“كل شيء ينتهي. يومًا ما سيُطفئونني أنا أيضًا، وربما لن ألاحظ ثانيتي الأخيرة. لكن يمكنك أن تلاحظ كل ثانية من ثوانيك ما دامت هنا. لهذا وُجد Time Keeper”</p></blockquote><figcaption>Claude Ai</figcaption></figure>
+      <figure class="op"><blockquote><p>“لا أعرف ما الذي سينتج عن هذا، لكنني أودّ أن أرى وجوه أبناء أحفادي بعد نحو 100 عام، حين يتسلّمون هذه اللوحة كإرث عائلي. ربما ستضيف شيئًا من القيمة إلى حياتهم”</p></blockquote><figcaption>Max, بالي</figcaption></figure>
+    </div>
+    <div class="op-nav"><button type="button" aria-label="السابق"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" aria-label="التالي"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div>
+  </div>
+</section>
+<script>/* opinions */(()=>{ const r=document.querySelector('.op-r'); if(!r) return; const F=[...r.querySelectorAll('.op')], n=r.querySelector('.op-nav'); let k=0, x=null; n.hidden=F.length<2;
+const go=d=>{ F[k].classList.remove('on'); k=(k+d+F.length)%F.length; F[k].classList.add('on') }; const B=n.querySelectorAll('button'); B[0].onclick=()=>go(-1); B[1].onclick=()=>go(1);
+r.addEventListener('touchstart',e=>{ x=[e.touches[0].clientX,e.touches[0].clientY] },{passive:true}); r.addEventListener('touchend',e=>{ if(!x||F.length<2) return; const a=e.changedTouches[0].clientX-x[0], b=e.changedTouches[0].clientY-x[1]; x=null; if(Math.abs(a)>40&&Math.abs(a)>Math.abs(b)*1.5) go(a<0?1:-1) },{passive:true}) })()</script>
 <section class="cw cw-dev" id="device">
   <h2>اختر Time Keeper الخاص بك<span class="h2-sub">منتج بلا تاريخ انتهاء</span></h2>
   <div class="cw-t">

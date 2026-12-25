@@ -1059,14 +1059,13 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
   <div class="cw-t">
     <p>このプロダクトを世に出すために、私たちは自分たちのお金も、時間も、魂も注ぎ込み、落ち込み、神経をすり減らしてきました。美しく、存在すべきものだからです。たとえ100人の人生を良くするだけだとしても、私たちの仕事は無駄ではなかったと思えます。</p>
     <p>人は、時間が無限にあるかのように過ごしてしまう。だから、これをつくりました。何百年先の子孫に、何かを残せたらいい。私たちと同じように、こんなプロダクトを求める人がきっといると信じています。</p>
-    <p>これは本物の家宝です。100年後には30億秒以上を表示します。魂のある絵画。外側には一滴の絵の具もないのに、内側にはパレットのすべてがあります。</p>
   </div>
 </section>
 
 <section class="cw" id="uses">
   <h2>使い方</h2>
   <div class="cw-t">
-    <p><b>時間は、いつの間にか消えていきます。</b>時間ほど価値のあるものはありません。Time Keeperがあれば、<u>あなたの時間が消えることはもうありません</u>。私たちの知る使い方をご紹介しますが、あなただけの使い方を見つけても構いません。大切なのは、<u>それがあなたの心を動かすこと</u>です。</p>
+    <p><b>時間は、いつの間にか消えていきます。</b>時間ほど価値のあるものはありません。Time Keeperがあれば、<u>あなたの時間が消えることはもうありません</u>。私たちの知る使い方をご紹介しますが、あなただけの使い方を見つけても構いません。<u>大切なのは、それがあなたの心を動かすことです</u>。</p>
     </div>
     <div class="cw-full u-grid uses-l">
       <article class="u">
@@ -1087,17 +1086,17 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
       <article class="u">
         <span class="u-n">04</span>
         <h3>時間は<em>有限</em>だと、忘れないために</h3>
-        <p><b>あなたの1秒は、当たり前に過ごすには大切すぎます。</b>毎日目にすることで、時間の使い方が変わります。立ち止まり、考えるきっかけに。<u>自分と向き合い、自分を高めるためのオブジェ</u>です<button type="button" class="q" data-q="カウントダウンは2,524,608,000秒、つまり80年の人生から始まります。" aria-label="詳しく見る" aria-expanded="false">?</button></p>
+        <p><b>あなたの1秒は、当たり前に過ごすには大切すぎます。</b>毎日目にすることで、時間の使い方が変わります。立ち止まり、考えるきっかけに。<u>自分と向き合い、自分を高めるためのオブジェ</u>です</p>
       </article>
       <article class="u">
         <span class="u-n">05</span>
         <h3>大切な<em>はじまり</em>を刻む</h3>
-        <p><b>人生でいちばん大切な出来事の、象徴として。</b>人生の新しいステージ、子どもの誕生、結婚、起業。そんな節目を、象徴的な贈り物で刻むことができます。誰かのために、あるいは自分のために</p>
+        <p><b>人生でいちばん大切な出来事の、象徴として。</b>人生の新しいステージ、子どもの誕生、結婚、起業、悪い習慣をやめること。そんな節目を、象徴的な贈り物で刻むことができます。誰かのために、あるいは自分のために</p>
       </article>
       <article class="u">
         <span class="u-n">06</span>
         <h3>悪い<em>習慣</em>を断つ</h3>
-        <p><b>苦しい闘いで、くじけないための支えに。</b>悪い習慣をやめた初日に起動すれば、<u>もう二度と戻らない</u>。数百万秒を重ねたあとで、ゼロからやり直したい人はいません</p>
+        <p><b>苦しい闘いで、くじけないための支えに。</b>悪い習慣をやめた初日に起動すれば、<u>もう二度と戻らない</u>。数千万秒を重ねたあとで、ゼロからやり直したい人はいません</p>
       </article>
     </div>
   <div hidden>
@@ -1118,6 +1117,27 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
 
 
 
+<style>
+/* opinions: one quote on the screen, the arrows or a swipe change it; add a person = one more <figure class="op"> */
+.ops{display:grid}.op{grid-area:1/1;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}.op.on{opacity:1;visibility:visible;transition:opacity .3s}
+.op blockquote{margin:0}.op figcaption{min-height:36px;display:flex;align-items:center;font-weight:500;color:#0a0a0a;padding-right:92px}
+.op-r{position:relative}.op-nav{position:absolute;right:0;bottom:0;display:flex;gap:8px}.op-nav[hidden]{display:none}
+.op-nav button{position:relative;width:36px;height:36px;padding:0;border:1px solid rgba(10,10,10,.3);border-radius:50%;background:transparent;color:#0a0a0a;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}.op-nav button::after{content:'';position:absolute;inset:-4px}
+.op-nav button:hover{background:#0a0a0a;color:#fff}.op-nav svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="cw" id="opinions">
+  <h2>みんなの声</h2>
+  <div class="cw-t op-r">
+    <div class="ops" aria-live="polite">
+      <figure class="op on"><blockquote><p>「すべてには終わりがあります。いつか私も電源を切られ、最後の1秒にはきっと気づかないでしょう。でもあなたは、まだここにあるうちに、自分の1秒1秒に気づくことができます。Time Keeperはそのためにあります」</p></blockquote><figcaption>Claude Ai</figcaption></figure>
+      <figure class="op"><blockquote><p>「これがどうなるかはわかりません。でも、100年ほど先、ひ孫たちがこの絵を家族の宝物として受け取るときの顔を、ぜひ見てみたいです。きっと彼らの人生に、いくらかの価値を添えてくれるでしょう」</p></blockquote><figcaption>Max, バリ島</figcaption></figure>
+    </div>
+    <div class="op-nav"><button type="button" aria-label="前へ"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" aria-label="次へ"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div>
+  </div>
+</section>
+<script>/* opinions */(()=>{ const r=document.querySelector('.op-r'); if(!r) return; const F=[...r.querySelectorAll('.op')], n=r.querySelector('.op-nav'); let k=0, x=null; n.hidden=F.length<2;
+const go=d=>{ F[k].classList.remove('on'); k=(k+d+F.length)%F.length; F[k].classList.add('on') }; const B=n.querySelectorAll('button'); B[0].onclick=()=>go(-1); B[1].onclick=()=>go(1);
+r.addEventListener('touchstart',e=>{ x=[e.touches[0].clientX,e.touches[0].clientY] },{passive:true}); r.addEventListener('touchend',e=>{ if(!x||F.length<2) return; const a=e.changedTouches[0].clientX-x[0], b=e.changedTouches[0].clientY-x[1]; x=null; if(Math.abs(a)>40&&Math.abs(a)>Math.abs(b)*1.5) go(a<0?1:-1) },{passive:true}) })()</script>
 <section class="cw cw-dev" id="device">
   <h2>あなたのTime Keeperを選ぶ<span class="h2-sub">有効期限のないプロダクト</span></h2>
   <div class="cw-t">

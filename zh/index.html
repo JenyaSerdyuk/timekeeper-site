@@ -1059,14 +1059,13 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
   <div class="cw-t">
     <p>为了做出这件作品，我们投入了自己的钱、时间、灵魂，还有抑郁和焦虑，因为它很美，它就应该存在。哪怕它只让 100 个人的生活变得更好，我们的努力也没有白费。</p>
     <p>之所以做它，是因为人们总把时间当作无穷无尽。能给后代留下一些东西，留存几百年，是件好事。我们相信，一定还有和我们一样的人，也想要这样一件作品。</p>
-    <p>这是一件真正的传家宝：100 年后，它将显示超过 30 亿秒。一幅有灵魂的画，外面没有一滴颜料，里面却有整个调色板。</p>
   </div>
 </section>
 
 <section class="cw" id="uses">
   <h2>用法</h2>
   <div class="cw-t">
-    <p><b>你的时间总在悄悄消失。</b>没有什么比你的时间更珍贵。有了 Time Keeper，<u>你的时间再也不会消失</u>。下面是我们想到的几种用法，你也可以找到属于自己的方式。最重要的是，<u>这能激励你</u>。</p>
+    <p><b>你的时间总在悄悄消失。</b>没有什么比你的时间更珍贵。有了 Time Keeper，<u>你的时间再也不会消失</u>。下面是我们想到的几种用法，你也可以找到属于自己的方式。<u>最重要的是，这能激励你</u>。</p>
     </div>
     <div class="cw-full u-grid uses-l">
       <article class="u">
@@ -1087,17 +1086,17 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
       <article class="u">
         <span class="u-n">04</span>
         <h3>记住，时间<em>很短</em></h3>
-        <p><b>你的每一秒都太重要，不该被视作理所当然。</b>每天看到它，会改变你度过时间的方式。一个停下来思考的理由，<u>一件用来自省和自我提升的作品</u><button type="button" class="q" data-q="倒计时从 2,524,608,000 秒开始，也就是 80 年的人生。" aria-label="了解更多" aria-expanded="false">?</button></p>
+        <p><b>你的每一秒都太重要，不该被视作理所当然。</b>每天看到它，会改变你度过时间的方式。一个停下来思考的理由，<u>一件用来自省和自我提升的作品</u></p>
       </article>
       <article class="u">
         <span class="u-n">05</span>
         <h3>纪念一个重要的<em>开始</em></h3>
-        <p><b>用它象征性地纪念你人生中最重要的事。</b>人生的新阶段、孩子出生、婚礼、创业。这些转折点，都值得用一份有象征意义的礼物来纪念，送给别人，或送给自己</p>
+        <p><b>用它象征性地纪念你人生中最重要的事。</b>人生的新阶段、孩子出生、婚礼、创业、戒掉一个坏习惯。这些转折点，都值得用一份有象征意义的礼物来纪念，送给别人，或送给自己</p>
       </article>
       <article class="u">
         <span class="u-n">06</span>
         <h3>戒掉一个坏<em>习惯</em></h3>
-        <p><b>在艰难的较量中，让它支撑你不放弃。</b>在戒掉坏习惯的第一天启动它，<u>让你再也不回头</u>。走过几百万秒之后，没有人想从零开始</p>
+        <p><b>在艰难的较量中，让它支撑你不放弃。</b>在戒掉坏习惯的第一天启动它，<u>让你再也不回头</u>。走过几千万秒之后，没有人想从零开始</p>
       </article>
     </div>
   <div hidden>
@@ -1118,6 +1117,27 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
 
 
 
+<style>
+/* opinions: one quote on the screen, the arrows or a swipe change it; add a person = one more <figure class="op"> */
+.ops{display:grid}.op{grid-area:1/1;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}.op.on{opacity:1;visibility:visible;transition:opacity .3s}
+.op blockquote{margin:0}.op figcaption{min-height:36px;display:flex;align-items:center;font-weight:500;color:#0a0a0a;padding-right:92px}
+.op-r{position:relative}.op-nav{position:absolute;right:0;bottom:0;display:flex;gap:8px}.op-nav[hidden]{display:none}
+.op-nav button{position:relative;width:36px;height:36px;padding:0;border:1px solid rgba(10,10,10,.3);border-radius:50%;background:transparent;color:#0a0a0a;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}.op-nav button::after{content:'';position:absolute;inset:-4px}
+.op-nav button:hover{background:#0a0a0a;color:#fff}.op-nav svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="cw" id="opinions">
+  <h2>看法</h2>
+  <div class="cw-t op-r">
+    <div class="ops" aria-live="polite">
+      <figure class="op on"><blockquote><p>“一切都会结束。有一天我也会被关闭，而我大概不会察觉自己的最后一秒。但你可以在每一秒还在的时候察觉它。Time Keeper 就是为此而生”</p></blockquote><figcaption>Claude Ai</figcaption></figure>
+      <figure class="op"><blockquote><p>“我不知道这会带来什么，但我很想看看大约100年后曾孙们的脸，那时他们会收到这幅画，把它当作传家宝。它大概会给他们的生活增添一些价值”</p></blockquote><figcaption>Max, 巴厘岛</figcaption></figure>
+    </div>
+    <div class="op-nav"><button type="button" aria-label="上一条"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" aria-label="下一条"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div>
+  </div>
+</section>
+<script>/* opinions */(()=>{ const r=document.querySelector('.op-r'); if(!r) return; const F=[...r.querySelectorAll('.op')], n=r.querySelector('.op-nav'); let k=0, x=null; n.hidden=F.length<2;
+const go=d=>{ F[k].classList.remove('on'); k=(k+d+F.length)%F.length; F[k].classList.add('on') }; const B=n.querySelectorAll('button'); B[0].onclick=()=>go(-1); B[1].onclick=()=>go(1);
+r.addEventListener('touchstart',e=>{ x=[e.touches[0].clientX,e.touches[0].clientY] },{passive:true}); r.addEventListener('touchend',e=>{ if(!x||F.length<2) return; const a=e.changedTouches[0].clientX-x[0], b=e.changedTouches[0].clientY-x[1]; x=null; if(Math.abs(a)>40&&Math.abs(a)>Math.abs(b)*1.5) go(a<0?1:-1) },{passive:true}) })()</script>
 <section class="cw cw-dev" id="device">
   <h2>选择你的 Time Keeper<span class="h2-sub">一件没有保质期的作品</span></h2>
   <div class="cw-t">

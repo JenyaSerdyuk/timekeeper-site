@@ -19,7 +19,7 @@
   function add(src){ var s=d.createElement('script'); s.async=true; s.src=src; d.head.appendChild(s) }
   function start(){ if(on) return; on=true;
     if(IDS.ga){ window.dataLayer=window.dataLayer||[]; window.gtag=window.gtag||function(){ dataLayer.push(arguments) }; gtag('js',new Date()); gtag('config',IDS.ga); add('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(IDS.ga)) }
-    if(IDS.px&&!window.fbq){ var n=window.fbq=function(){ n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments) }; if(!window._fbq) window._fbq=n; n.push=n; n.loaded=true; n.version='2.0'; n.queue=[]; add('https://connect.facebook.net/en_US/fbevents.js'); fbq('init',IDS.px); fbq('track','PageView') } try{ dispatchEvent(new Event('tkstat')) }catch(e){} }
+    if(IDS.px&&!window.fbq){ var n=window.fbq=function(){ n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments) }; if(!window._fbq) window._fbq=n; n.push=n; n.loaded=true; n.version='2.0'; n.queue=[]; add('https://connect.facebook.net/en_US/fbevents.js'); fbq('set','autoConfig',false,IDS.px); /* Meta must not collect clicks and form fields by itself */ fbq('init',IDS.px); fbq('track','PageView') } try{ dispatchEvent(new Event('tkstat')) }catch(e){} }
   /* what: add_to_cart | begin_checkout | order | email; lines: [[name,'$96',quantity],…]. Never a name, an email or a comment */
   var GA={add_to_cart:'add_to_cart',begin_checkout:'begin_checkout',order:'generate_lead',email:'sign_up'}, FB={add_to_cart:'AddToCart',begin_checkout:'InitiateCheckout',order:'Lead',email:'CompleteRegistration'};
   window.tkStat=function(what,lines){ if(!on||!GA[what]) return; try{

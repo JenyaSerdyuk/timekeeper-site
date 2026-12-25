@@ -1,7 +1,7 @@
 # /buy/: the copy for measuring clicks. usage: mkbuy.py PROTO REPO   (PROTO/clicktest/index.html comes from docs/clicktest/mktest.py)
 import re,sys,json,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from build import build
-PIXEL=''  # Meta Pixel number of the click test; empty = no question about statistics and nothing is sent to Meta
+PIXEL='1508867647841521'  # Meta Pixel number of the click test; empty = no question about statistics and nothing is sent to Meta
 P,R=sys.argv[1:3]
 s=build(open(P+'/clicktest/index.html',encoding='utf-8').read(),open(R+'/index.html',encoding='utf-8').read())
 s=re.sub(r'<link rel="alternate" hreflang[^>]*>','',s); s=re.sub(r'<link rel="canonical"[^>]*>','<link rel="canonical" href="https://time.whytfnot.studio/buy/">',s,count=1).replace('property="og:url" content="https://time.whytfnot.studio/"','property="og:url" content="https://time.whytfnot.studio/buy/"')

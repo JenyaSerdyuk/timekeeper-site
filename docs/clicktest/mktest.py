@@ -5,7 +5,7 @@ def one(a,b,n=1):
     global s
     if s.count(a)!=n: sys.exit(f'{s.count(a)} x {a[:120]}')
     s=s.replace(a,b)
-one('<title>Time Keeper</title>','<title>Time Keeper</title><meta name="robots" content="noindex,nofollow">')
+one('<title>Time Keeper</title>','<title>Time Keeper click test</title><meta name="claude:search" content="Click test copy of the Time Keeper landing page. A visitor chooses a painting or a keychain, picks a way to pay and presses Continue to payment; the page then says none are available and offers to join the queue by email. Black and white design with red digits."><meta name="robots" content="noindex,nofollow">')
 one('      <li><a href="what-you-get.html">What you get</a></li>\n','')
 s=re.sub(r'<span class="lg"([^>]*)>(?:<a [^>]*>[^<]*</a>)+</span>',lambda m:'<span class="lg"'+m.group(1)+'><a href="https://time.whytfnot.studio/privacy.html" target="_blank" rel="noopener"'+(' tabindex="-1"' if 'hidden' in m.group(1) else '')+'>Privacy</a></span>',s)
 assert 'terms.html' not in s and 'what-you-get.html' not in s, re.findall(r'.{60}(?:terms|what-you-get)\.html.{20}',s)[:4]

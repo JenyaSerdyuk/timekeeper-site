@@ -7,7 +7,7 @@
   var saved=null; try{ saved=localStorage.getItem('tk_lang') }catch(e){}
   var pick=saved; if(!pick){ var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']; for(var i=0;i<ls.length;i++){ var c=String(ls[i]).toLowerCase().split('-')[0]; if(SUP.indexOf(c)>=0){ pick=c; break } } }
   if(pick&&pick!=='en'){ var u=url(pick); location.replace(saved?u.split('?')[0]:u) } }catch(e){} })();</script>
-<script>/* tkUnder: while a window is open (cart, photo, life line), the wheel, a finger and the scroll keys never reach the page's scenes under it; the window itself scrolls as usual */(function(){var open=function(){return ['co','tlLb','llBox','llEd'].some(function(id){var e=document.getElementById(id);return e&&!e.hidden})};['wheel','touchmove','keydown'].forEach(function(t){addEventListener(t,function(e){if(!open())return;if(t==='keydown'&&[' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].indexOf(e.key)<0)return;e.stopImmediatePropagation()},{capture:true,passive:true})})})()</script>
+<script>/* tkUnder: while a window is open (cart, photo, life line), the wheel, a finger and the scroll keys never reach the page's scenes under it; the window itself scrolls as usual */(function(){var open=function(){return ['co','tlLb','llBox','llEd','fdBig'].some(function(id){var e=document.getElementById(id);return e&&!e.hidden})};['wheel','touchmove','keydown'].forEach(function(t){addEventListener(t,function(e){if(!open())return;if(t==='keydown'&&[' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].indexOf(e.key)<0)return;e.stopImmediatePropagation()},{capture:true,passive:true})})})()</script>
 <script>/* every visit starts on the first scene, white TIME: the browser (or the page that shows the site) does not jump back to an old scroll spot after a reload. Until the visitor touches the page, the page is held at the very top, so nothing plays by itself */(function(){if(location.hash)return;try{history.scrollRestoration="manual"}catch(e){}var t0=Date.now(),user=false,H=3000;['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){addEventListener(ev,function(){user=true},{passive:true,capture:true})});function top(){if(user||Date.now()-t0>H)return;if((window.scrollY||document.documentElement.scrollTop)!==0){if(window._lenis){try{window._lenis.scrollTo(0,{immediate:true,force:true})}catch(e){}}window.scrollTo(0,0)}}top();var id=setInterval(function(){top();if(user||Date.now()-t0>H)clearInterval(id)},16);addEventListener('DOMContentLoaded',top);addEventListener('load',top);addEventListener('pageshow',top);addEventListener('scroll',top,{passive:true})})()</script><style id="fwS">.intro .stick,.outro .stick{opacity:0!important}</style><script>(function(){var ok=false,done=function(){if(ok)return;ok=true;var e=document.getElementById('fwS');if(e)e.remove()};setTimeout(done,4000);if(!document.fonts){done();return}
 var F=['300 20px Jost','400 20px Jost','400 12px "JetBrains Mono"','400 16px "Hanken Grotesk"'],has=function(){var n=0;document.fonts.forEach(function(f){if(/Jost/.test(f.family))n++});return n>0};
 (function wait(){if(ok)return;if(!has()){setTimeout(wait,30);return}Promise.all(F.map(function(f){return document.fonts.load(f)})).then(function(){requestAnimationFrame(function(){requestAnimationFrame(done)})},done)})()})()</script>
@@ -721,6 +721,7 @@ u,.ul,.intro .launch .to-rsv,.intro .rsv-cta,.tl-lab{text-decoration-line:underl
 .co-vs button{height:34px;padding:0 14px;border:1px solid rgba(10,10,10,.2);border-radius:999px;background:#fff;color:#0a0a0a;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .co-vs button[aria-pressed="true"]{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
 .co-gift{justify-self:center}
+.co-pay{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}.co-pay label{position:relative;cursor:pointer}.co-f .co-pay input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.co-pay span{display:grid;place-items:center;height:48px;border:1px solid rgba(10,10,10,.25);border-radius:999px;font-size:15px;white-space:nowrap}.co-pay input:checked+span{border-color:#0a0a0a;box-shadow:inset 0 0 0 1px #0a0a0a}.co-pay input:focus-visible+span{outline:2px solid #0a0a0a;outline-offset:2px}@media (max-width:480px){.co-pay{grid-template-columns:1fr 1fr;gap:10px}}
 .nav-r{display:flex;align-items:center;gap:8px}
 .cartb{position:relative;width:40px;height:40px;border:0;border-radius:999px;background:none;color:var(--black);display:grid;place-items:center;cursor:pointer;padding:0}
 .cartn{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--black);color:var(--white);font-family:var(--f-mono);font-size:10px;line-height:18px;text-align:center}
@@ -1005,7 +1006,7 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
       <div class="tyt" id="tyt"><p>tómate tu <em>tiempo</em></p></div>
       <div class="scene" id="scene" aria-hidden="true"><img id="sceneImg" src="/img/w/scene.webp" alt=""><div class="scene-shade"></div></div><div class="scene-win" id="sceneWin"><svg id="sceneDigits" preserveAspectRatio="xMidYMid meet"></svg><span class="yours" id="yours">Tu tiempo</span></div>
       <div class="launch">
-        <div class="top" id="lTop"><p class="ltag" id="lTag"><span class="lt-new"><span class="tl1">Un objeto de arte filosófico para la reflexión personal</span> <span class="tl2">Guarda todo el tiempo de tu vida y te sobrevivirá <span class="ul">cientos de años</span>. Una reliquia familiar que pasa de generación en generación durante cientos de años después de ti.</span><span class="ltag3">Y otros significados filosóficos que descubrirás más abajo</span></span><span class="lt-ref" aria-hidden="true">Un objeto de arte filosófico para la reflexión personal. Guarda todo el tiempo de tu vida y te sobrevivirá <span class="ul">cientos de años</span>. Una reliquia familiar que pasa de generación en generación. Y otros significados filosóficos que descubrirás más abajo</span></p></div>
+        <div class="top" id="lTop"><p class="ltag" id="lTag"><span class="lt-new"><span class="tl1">Un objeto de arte filosófico para la reflexión personal</span> <span class="tl2">Guarda todo el tiempo de tu vida y te sobrevivirá <span class="ul">cientos de años</span>. Una reliquia familiar que pasa de generación en generación.</span><span class="ltag3">Y otros significados filosóficos que descubrirás más abajo</span></span><span class="lt-ref" aria-hidden="true">Un objeto de arte filosófico para la reflexión personal. Guarda todo el tiempo de tu vida y te sobrevivirá <span class="ul">cientos de años</span>. Una reliquia familiar que pasa de generación en generación. Y otros significados filosóficos que descubrirás más abajo</span></p></div>
         <div class="bottom">
         <div class="sub">
           <div><span class="mono">Momento iniciado</span><b class="num" id="startedAt">—</b></div>
@@ -1049,6 +1050,16 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
   <div class="cw-t">
     <p>Pusimos nuestro último dinero, tiempo, alma, depresión y nervios para lanzar este producto, porque es bello y tiene que existir. Aunque solo mejore la vida de 100 personas, nuestro trabajo no habrá sido en vano.</p>
     <p>Nació porque la gente gasta su tiempo como si fuera infinito. Estaría bien dejar algo a tus descendientes para los próximos cientos de años. Creemos que hay otros como nosotros a quienes también les gustaría un producto así.</p>
+    <div class="fd">
+      <button type="button" class="tl-tg fd-tg" aria-expanded="false" aria-controls="fdBody">Carta del fundador</button>
+      <div class="fd-body" id="fdBody" hidden>
+        <p>Este producto nació de un profundo conflicto interior. Une <u>arte, filosofía y tecnología</u>. Creo sinceramente que Time Keeper hará <u>la vida más consciente y más profunda</u>.</p>
+        <p>Para mí es un <u>objeto de arte personal</u>, y creo que habrá personas que también querrán uno así para ellas. Y me niego de antemano a entender que nadie necesite este producto. Eso significaría que hice algo mal, porque en mi opinión es algo genial.</p>
+        <p>Considero que este es <u>el proyecto clave de mi vida</u>, salga como salga. Y será genial cuando, dentro de cientos de años, las próximas generaciones digan: <u>“Qué suerte que nuestro abuelo compró esto, ahora es un objeto de arte y vale millones”</u>. Y aunque no sean millones, igual dirán: respeto.</p>
+        <p>Creo que tiene potencial, y yo hice todo lo que pude. <u>El resto depende de ti</u>.</p>
+        <div class="fd-sign"><button type="button" class="fd-photo" id="fdOpen" aria-label="Abrir la foto" aria-haspopup="dialog"><img src="/img/w/founder.webp" alt="Eugene, fundador de Time Keeper" width="96" height="64" loading="lazy" decoding="async"></button><b>Eugene, fundador</b></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1326,7 +1337,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
 </section>
 
 <section class="cw" id="lost">
-  <h2>¿Y si pierdo mi tiempo?</h2>
+  <h2>¿Y si pierdo mi “tiempo”?</h2>
   <div class="cw-t"><p>Todo se guarda en la blockchain. Podrás recuperar el acceso a tu tiempo pagando una multa, porque el tiempo hay que valorarlo<button type="button" class="q" data-q="El segundo de tu inicio queda escrito en la blockchain. La multa es el precio de nuestro servicio para recuperar el acceso. Lo ves antes de pedirlo" aria-label="Saber más" aria-expanded="false">?</button></p></div>
 </section>
 
@@ -1415,6 +1426,12 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
 </section>
 
 
+<script>/* founder's letter: the button opens and hides it */(function(){var b=document.querySelector('.fd-tg'),w=document.getElementById('fdBody');if(!b||!w)return;var TX=['Carta del fundador','Ocultar la carta'];b.addEventListener('click',function(){var o=w.hidden;w.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=TX[o?1:0]})})()</script>
+<div class="fd-big" id="fdBig" role="dialog" aria-modal="true" aria-label="Eugene, fundador de Time Keeper" hidden><button type="button" aria-label="Cerrar"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg></button></div>
+<script>/* founder's photo in full size */(()=>{ const o=document.getElementById('fdOpen'), d=document.getElementById('fdBig'); if(!o||!d) return; const x=d.querySelector('button'), H=document.documentElement; let t=0;
+const shut=()=>{ if(d.hidden||!d.classList.contains('on')) return; d.classList.remove('on'); d.style.pointerEvents='none'; clearTimeout(t); t=setTimeout(()=>{ d.hidden=true; H.style.overflow=''; if(window._lenis) _lenis.start() },200); o.focus({preventScroll:true}) };
+o.addEventListener('click',()=>{ clearTimeout(t); if(!d.querySelector('img')){ const i=new Image(1290,859); i.alt='Eugene, fundador de Time Keeper'; i.src='/img/w/founder-big.webp'; d.appendChild(i) } d.hidden=false; d.style.pointerEvents=''; void d.offsetWidth; d.classList.add('on'); if(window._lenis) _lenis.stop(); H.style.overflow='hidden'; x.focus({preventScroll:true}) });
+d.addEventListener('click',shut); addEventListener('keydown',e=>{ if(d.hidden) return; if(e.key==='Escape') shut(); else if(e.key==='Tab') e.preventDefault() }) })()</script>
 <div class="co" id="co" hidden role="dialog" aria-modal="true" aria-labelledby="coTitle">
   <div class="co-in" data-lenis-prevent>
     <button type="button" class="co-x" id="coX" aria-label="Cerrar">×</button>
@@ -1429,10 +1446,12 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       <div class="co-row"><input type="email" id="coEmail" maxlength="254" placeholder="Email" autocomplete="email" required><input type="text" id="coName" maxlength="120" placeholder="Nombre" autocomplete="name" required></div>
       <p class="co-lab">Opcional</p>
       <div class="co-row"><input type="text" id="coCountry" maxlength="500" placeholder="País" autocomplete="country-name"><input type="text" id="coChat" maxlength="500" placeholder="WhatsApp o Telegram"></div>
-      <label class="co-gift"><input type="checkbox" id="coGift"><span>Es un regalo</span><button type="button" class="q" data-q="Viene en una caja de regalo. Quien lo recibe lo activa por sí mismo, en el momento que elija." aria-label="Saber más" aria-expanded="false">?</button></label>
+      <label class="co-gift"><input type="checkbox" id="coGift"><span>Es un regalo</span></label>
       <textarea id="coMsg" maxlength="500" rows="3" placeholder="Comentario"></textarea>
       <p class="co-err" id="coErr"></p>
-      <p class="co-np">Hoy no pagas nada. Te enviaremos por email el precio final y el coste estimado del envío<span class="co-yr">Time Keeper también tiene una suscripción de $12 al año. Esta pequeña suma se destina a mantener la infraestructura y al desarrollo</span></p><p class="tk-cons tk-cons-static">Al enviar, aceptas nuestra <a href="/privacy.html" target="_blank">política de privacidad</a> · <a href="/terms.html" target="_blank">términos de venta</a></p><button type="submit" class="btn co-send" id="coSend">Enviar solicitud</button>
+      <p class="co-lab">Pago</p>
+      <div class="co-pay" id="coPay" role="radiogroup" aria-label="Pago"><label><input type="radio" name="pay" value="PayPal" checked><span>PayPal</span></label><label><input type="radio" name="pay" value="Card"><span>Tarjeta</span></label><label><input type="radio" name="pay" value="Apple Pay"><span>Apple Pay</span></label><label><input type="radio" name="pay" value="Google Pay"><span>Google Pay</span></label></div>
+      <p class="tk-cons tk-cons-static">Al enviar, aceptas nuestra <a href="/privacy.html" target="_blank">política de privacidad</a> · <a href="/terms.html" target="_blank">términos de venta</a></p><button type="submit" class="btn co-send" id="coSend">Continuar al pago</button>
     </form>
     <div class="co-done" id="coDone" hidden></div>
   </div>
@@ -2027,7 +2046,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     const rng=p=>{ const m=String(p).match(/\d[\d,]*/g)||['0']; const a=+m[0].replace(/,/g,''), b=+(m[1]||m[0]).replace(/,/g,''); return [a,b] };
     const money=([a,b])=>'$'+a.toLocaleString('en-US')+(b!==a?'–'+b.toLocaleString('en-US'):'');
     const lname=l=>{ const f=P[l.i]; return NK[f.k]+(f.vars?' · '+f.vars[l.v].n:'')+(f.dev?' · preventa':'') };
-    const limg=l=>{ const f=P[l.i]; return TH(f.imgs[f.vars?f.vars[l.v].img:0][0]) };
+    const TK=['keychain','pendant','watch','painting'], limg=(l,wide)=>l.i===3?I(wide?'painting-wall':'painting-wall-sq'):'/img/tk/'+(P[l.i].vars?P[l.i].vars[l.v].key.replace('watch3','watch'):TK[l.i])+'_base.webp';
     const count=()=>cart.reduce((n,l)=>n+l.q,0);
     function badge(bump){ const n=count(), el=$('cartN'); el.textContent=n; el.hidden=!n; if(bump){ const b=$('cartB'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump') } }
     function add(i,v){ const f=P[i]; if(f.dev) return false; v=f.vars?(v==null?(f.vi||0):v):0; if(sending) return false; const l=cart.find(x=>x.i===i&&x.v===v); if(l&&l.q>=MAX) return false; if(l) l.q++; else cart.push({i,v,q:1}); save(); badge(true); if(window.tkStat) tkStat('add_to_cart',[{i,q:1}].map(l=>[P[l.i].k,P[l.i].p,l.q])); return true }
@@ -2047,15 +2066,16 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       ul.hidden=!cart.length; $('coEmpty').hidden=!!cart.length;
       const t=cart.reduce((s,l)=>{ const r=rng(P[l.i].p); return [s[0]+r[0]*l.q,s[1]+r[1]*l.q] },[0,0]);
       $('coTot').innerHTML=cart.length?'<span>Total</span>'+money(t):'';
-      $('coTitle').textContent=cart.length?'Tu carrito · '+count():'Tu carrito';
-      $('coPs').innerHTML=ORD.map(i=>{ const f=P[i]; return '<button type="button"'+(f.dev?' class="dev"':'')+' aria-label="Añadir: '+NK[f.k]+'"><img class="fi" src="'+TH(f.imgs[0][0])+'" alt="">'+'<b>'+NK[f.k]+'</b><span>'+PR(f.p)+'</span><i><span class="pm pl"></span></i></button>' }).join('');
+      $('coTitle').textContent=cart.length?'Tu carrito · '+count():byOrder||'Tu carrito'; if(byOrder) $('coEmpty').hidden=true;
+      $('coPs').innerHTML=ORD.map(i=>{ const f=P[i]; return '<button type="button"'+(f.dev?' class="dev"':'')+' aria-label="Añadir: '+NK[f.k]+'"><img class="fi" src="'+limg({i,v:0},1)+'" alt="">'+'<b>'+NK[f.k]+'</b><span>'+PR(f.p)+'</span><i><span class="pm pl"></span></i></button>' }).join('');
       [...$('coPs').children].forEach((b,k)=>b.onclick=()=>{ const ok=add(ORD[k]); draw(); if(!ok&&!sending) note(TK_MAX) });
       markLd(co); lock() }
     // while the request is on its way nothing in the cart can change, also after it is closed and opened again
     function lock(){ co.querySelectorAll('.co-in button:not(#coX),.co-in input,.co-in select,.co-in textarea').forEach(e=>{ if(!e.closest('#coDone')) e.disabled=sending||(e.matches('.co-qty button:last-child')&&cart[[...$('coLines').children].indexOf(e.closest('li'))]?.q>=MAX) }); $('coSend').disabled=sending||!cart.length; co.setAttribute('aria-busy',String(sending)) }
     function setSending(on){ sending=on; const b=$('coSend'); if(on){ b.dataset.t=b.textContent; b.textContent=SENDING } else if(b.dataset.t) b.textContent=b.dataset.t; draw(); window._syncAdd(); document.dispatchEvent(new Event('tkcart')) }
-    function open(){ $('coChat').placeholder=innerWidth<=480?'WhatsApp / TG':'WhatsApp o Telegram'; 
-      const seen=unseen; unseen=false; if(!(seen&&!cart.length)){ draw(); if(seen) note('Solicitud enviada'); else if(capped){ capped=false; note(TK_MAX) }
+    let byOrder=false; document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('.oorder'); if(!a) return; e.preventDefault(); e.stopImmediatePropagation(); byOrder=a.textContent; open() },true);
+    function open(ev){ if(ev&&ev.type) byOrder=false; $('coChat').placeholder=innerWidth<=480?'WhatsApp / TG':'WhatsApp o Telegram'; 
+      const seen=unseen; unseen=false; if(!(seen&&!cart.length)){ draw(); if(seen) note('Pedido guardado'); else if(capped){ capped=false; note(TK_MAX) }
       $('coForm').hidden=false; $('coDone').hidden=true; $('coErr').textContent=sending?'':failMsg;
       [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='');
       try{ const em=localStorage.getItem('tk_email'); if(em&&!$('coEmail').value) $('coEmail').value=em }catch(e){} }
@@ -2077,8 +2097,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       if(!okEmail(email)){ $('coEmail').classList.add('bad'); bad=true } if(!name){ $('coName').classList.add('bad'); bad=true }
       if(bad){ $('coErr').textContent=!okEmail(email)&&email?'Introduce un email válido, como nombre@mail.com':'Introduce tu email y tu nombre'; return }
       const gift=$('coGift').checked, items=cart.map(l=>({product:P[l.i].k,version:P[l.i].vars?P[l.i].vars[l.v].key:'',qty:l.q,price:P[l.i].p}));
-      const item=cart.map(l=>lname(l)+' × '+l.q).join(', ')+(gift?' · Regalo':''), total=$('coTot').textContent.replace('Total','');
-      failMsg=''; $('coErr').textContent=''; const snap=JSON.stringify(cart), order={item,items,total,gift,name,comment:$('coMsg').value.trim(),country:$('coCountry').value.trim(),chat:$('coChat').value.trim(),at:Date.now()}; setSending(true);
+      const item=cart.map(l=>lname(l)+' × '+l.q).join(', ')+(gift?' · Regalo':''), pay=(co.querySelector('#coPay input:checked')||{}).value||'', total=$('coTot').textContent.replace('Total','');
+      failMsg=''; $('coErr').textContent=''; const snap=JSON.stringify(cart), order={item,items,total,gift,name,comment:[pay&&'Payment: '+pay,$('coMsg').value.trim()].filter(Boolean).join('. '),country:$('coCountry').value.trim(),chat:$('coChat').value.trim(),at:Date.now()}; setSending(true);
       let sentOk=false; try{ sentOk=await reserve(email,item,{order}) }finally{ setSending(false) }
       const away=co.hidden||!co.classList.contains('on');
       if(sentOk&&window.tkStat) tkStat('order',items.map(l=>[l.product,l.price,l.qty]));
@@ -2086,9 +2106,9 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       // only what was sent leaves the cart: if another tab changed it meanwhile, the other tab's cart stays
       let now=null; try{ now=localStorage.getItem('tk_cart') }catch(e){} cart=now===null||now===snap?[]:read(); unseen=away; save(); badge(); draw();
       $('coForm').hidden=true; $('coSend').disabled=false; /* the form is closed and an empty cart is never sent; opening the cart sets the button again */
-      [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='none'); $('coTitle').textContent='Solicitud enviada';
+      [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='none'); $('coTitle').textContent='Pedido guardado';
       const d=$('coDone'); d.hidden=false; d.innerHTML='';
-      const t=document.createElement('p'); t.textContent='Gracias, '+name+'. Tu solicitud está enviada: '+item+'. Te escribiremos a '+email+' con el precio final, el envío y un enlace de pago seguro.'; d.appendChild(t);
+      const t=document.createElement('p'); t.textContent='Gracias, '+name+'. Tu pedido está guardado: '+item+'. Enviaremos un enlace de pago a '+email+(pay?' · '+pay:''); d.appendChild(t);
       if(typeof sentOk==='string'){ const pay=document.createElement('a'); pay.className='btn'; pay.href=sentOk; pay.textContent='Pagar ahora'; d.appendChild(pay); if(!away) location.assign(sentOk) }
       const ok=document.createElement('button'); ok.type='button'; ok.className='btn'; ok.textContent='Listo'; ok.onclick=close; d.appendChild(ok); if(!away) ok.focus({preventScroll:true}) });
     // the cart is the same in every open tab
@@ -2528,7 +2548,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   function jumpTo(y){ if(lenis) lenis.scrollTo(y,{immediate:true,force:true}); else window.scrollTo(0,y) }
   function lockOn(){ if(reduce) return; locked=true; if(lenis) lenis.stop() }
   // an open window (cart, photo, life line): the page under it stands still, whatever the scenes do
-  const tkModal=()=>['co','tlLb','llBox','llEd'].some(id=>{ const e=document.getElementById(id); return e&&!e.hidden });
+  const tkModal=()=>['co','tlLb','llBox','llEd','fdBig'].some(id=>{ const e=document.getElementById(id); return e&&!e.hidden });
   function lockOff(){ locked=false; if(lenis&&!tkModal()) lenis.start() }
   const sm=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   function mkGate(el){ return {el, st:null, anim:null, v:0} }
@@ -3313,6 +3333,22 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
 @media (max-width:860px),(max-height:459px){html body .obsel{min-width:186px!important}html body .obsel .bdh{top:calc(100% + 6px);font-size:10px}}
 @media (max-width:374px),(max-height:459px){html body .obsel select{padding:0 12px 0 7px!important;font-size:11px!important;background-position:calc(100% - 6px) 50%!important;background-size:6px 4px!important}html body .obsel select:nth-of-type(1){flex-grow:39!important}html body .obsel select:nth-of-type(2){flex-grow:44!important}html body .obsel select:nth-of-type(3){flex-grow:43!important}} /* each list is as wide as its own word needs, so no word is cut */
 @media (max-width:374px){html body .intro .launch .ltag,html body .intro .launch .phrase{font-size:14.5px!important}} /* small phones: room for the painting */
+/* founder's letter */
+.fd{display:grid;justify-items:start;margin-top:1.4em}
+.fd-note{margin:0 0 12px!important}
+.fd-body{width:100%;margin-top:clamp(18px,2.2vw,26px);padding:clamp(20px,2.4vw,32px);border:1px solid rgba(10,10,10,.14);display:grid;gap:1em}
+.fd-body:not([hidden]){animation:fdIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes fdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fd-ph{color:#b4b4b4!important}
+.fd-sign{display:flex;align-items:flex-end;gap:12px;margin-top:.4em}
+.fd-photo{display:block;width:96px;height:64px;padding:0;border:0;background:none;flex:none;cursor:zoom-in}.fd-photo img{display:block;width:100%;height:100%}
+.fd-big{position:fixed;inset:0;z-index:130;background:rgba(10,10,10,.92);display:grid;place-items:center;padding:20px;cursor:zoom-out;opacity:0;transition:opacity .2s}.fd-big[hidden]{display:none}.fd-big.on{opacity:1}
+.fd-big img{display:block;max-width:min(1290px,calc(100vw - 40px));max-height:calc(100dvh - 120px);width:auto;height:auto}
+.fd-big button{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}.fd-big svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.fd-sign b{display:block;font-weight:500;line-height:1;margin-bottom:-.13em} /* the letters stand on the bottom line of the photo */
+.fd-body p+p{margin-top:0!important}
+@media (max-width:860px){html body .fd-body p{text-align:start!important;text-align-last:start!important;text-wrap:wrap}}
+.fd-sign small{display:block;margin-top:2px}
 .oorder{white-space:nowrap;max-width:calc(100vw - 32px)}
 /* first screen: the same Order button as on the last one, standing in the row under the text */
 html body .intro .rsv-row{display:flex!important;justify-content:center;width:100%}

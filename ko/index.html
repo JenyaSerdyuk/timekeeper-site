@@ -7,7 +7,7 @@
   var saved=null; try{ saved=localStorage.getItem('tk_lang') }catch(e){}
   var pick=saved; if(!pick){ var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']; for(var i=0;i<ls.length;i++){ var c=String(ls[i]).toLowerCase().split('-')[0]; if(SUP.indexOf(c)>=0){ pick=c; break } } }
   if(pick&&pick!=='en'){ var u=url(pick); location.replace(saved?u.split('?')[0]:u) } }catch(e){} })();</script>
-<script>/* tkUnder: while a window is open (cart, photo, life line), the wheel, a finger and the scroll keys never reach the page's scenes under it; the window itself scrolls as usual */(function(){var open=function(){return ['co','tlLb','llBox','llEd'].some(function(id){var e=document.getElementById(id);return e&&!e.hidden})};['wheel','touchmove','keydown'].forEach(function(t){addEventListener(t,function(e){if(!open())return;if(t==='keydown'&&[' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].indexOf(e.key)<0)return;e.stopImmediatePropagation()},{capture:true,passive:true})})})()</script>
+<script>/* tkUnder: while a window is open (cart, photo, life line), the wheel, a finger and the scroll keys never reach the page's scenes under it; the window itself scrolls as usual */(function(){var open=function(){return ['co','tlLb','llBox','llEd','fdBig'].some(function(id){var e=document.getElementById(id);return e&&!e.hidden})};['wheel','touchmove','keydown'].forEach(function(t){addEventListener(t,function(e){if(!open())return;if(t==='keydown'&&[' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].indexOf(e.key)<0)return;e.stopImmediatePropagation()},{capture:true,passive:true})})})()</script>
 <script>/* every visit starts on the first scene, white TIME: the browser (or the page that shows the site) does not jump back to an old scroll spot after a reload. Until the visitor touches the page, the page is held at the very top, so nothing plays by itself */(function(){if(location.hash)return;try{history.scrollRestoration="manual"}catch(e){}var t0=Date.now(),user=false,H=3000;['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){addEventListener(ev,function(){user=true},{passive:true,capture:true})});function top(){if(user||Date.now()-t0>H)return;if((window.scrollY||document.documentElement.scrollTop)!==0){if(window._lenis){try{window._lenis.scrollTo(0,{immediate:true,force:true})}catch(e){}}window.scrollTo(0,0)}}top();var id=setInterval(function(){top();if(user||Date.now()-t0>H)clearInterval(id)},16);addEventListener('DOMContentLoaded',top);addEventListener('load',top);addEventListener('pageshow',top);addEventListener('scroll',top,{passive:true})})()</script><style id="fwS">.intro .stick,.outro .stick{opacity:0!important}</style><script>(function(){var ok=false,done=function(){if(ok)return;ok=true;var e=document.getElementById('fwS');if(e)e.remove()};setTimeout(done,4000);if(!document.fonts){done();return}
 var F=['300 20px Jost','400 20px Jost','400 12px "JetBrains Mono"','400 16px "Hanken Grotesk","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR"'],has=function(){var n=0;document.fonts.forEach(function(f){if(/Jost/.test(f.family))n++});return n>0};
 (function wait(){if(ok)return;if(!has()){setTimeout(wait,30);return}Promise.all(F.map(function(f){return document.fonts.load(f)})).then(function(){requestAnimationFrame(function(){requestAnimationFrame(done)})},done)})()})()</script>
@@ -721,6 +721,7 @@ u,.ul,.intro .launch .to-rsv,.intro .rsv-cta,.tl-lab{text-decoration-line:underl
 .co-vs button{height:34px;padding:0 14px;border:1px solid rgba(10,10,10,.2);border-radius:999px;background:#fff;color:#0a0a0a;font-family:'JetBrains Mono','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR','Noto Sans KR',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .co-vs button[aria-pressed="true"]{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
 .co-gift{justify-self:center}
+.co-pay{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}.co-pay label{position:relative;cursor:pointer}.co-f .co-pay input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.co-pay span{display:grid;place-items:center;height:48px;border:1px solid rgba(10,10,10,.25);border-radius:999px;font-size:15px;white-space:nowrap}.co-pay input:checked+span{border-color:#0a0a0a;box-shadow:inset 0 0 0 1px #0a0a0a}.co-pay input:focus-visible+span{outline:2px solid #0a0a0a;outline-offset:2px}@media (max-width:480px){.co-pay{grid-template-columns:1fr 1fr;gap:10px}}
 .nav-r{display:flex;align-items:center;gap:8px}
 .cartb{position:relative;width:40px;height:40px;border:0;border-radius:999px;background:none;color:var(--black);display:grid;place-items:center;cursor:pointer;padding:0}
 .cartn{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--black);color:var(--white);font-family:var(--f-mono);font-size:10px;line-height:18px;text-align:center}
@@ -1005,7 +1006,7 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
       <div class="tyt" id="tyt"><p>당신의 <em>시간</em>을 간직하세요</p></div>
       <div class="scene" id="scene" aria-hidden="true"><img id="sceneImg" src="/img/w/scene.webp" alt=""><div class="scene-shade"></div></div><div class="scene-win" id="sceneWin"><svg id="sceneDigits" preserveAspectRatio="xMidYMid meet"></svg><span class="yours" id="yours">나의 시간</span></div>
       <div class="launch">
-        <div class="top" id="lTop"><p class="ltag" id="lTag"><span class="lt-new"><span class="tl1">자기 성찰을 위한 철학적 아트 오브제</span> <span class="tl2">당신 삶의 모든 시간을 담고, 당신보다 <span class="ul">수백 년 더</span> 오래 남아요. 당신 이후 수백 년 동안 대대로 물려주는 가문의 유물이에요.</span><span class="ltag3">그리고 아래에서 만날 또 다른 철학적 의미들</span></span><span class="lt-ref" aria-hidden="true">자기 성찰을 위한 철학적 아트 오브제. 당신 삶의 모든 시간을 담고, 당신보다 <span class="ul">수백 년 더</span> 오래 남아요. 대대로 물려주는 가문의 유물이에요. 그리고 아래에서 만날 또 다른 철학적 의미들</span></p></div>
+        <div class="top" id="lTop"><p class="ltag" id="lTag"><span class="lt-new"><span class="tl1">자기 성찰을 위한 철학적 아트 오브제</span> <span class="tl2">당신 삶의 모든 시간을 담고, 당신보다 <span class="ul">수백 년 더</span> 오래 남아요. 대대로 물려주는 가문의 유물이에요.</span><span class="ltag3">그리고 아래에서 만날 또 다른 철학적 의미들</span></span><span class="lt-ref" aria-hidden="true">자기 성찰을 위한 철학적 아트 오브제. 당신 삶의 모든 시간을 담고, 당신보다 <span class="ul">수백 년 더</span> 오래 남아요. 대대로 물려주는 가문의 유물이에요. 그리고 아래에서 만날 또 다른 철학적 의미들</span></p></div>
         <div class="bottom">
         <div class="sub">
           <div><span class="mono">시작된 순간</span><b class="num" id="startedAt">—</b></div>
@@ -1049,6 +1050,16 @@ html body .cw-dev .dbuy .p-f1000{text-align:center!important;text-align-last:cen
   <div class="cw-t">
     <p>이 제품을 세상에 내놓기 위해 저희의 마지막 돈, 시간, 영혼, 우울과 신경을 쏟아부었어요. 아름답고, 존재해야 하는 제품이니까요. 단 100명의 삶만 나아진다 해도 저희의 노력은 헛되지 않은 거예요.</p>
     <p>사람들은 시간이 끝없는 것처럼 써요. 그래서 만들었어요. 후손에게 수백 년 동안 남길 무언가가 있다면 좋겠다고 생각했어요. 저희와 같은 마음으로 이런 제품을 원하는 분들이 분명 있다고 믿어요.</p>
+    <div class="fd">
+      <button type="button" class="tl-tg fd-tg" aria-expanded="false" aria-controls="fdBody">창업자의 편지</button>
+      <div class="fd-body" id="fdBody" hidden>
+        <p>이 제품은 깊은 내면의 갈등에서 태어났어요. <u>예술과 철학과 기술</u>을 하나로 모았어요. Time Keeper가 <u>삶을 더 의식적이고 더 깊게</u> 만들어 줄 거라고 진심으로 믿어요.</p>
+        <p>저에게 이것은 <u>개인적인 예술 작품</u>이고, 자신을 위해 이런 것을 갖고 싶어 할 사람들이 있을 거라고 믿어요. 아무도 이 제품을 필요로 하지 않는다면, 저는 그걸 이해하기를 미리 거부해요. 그건 제가 뭔가 잘못했다는 뜻일 거예요. 제 생각에 이건 멋진 물건이니까요.</p>
+        <p>결과가 어떻든, 저는 이것이 <u>제 인생의 핵심 프로젝트</u>라고 생각해요. 수백 년 뒤 다음 세대가 <u>“우리 할아버지가 이걸 사 두셔서 다행이야. 이제는 예술 작품이고 수백만의 가치가 있어”</u>라고 말한다면 멋질 거예요. 수백만이 아니더라도 이렇게 말하겠죠. 리스펙트.</p>
+        <p>저는 가능성이 있다고 생각하고, 할 수 있는 모든 것을 했어요. <u>나머지는 당신에게 달려 있어요</u>.</p>
+        <div class="fd-sign"><button type="button" class="fd-photo" id="fdOpen" aria-label="사진 열기" aria-haspopup="dialog"><img src="/img/w/founder.webp" alt="Eugene, Time Keeper 창업자" width="96" height="64" loading="lazy" decoding="async"></button><b>Eugene, 창업자</b></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1326,7 +1337,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
 </section>
 
 <section class="cw" id="lost">
-  <h2>시간을 잃어버리면요?</h2>
+  <h2>“시간”을 잃어버리면요?</h2>
   <div class="cw-t"><p>모든 것은 블록체인에 저장돼요. 벌금을 내면 다시 당신의 시간에 접근할 수 있어요. 시간은 소중히 여겨야 하니까요<button type="button" class="q" data-q="시작한 그 순간의 초가 블록체인에 기록돼요. 벌금은 접근 권한을 되찾아 드리는 서비스 요금이에요. 신청하기 전에 금액을 볼 수 있어요" aria-label="자세히 보기" aria-expanded="false">?</button></p></div>
 </section>
 
@@ -1415,6 +1426,12 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
 </section>
 
 
+<script>/* founder's letter: the button opens and hides it */(function(){var b=document.querySelector('.fd-tg'),w=document.getElementById('fdBody');if(!b||!w)return;var TX=['창업자의 편지','편지 숨기기'];b.addEventListener('click',function(){var o=w.hidden;w.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=TX[o?1:0]})})()</script>
+<div class="fd-big" id="fdBig" role="dialog" aria-modal="true" aria-label="Eugene, Time Keeper 창업자" hidden><button type="button" aria-label="닫기"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg></button></div>
+<script>/* founder's photo in full size */(()=>{ const o=document.getElementById('fdOpen'), d=document.getElementById('fdBig'); if(!o||!d) return; const x=d.querySelector('button'), H=document.documentElement; let t=0;
+const shut=()=>{ if(d.hidden||!d.classList.contains('on')) return; d.classList.remove('on'); d.style.pointerEvents='none'; clearTimeout(t); t=setTimeout(()=>{ d.hidden=true; H.style.overflow=''; if(window._lenis) _lenis.start() },200); o.focus({preventScroll:true}) };
+o.addEventListener('click',()=>{ clearTimeout(t); if(!d.querySelector('img')){ const i=new Image(1290,859); i.alt='Eugene, Time Keeper 창업자'; i.src='/img/w/founder-big.webp'; d.appendChild(i) } d.hidden=false; d.style.pointerEvents=''; void d.offsetWidth; d.classList.add('on'); if(window._lenis) _lenis.stop(); H.style.overflow='hidden'; x.focus({preventScroll:true}) });
+d.addEventListener('click',shut); addEventListener('keydown',e=>{ if(d.hidden) return; if(e.key==='Escape') shut(); else if(e.key==='Tab') e.preventDefault() }) })()</script>
 <div class="co" id="co" hidden role="dialog" aria-modal="true" aria-labelledby="coTitle">
   <div class="co-in" data-lenis-prevent>
     <button type="button" class="co-x" id="coX" aria-label="닫기">×</button>
@@ -1429,10 +1446,12 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       <div class="co-row"><input type="email" id="coEmail" maxlength="254" placeholder="이메일" autocomplete="email" required><input type="text" id="coName" maxlength="120" placeholder="이름" autocomplete="name" required></div>
       <p class="co-lab">선택 사항</p>
       <div class="co-row"><input type="text" id="coCountry" maxlength="500" placeholder="국가" autocomplete="country-name"><input type="text" id="coChat" maxlength="500" placeholder="WhatsApp 또는 Telegram"></div>
-      <label class="co-gift"><input type="checkbox" id="coGift"><span>선물용이에요</span><button type="button" class="q" data-q="선물 상자에 담겨 배송돼요. 선물 받은 분이 원하는 순간에 직접 시작해요." aria-label="자세히 보기" aria-expanded="false">?</button></label>
+      <label class="co-gift"><input type="checkbox" id="coGift"><span>선물용이에요</span></label>
       <textarea id="coMsg" maxlength="500" rows="3" placeholder="코멘트"></textarea>
       <p class="co-err" id="coErr"></p>
-      <p class="co-np">오늘은 결제하지 않아요. 최종 가격과 예상 배송비를 이메일로 알려 드릴게요<span class="co-yr">Time Keeper에는 연 $12 구독료도 있어요. 이 적은 금액은 인프라 유지와 개발에 쓰여요</span></p><p class="tk-cons tk-cons-static">제출하면 <a href="/privacy.html" target="_blank">개인정보 처리방침</a>에 동의하는 것으로 간주돼요. · <a href="/terms.html" target="_blank">판매 약관</a></p><button type="submit" class="btn co-send" id="coSend">요청 보내기</button>
+      <p class="co-lab">결제</p>
+      <div class="co-pay" id="coPay" role="radiogroup" aria-label="결제"><label><input type="radio" name="pay" value="PayPal" checked><span>PayPal</span></label><label><input type="radio" name="pay" value="Card"><span>카드</span></label><label><input type="radio" name="pay" value="Apple Pay"><span>Apple Pay</span></label><label><input type="radio" name="pay" value="Google Pay"><span>Google Pay</span></label></div>
+      <p class="tk-cons tk-cons-static">제출하면 <a href="/privacy.html" target="_blank">개인정보 처리방침</a>에 동의하는 것으로 간주돼요. · <a href="/terms.html" target="_blank">판매 약관</a></p><button type="submit" class="btn co-send" id="coSend">결제로 계속</button>
     </form>
     <div class="co-done" id="coDone" hidden></div>
   </div>
@@ -2027,7 +2046,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     const rng=p=>{ const m=String(p).match(/\d[\d,]*/g)||['0']; const a=+m[0].replace(/,/g,''), b=+(m[1]||m[0]).replace(/,/g,''); return [a,b] };
     const money=([a,b])=>'$'+a.toLocaleString('en-US')+(b!==a?'–'+b.toLocaleString('en-US'):'');
     const lname=l=>{ const f=P[l.i]; return NK[f.k]+(f.vars?' · '+f.vars[l.v].n:'')+(f.dev?' · 사전 주문':'') };
-    const limg=l=>{ const f=P[l.i]; return TH(f.imgs[f.vars?f.vars[l.v].img:0][0]) };
+    const TK=['keychain','pendant','watch','painting'], limg=(l,wide)=>l.i===3?I(wide?'painting-wall':'painting-wall-sq'):'/img/tk/'+(P[l.i].vars?P[l.i].vars[l.v].key.replace('watch3','watch'):TK[l.i])+'_base.webp';
     const count=()=>cart.reduce((n,l)=>n+l.q,0);
     function badge(bump){ const n=count(), el=$('cartN'); el.textContent=n; el.hidden=!n; if(bump){ const b=$('cartB'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump') } }
     function add(i,v){ const f=P[i]; if(f.dev) return false; v=f.vars?(v==null?(f.vi||0):v):0; if(sending) return false; const l=cart.find(x=>x.i===i&&x.v===v); if(l&&l.q>=MAX) return false; if(l) l.q++; else cart.push({i,v,q:1}); save(); badge(true); if(window.tkStat) tkStat('add_to_cart',[{i,q:1}].map(l=>[P[l.i].k,P[l.i].p,l.q])); return true }
@@ -2047,15 +2066,16 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       ul.hidden=!cart.length; $('coEmpty').hidden=!!cart.length;
       const t=cart.reduce((s,l)=>{ const r=rng(P[l.i].p); return [s[0]+r[0]*l.q,s[1]+r[1]*l.q] },[0,0]);
       $('coTot').innerHTML=cart.length?'<span>합계</span>'+money(t):'';
-      $('coTitle').textContent=cart.length?'장바구니 · '+count():'장바구니';
-      $('coPs').innerHTML=ORD.map(i=>{ const f=P[i]; return '<button type="button"'+(f.dev?' class="dev"':'')+' aria-label="추가: '+NK[f.k]+'"><img class="fi" src="'+TH(f.imgs[0][0])+'" alt="">'+'<b>'+NK[f.k]+'</b><span>'+PR(f.p)+'</span><i><span class="pm pl"></span></i></button>' }).join('');
+      $('coTitle').textContent=cart.length?'장바구니 · '+count():byOrder||'장바구니'; if(byOrder) $('coEmpty').hidden=true;
+      $('coPs').innerHTML=ORD.map(i=>{ const f=P[i]; return '<button type="button"'+(f.dev?' class="dev"':'')+' aria-label="추가: '+NK[f.k]+'"><img class="fi" src="'+limg({i,v:0},1)+'" alt="">'+'<b>'+NK[f.k]+'</b><span>'+PR(f.p)+'</span><i><span class="pm pl"></span></i></button>' }).join('');
       [...$('coPs').children].forEach((b,k)=>b.onclick=()=>{ const ok=add(ORD[k]); draw(); if(!ok&&!sending) note(TK_MAX) });
       markLd(co); lock() }
     // while the request is on its way nothing in the cart can change, also after it is closed and opened again
     function lock(){ co.querySelectorAll('.co-in button:not(#coX),.co-in input,.co-in select,.co-in textarea').forEach(e=>{ if(!e.closest('#coDone')) e.disabled=sending||(e.matches('.co-qty button:last-child')&&cart[[...$('coLines').children].indexOf(e.closest('li'))]?.q>=MAX) }); $('coSend').disabled=sending||!cart.length; co.setAttribute('aria-busy',String(sending)) }
     function setSending(on){ sending=on; const b=$('coSend'); if(on){ b.dataset.t=b.textContent; b.textContent=SENDING } else if(b.dataset.t) b.textContent=b.dataset.t; draw(); window._syncAdd(); document.dispatchEvent(new Event('tkcart')) }
-    function open(){ $('coChat').placeholder=innerWidth<=480?'WhatsApp / TG':'WhatsApp 또는 Telegram'; 
-      const seen=unseen; unseen=false; if(!(seen&&!cart.length)){ draw(); if(seen) note('요청을 보냈어요'); else if(capped){ capped=false; note(TK_MAX) }
+    let byOrder=false; document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('.oorder'); if(!a) return; e.preventDefault(); e.stopImmediatePropagation(); byOrder=a.textContent; open() },true);
+    function open(ev){ if(ev&&ev.type) byOrder=false; $('coChat').placeholder=innerWidth<=480?'WhatsApp / TG':'WhatsApp 또는 Telegram'; 
+      const seen=unseen; unseen=false; if(!(seen&&!cart.length)){ draw(); if(seen) note('주문이 저장되었어요'); else if(capped){ capped=false; note(TK_MAX) }
       $('coForm').hidden=false; $('coDone').hidden=true; $('coErr').textContent=sending?'':failMsg;
       [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='');
       try{ const em=localStorage.getItem('tk_email'); if(em&&!$('coEmail').value) $('coEmail').value=em }catch(e){} }
@@ -2077,8 +2097,8 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       if(!okEmail(email)){ $('coEmail').classList.add('bad'); bad=true } if(!name){ $('coName').classList.add('bad'); bad=true }
       if(bad){ $('coErr').textContent=!okEmail(email)&&email?'올바른 이메일을 입력하세요. 예: name@mail.com':'이메일과 이름을 입력해 주세요'; return }
       const gift=$('coGift').checked, items=cart.map(l=>({product:P[l.i].k,version:P[l.i].vars?P[l.i].vars[l.v].key:'',qty:l.q,price:P[l.i].p}));
-      const item=cart.map(l=>lname(l)+' × '+l.q).join(', ')+(gift?' · 선물':''), total=$('coTot').textContent.replace('합계','');
-      failMsg=''; $('coErr').textContent=''; const snap=JSON.stringify(cart), order={item,items,total,gift,name,comment:$('coMsg').value.trim(),country:$('coCountry').value.trim(),chat:$('coChat').value.trim(),at:Date.now()}; setSending(true);
+      const item=cart.map(l=>lname(l)+' × '+l.q).join(', ')+(gift?' · 선물':''), pay=(co.querySelector('#coPay input:checked')||{}).value||'', total=$('coTot').textContent.replace('합계','');
+      failMsg=''; $('coErr').textContent=''; const snap=JSON.stringify(cart), order={item,items,total,gift,name,comment:[pay&&'Payment: '+pay,$('coMsg').value.trim()].filter(Boolean).join('. '),country:$('coCountry').value.trim(),chat:$('coChat').value.trim(),at:Date.now()}; setSending(true);
       let sentOk=false; try{ sentOk=await reserve(email,item,{order}) }finally{ setSending(false) }
       const away=co.hidden||!co.classList.contains('on');
       if(sentOk&&window.tkStat) tkStat('order',items.map(l=>[l.product,l.price,l.qty]));
@@ -2086,9 +2106,9 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       // only what was sent leaves the cart: if another tab changed it meanwhile, the other tab's cart stays
       let now=null; try{ now=localStorage.getItem('tk_cart') }catch(e){} cart=now===null||now===snap?[]:read(); unseen=away; save(); badge(); draw();
       $('coForm').hidden=true; $('coSend').disabled=false; /* the form is closed and an empty cart is never sent; opening the cart sets the button again */
-      [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='none'); $('coTitle').textContent='요청을 보냈어요';
+      [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='none'); $('coTitle').textContent='주문이 저장되었어요';
       const d=$('coDone'); d.hidden=false; d.innerHTML='';
-      const t=document.createElement('p'); t.textContent='감사해요, '+name+'님. 요청이 접수됐어요: '+item+'. '+email+'(으)로 최종 가격, 배송 정보, 안전한 결제 링크를 보내 드릴게요.'; d.appendChild(t);
+      const t=document.createElement('p'); t.textContent=name+'님, 고마워요. 주문이 저장되었어요: '+item+'. 결제 링크를 '+email+'(으)로 보내 드릴게요'+(pay?' · '+pay:''); d.appendChild(t);
       if(typeof sentOk==='string'){ const pay=document.createElement('a'); pay.className='btn'; pay.href=sentOk; pay.textContent='지금 결제'; d.appendChild(pay); if(!away) location.assign(sentOk) }
       const ok=document.createElement('button'); ok.type='button'; ok.className='btn'; ok.textContent='완료'; ok.onclick=close; d.appendChild(ok); if(!away) ok.focus({preventScroll:true}) });
     // the cart is the same in every open tab
@@ -2528,7 +2548,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   function jumpTo(y){ if(lenis) lenis.scrollTo(y,{immediate:true,force:true}); else window.scrollTo(0,y) }
   function lockOn(){ if(reduce) return; locked=true; if(lenis) lenis.stop() }
   // an open window (cart, photo, life line): the page under it stands still, whatever the scenes do
-  const tkModal=()=>['co','tlLb','llBox','llEd'].some(id=>{ const e=document.getElementById(id); return e&&!e.hidden });
+  const tkModal=()=>['co','tlLb','llBox','llEd','fdBig'].some(id=>{ const e=document.getElementById(id); return e&&!e.hidden });
   function lockOff(){ locked=false; if(lenis&&!tkModal()) lenis.start() }
   const sm=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   function mkGate(el){ return {el, st:null, anim:null, v:0} }
@@ -3313,6 +3333,22 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
 @media (max-width:860px),(max-height:459px){html body .obsel{min-width:186px!important}html body .obsel .bdh{top:calc(100% + 6px);font-size:10px}}
 @media (max-width:374px),(max-height:459px){html body .obsel select{padding:0 12px 0 7px!important;font-size:11px!important;background-position:calc(100% - 6px) 50%!important;background-size:6px 4px!important}html body .obsel select:nth-of-type(1){flex-grow:34!important}html body .obsel select:nth-of-type(2){flex-grow:34!important}html body .obsel select:nth-of-type(3){flex-grow:34!important}} /* each list is as wide as its own word needs, so no word is cut */
 @media (max-width:374px){html body .intro .launch .ltag,html body .intro .launch .phrase{font-size:14.5px!important}} /* small phones: room for the painting */
+/* founder's letter */
+.fd{display:grid;justify-items:start;margin-top:1.4em}
+.fd-note{margin:0 0 12px!important}
+.fd-body{width:100%;margin-top:clamp(18px,2.2vw,26px);padding:clamp(20px,2.4vw,32px);border:1px solid rgba(10,10,10,.14);display:grid;gap:1em}
+.fd-body:not([hidden]){animation:fdIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes fdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fd-ph{color:#b4b4b4!important}
+.fd-sign{display:flex;align-items:flex-end;gap:12px;margin-top:.4em}
+.fd-photo{display:block;width:96px;height:64px;padding:0;border:0;background:none;flex:none;cursor:zoom-in}.fd-photo img{display:block;width:100%;height:100%}
+.fd-big{position:fixed;inset:0;z-index:130;background:rgba(10,10,10,.92);display:grid;place-items:center;padding:20px;cursor:zoom-out;opacity:0;transition:opacity .2s}.fd-big[hidden]{display:none}.fd-big.on{opacity:1}
+.fd-big img{display:block;max-width:min(1290px,calc(100vw - 40px));max-height:calc(100dvh - 120px);width:auto;height:auto}
+.fd-big button{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}.fd-big svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.fd-sign b{display:block;font-weight:500;line-height:1;margin-bottom:-.13em} /* the letters stand on the bottom line of the photo */
+.fd-body p+p{margin-top:0!important}
+@media (max-width:860px){html body .fd-body p{text-align:start!important;text-align-last:start!important;text-wrap:wrap}}
+.fd-sign small{display:block;margin-top:2px}
 .oorder{white-space:nowrap;max-width:calc(100vw - 32px)}
 /* first screen: the same Order button as on the last one, standing in the row under the text */
 html body .intro .rsv-row{display:flex!important;justify-content:center;width:100%}

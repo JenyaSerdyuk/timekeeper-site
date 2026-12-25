@@ -1029,7 +1029,7 @@ html body .nav .cartb{margin-inline-end:-10px}
       <div class="tyt" id="tyt"><p>take your <em>time</em></p></div>
       <div class="scene" id="scene" aria-hidden="true"><img id="sceneImg" src="img/w/scene.webp" alt=""><div class="scene-shade"></div></div><div class="scene-win" id="sceneWin"><svg id="sceneDigits" preserveAspectRatio="xMidYMid meet"></svg><span class="yours" id="yours">Your time</span></div>
       <div class="launch">
-        <div class="top" id="lTop"><p class="ltag" id="lTag"><span class="lt-new"><span class="tl1">A philosophical art object for self‑reflection</span> <span class="tl2">It holds all the time of your life and will outlive you <span class="ul">by hundreds of years</span>. A family relic passed down from generation to generation for hundreds of years after you.</span><span class="ltag3">And other philosophical meanings you will discover below</span></span><span class="lt-ref" aria-hidden="true">A philosophical art object for self-reflection. It holds all the time of your life and will outlive you <span class="ul">by hundreds of years</span>. A family relic passed down from generation to generation. And other philosophical meanings you will discover below</span></p></div>
+        <div class="top" id="lTop"><p class="ltag" id="lTag"><span class="lt-new"><span class="tl1">A philosophical art object for self‑reflection</span> <span class="tl2">It holds all the time of your life and will outlive you <span class="ul">by hundreds of years</span>. A family relic passed down from generation to generation.</span><span class="ltag3">And other philosophical meanings you will discover below</span></span><span class="lt-ref" aria-hidden="true">A philosophical art object for self-reflection. It holds all the time of your life and will outlive you <span class="ul">by hundreds of years</span>. A family relic passed down from generation to generation. And other philosophical meanings you will discover below</span></p></div>
         <div class="bottom">
         <div class="sub">
           <div><span class="mono">Moment started</span><b class="num" id="startedAt">—</b></div>
@@ -1073,7 +1073,16 @@ html body .nav .cartb{margin-inline-end:-10px}
   <div class="cw-t">
     <p>We invested our last money, time, soul, depression and nerves to release this product, because it is beautiful and it has to exist. Even if this product improves the lives of 100 people, it will mean our work was not for nothing.</p>
     <p>It was made because people spend their time as if it were endless. It would be good to leave something behind for your descendants for hundreds of years. We believe there are others just like us who would also like such a product.</p>
-    
+    <div class="fd">
+      <button type="button" class="tl-tg fd-tg" aria-expanded="false" aria-controls="fdBody">A letter from the founder</button>
+      <div class="fd-body" id="fdBody" hidden>
+        <p>This product came out of a deep inner conflict. It brings together <u>art, philosophy and technology</u>. I sincerely believe that Time Keeper will make <u>life more conscious and deeper</u>.</p>
+        <p>For me this is a <u>personal art object</u>, and I believe there will be people who want one like it for themselves too. And I refuse in advance to understand it if nobody needs this product. It would mean I did something wrong, because in my opinion it is a cool thing.</p>
+        <p>I consider this <u>the key project of my life</u>, however it turns out. And it will be cool when, hundreds of years from now, the next generations say: <u>“Good thing our grandpa bought this, now it is an art object and it costs millions”</u>. And even if it is not millions, they will still say: respect.</p>
+        <p>I think it has potential, and I did everything I could. <u>The rest depends on you</u>.</p>
+        <div class="fd-sign"><button type="button" class="fd-photo" id="fdOpen" aria-label="Open the photo" aria-haspopup="dialog"><img src="img/w/founder.webp" alt="Eugene, founder of Time Keeper" width="96" height="64" loading="lazy" decoding="async"></button><b>Eugene, founder</b></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1353,7 +1362,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
 </section>
 
 <section class="cw" id="lost">
-  <h2>What if I lose time?</h2>
+  <h2>What if I lose “time”?</h2>
   <div class="cw-t"><p>Everything is saved on the blockchain. You will be able to get access to your time again after paying a fine, because time must be valued<button type="button" class="q" data-q="The second of your start is written to the blockchain. The fine is the price of our service that restores access. You see it before you order the service" aria-label="More about this" aria-expanded="false">?</button></p></div>
 </section>
 
@@ -2084,7 +2093,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     function setSending(on){ sending=on; const b=$('coSend'); if(on){ b.dataset.t=b.textContent; b.textContent=SENDING } else if(b.dataset.t) b.textContent=b.dataset.t; draw(); window._syncAdd(); document.dispatchEvent(new Event('tkcart')) }
     let byOrder=false; document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('.oorder'); if(!a) return; e.preventDefault(); e.stopImmediatePropagation(); byOrder=a.textContent; open() },true);
     function open(ev){ if(ev&&ev.type) byOrder=false; $('coChat').placeholder=innerWidth<=480?'WhatsApp / TG':'WhatsApp or Telegram'; 
-      const seen=unseen; unseen=false; if(!(seen&&!cart.length)){ draw(); if(seen) note('Request sent'); else if(capped){ capped=false; note(TK_MAX) }
+      const seen=unseen; unseen=false; if(!(seen&&!cart.length)){ draw(); if(seen) note('Order saved'); else if(capped){ capped=false; note(TK_MAX) }
       $('coForm').hidden=false; $('coDone').hidden=true; $('coErr').textContent=sending?'':failMsg;
       [...co.querySelectorAll('.co-lines,.co-tot,.co-lab,.co-ps,.co-empty')].forEach(e=>e.style.display='');
       try{ const em=localStorage.getItem('tk_email'); if(em&&!$('coEmail').value) $('coEmail').value=em }catch(e){} }
@@ -3351,7 +3360,7 @@ html body .intro .oorder.iorder{position:static;transform:none;flex:none;font-fa
 </style>
 
 <script>/* founder's letter: the button opens and hides it */(function(){var b=document.querySelector('.fd-tg'),w=document.getElementById('fdBody');if(!b||!w)return;var TX=['A letter from the founder','Hide the letter'];b.addEventListener('click',function(){var o=w.hidden;w.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=TX[o?1:0]})})()</script>
-
+<div class="fd-big" id="fdBig" role="dialog" aria-modal="true" aria-label="Eugene, founder of Time Keeper" hidden><button type="button" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg></button></div>
 <script>/* founder's photo in full size */(()=>{ const o=document.getElementById('fdOpen'), d=document.getElementById('fdBig'); if(!o||!d) return; const x=d.querySelector('button'), H=document.documentElement; let t=0;
 const shut=()=>{ if(d.hidden||!d.classList.contains('on')) return; d.classList.remove('on'); d.style.pointerEvents='none'; clearTimeout(t); t=setTimeout(()=>{ d.hidden=true; H.style.overflow=''; if(window._lenis) _lenis.start() },200); o.focus({preventScroll:true}) };
 o.addEventListener('click',()=>{ clearTimeout(t); if(!d.querySelector('img')){ const i=new Image(1290,859); i.alt='Eugene, founder of Time Keeper'; i.src='img/w/founder-big.webp'; d.appendChild(i) } d.hidden=false; d.style.pointerEvents=''; void d.offsetWidth; d.classList.add('on'); if(window._lenis) _lenis.stop(); H.style.overflow='hidden'; x.focus({preventScroll:true}) });

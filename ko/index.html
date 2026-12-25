@@ -1432,6 +1432,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
 const shut=()=>{ if(d.hidden||!d.classList.contains('on')) return; d.classList.remove('on'); d.style.pointerEvents='none'; clearTimeout(t); t=setTimeout(()=>{ d.hidden=true; H.style.overflow=''; if(window._lenis) _lenis.start() },200); o.focus({preventScroll:true}) };
 o.addEventListener('click',()=>{ clearTimeout(t); if(!d.querySelector('img')){ const i=new Image(1290,859); i.alt='Eugene, Time Keeper 창업자'; i.src='/img/w/founder-big.webp'; d.appendChild(i) } d.hidden=false; d.style.pointerEvents=''; void d.offsetWidth; d.classList.add('on'); if(window._lenis) _lenis.stop(); H.style.overflow='hidden'; x.focus({preventScroll:true}) });
 d.addEventListener('click',shut); addEventListener('keydown',e=>{ if(d.hidden) return; if(e.key==='Escape') shut(); else if(e.key==='Tab') e.preventDefault() }) })()</script>
+<script>/* keyboard users see focus frames */addEventListener('keydown',function(e){if(e.key==='Tab')document.documentElement.classList.add('kb')},true);addEventListener('pointerdown',function(){document.documentElement.classList.remove('kb')},true)</script>
 <div class="co" id="co" hidden role="dialog" aria-modal="true" aria-labelledby="coTitle">
   <div class="co-in" data-lenis-prevent>
     <button type="button" class="co-x" id="coX" aria-label="닫기">×</button>
@@ -3349,6 +3350,10 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
 .fd-body p+p{margin-top:0!important}
 @media (max-width:860px){html body .fd-body p{text-align:start!important;text-align-last:start!important;text-wrap:wrap}}
 .fd-sign small{display:block;margin-top:2px}
+/* the gift box looks the same in every browser, iPhone Safari too */
+html body .co-f .co-gift input{-webkit-appearance:none;appearance:none;flex:none;width:20px;height:20px;margin:0;padding:0;border:1px solid rgba(10,10,10,.45);border-radius:5px;background:#fff center/14px 14px no-repeat;cursor:pointer}html body .co-f .co-gift input:checked{background-color:#0a0a0a;border-color:#0a0a0a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* the frame around the close button is only for people who use the keyboard */
+html:not(.kb) .co-x:focus-visible,html:not(.kb) .fd-big button:focus-visible{outline:none}
 .oorder{white-space:nowrap;max-width:calc(100vw - 32px)}
 /* first screen: the same Order button as on the last one, standing in the row under the text */
 html body .intro .rsv-row{display:flex!important;justify-content:center;width:100%}

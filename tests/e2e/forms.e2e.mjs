@@ -9,28 +9,28 @@ for(const [loc,dev] of [['/','iPhone 13'],['/','Desktop Chrome'],['/de/','iPhone
  const c=await b.newContext({...devices[dev]}); const p=await c.newPage(); const errs=[]; const ext=[];
  p.on('pageerror',e=>errs.push(e.message)); p.on('request',r=>{ if(r.method()==='POST'&&r.url()!==S.api) ext.push(r.url()) });
  await p.goto(S.url+loc); await p.waitForTimeout(1500);
- const tag=loc+' '+dev;
+ const tag=loc+' '+dev, [FF,FE,FB]=loc==='/mini/'?['rsvForm','rsvEmail','rsvBtn']:['tlForm','tlEmail','tlBtn']; /* the first screen has the Order button now, so the email form tested here is the Timeless one */
  const fill=(id,v)=>p.evaluate(([id,v])=>{ const i=document.getElementById(id); i.focus(); i.value=v; i.dispatchEvent(new Event('input',{bubbles:true})) },[id,v]);
  const dbl=id=>p.evaluate(id=>{ const f=document.getElementById(id); f.requestSubmit(); f.requestSubmit() },id);
  // 1) draw form: double submit -> exactly one POST, JSON + Idempotency-Key, success only after the receipt
  S.mode='ok'; S.posts.length=0; const r0=S.rows();
  await check(tag+' draw: one POST on double submit',async()=>{
-  await fill('rsvEmail','test@example.org'); await dbl('rsvForm'); await p.waitForTimeout(1200);
+  await fill(FE,'test@example.org'); await dbl(FF); await p.waitForTimeout(1200);
   assert.equal(S.posts.length,1,'posts '+S.posts.length);
   assert.match(S.posts[0].type,/^application\/x-www-form-urlencoded/); assert.equal(S.posts[0].site,'tk'); assert.match(S.posts[0].key||'',/^[0-9a-f-]{36}$/);
   assert.equal(S.rows(),r0+1);
-  assert.equal(await p.evaluate(()=>document.getElementById('rsvEmail').classList.contains('sent')),true,'no success state after receipt');
+  assert.equal(await p.evaluate(e=>document.getElementById(e).classList.contains('sent'),FE),true,'no success state after receipt');
  });
  // 2) wrong answers never show success; the email stays in the field; the retry reuses the key and stores one row
  for(const mode of ['html','wrongid','offline','drop']){
   await check(tag+' draw: no false success on '+mode,async()=>{
    await p.reload(); await p.waitForTimeout(1200); S.posts.length=0; const r1=S.rows();
-   const email='retry-'+mode+'@example.org'; await fill('rsvEmail',email); S.mode=mode;
-   await p.evaluate(()=>document.getElementById('rsvForm').requestSubmit()); await p.waitForTimeout(mode==='offline'||mode==='drop'?2500:1200);
-   const st=await p.evaluate(()=>({sent:document.getElementById('rsvEmail').classList.contains('sent'),v:document.getElementById('rsvEmail').value,btn:document.getElementById('rsvBtn').disabled}));
+   const email='retry-'+mode+'@example.org'; await fill(FE,email); S.mode=mode;
+   await p.evaluate(f=>document.getElementById(f).requestSubmit(),FF); await p.waitForTimeout(mode==='offline'||mode==='drop'?2500:1200);
+   const st=await p.evaluate(([e,b])=>({sent:document.getElementById(e).classList.contains('sent'),v:document.getElementById(e).value,btn:document.getElementById(b).disabled}),[FE,FB]);
    assert.equal(st.sent,false,'shows success'); assert.equal(st.v,email,'email lost'); assert.equal(st.btn,false,'button stuck');
-   S.mode='ok'; await p.evaluate(()=>document.getElementById('rsvForm').requestSubmit()); await p.waitForTimeout(1200);
-   assert.equal(await p.evaluate(()=>document.getElementById('rsvEmail').classList.contains('sent')),true,'retry did not succeed');
+   S.mode='ok'; await p.evaluate(f=>document.getElementById(f).requestSubmit(),FF); await p.waitForTimeout(1200);
+   assert.equal(await p.evaluate(e=>document.getElementById(e).classList.contains('sent'),FE),true,'retry did not succeed');
    assert.equal(new Set(S.posts.map(x=>x.key)).size,1,'retry used a new key');
    assert.equal(S.rows(),r1+1,'rows '+(S.rows()-r1));
   });

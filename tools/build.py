@@ -48,6 +48,8 @@ def build(proto,live):
     s=s.replace("return 'local'","return false")
     m=re.search(r'<p class="tk-cons tk-cons-static">.*?</p>',live); s=s.replace('<button type="submit" class="btn co-send" id="coSend">',m.group(0)+'<button type="submit" class="btn co-send" id="coSend">',1)
     i=live.index("<style>.tk-cons{"); tail=live[i:]
+    # the first screen has the Order button, no email field: no "by submitting" line there
+    if 'id="iOrder"' in s: tail=tail.replace("['rsvForm','pForm',","['pForm',")
     s=s.rstrip()
     if s.endswith('</body></html>'): s=s[:-14]
     j=tail.rindex('</script>')+9

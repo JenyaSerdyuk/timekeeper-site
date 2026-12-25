@@ -1064,7 +1064,7 @@ html body .nav .cartb{margin-inline-end:-10px}
 </style>
 <section class="cw" id="explain">
   <h2>What it is</h2>
-  <div class="cw-t"><p>Time Keeper is an object at the intersection of philosophy, hardware and art. From the moment you start it, it fixes that moment on the blockchain and counts forever. It is bound to you and your family line for generations, like a never-ending family work of art.<button type="button" class="q" data-q="The moment::The start moment is written to a public blockchain. Nobody can change or delete it, including us||Your family line::It will belong to your family line endlessly, even thousands of years from now||The count::It does not stop. If the object is lost or broken, a new one goes on with the same seconds||The key::12 secret words that only you have. Pass them on, and your time goes to your children||Your name::It is not in the record, and neither is your email. Only the moment is there" aria-label="More about this" aria-expanded="false">?</button></p></div>
+  <div class="cw-t"><p>Time Keeper is an object at the intersection of philosophy, hardware and art. From the moment you start it, it fixes that moment on the blockchain and counts forever. It is bound to you and your family line for generations, like a never-ending family work of art.</p></div>
 </section>
 
 <section class="cw cw-idea" id="idea">
@@ -1256,8 +1256,6 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
 .q::after{content:'';position:absolute;inset:-12px}
 .q:hover,.q[aria-expanded="true"]{opacity:1;background:#0a0a0a;color:#fff;border-color:#0a0a0a}
 .qpop{position:absolute;z-index:120;width:max-content;max-width:min(300px,calc(100vw - 32px));background:#0a0a0a;color:#fff;font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:1.5;letter-spacing:0;text-transform:none;text-align:center;padding:14px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);opacity:0;transform:translateY(-4px);transition:opacity .18s,transform .18s;pointer-events:none}
-.qpop.ql{max-width:min(400px,calc(100vw - 32px));text-align:start;padding:16px 18px;display:grid;gap:9px;line-height:1.42}
-.qpop.ql b{display:block;font-weight:600}.qpop.ql span span{display:block;opacity:.78}
 .qpop.on{opacity:1;transform:none;pointer-events:auto}
 .qpop i{position:absolute;top:-6px;width:12px;height:12px;background:#0a0a0a;transform:rotate(45deg);margin-left:-6px}
 /* product card centered */
@@ -1330,7 +1328,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   let pop=null, cur=null;
   function close(){ if(!pop) return; pop.classList.remove('on'); if(cur) cur.setAttribute('aria-expanded','false'); cur=null; const p=pop; setTimeout(()=>{ if(!p.classList.contains('on')) p.remove() },200); pop=null }
   function open(b){ close(); cur=b; b.setAttribute('aria-expanded','true');
-    pop=document.createElement('div'); pop.className='qpop'; pop.setAttribute('role','tooltip'); const q=b.dataset.q; if(q.includes('||')){ pop.className='qpop ql'; q.split('||').forEach(p=>{ const [t,x]=p.split('::'), r=document.createElement('span'), h=document.createElement('b'), d=document.createElement('span'); h.textContent=t; d.textContent=x; r.append(h,d); pop.appendChild(r) }) } else pop.textContent=q; const ar=document.createElement('i'); pop.appendChild(ar); document.body.appendChild(pop);
+    pop=document.createElement('div'); pop.className='qpop'; pop.setAttribute('role','tooltip'); const q=b.dataset.q; pop.textContent=q; const ar=document.createElement('i'); pop.appendChild(ar); document.body.appendChild(pop);
     const r=b.getBoundingClientRect(), w=pop.offsetWidth, vw=document.documentElement.clientWidth, cx=r.left+r.width/2;
     let left=Math.min(Math.max(16,cx-w/2),vw-16-w); if(q.includes('||')){ const c=b.closest('p').getBoundingClientRect(); if(c.width>=w) left=Math.min(Math.max(c.left,left),c.right-w) } /* the edges of the text column */ pop.style.left=(left+scrollX)+'px'; pop.style.top=(r.bottom+scrollY+10)+'px'; ar.style.left=(cx-left)+'px';
     requestAnimationFrame(()=>pop&&pop.classList.add('on')) }

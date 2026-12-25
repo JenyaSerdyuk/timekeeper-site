@@ -1840,7 +1840,7 @@ d.addEventListener('click',shut); addEventListener('keydown',e=>{ if(d.hidden) r
            {n:'شفافة',key:'watch3',img:2,spec:[["السوار","من الفولاذ"],["الهيكل","فولاذ مصقول بخطوط"],["الأزرار","20"],["الشاشة","الوقت و10 أرقام حمراء"]]}]},
     {k:'Painting',p:'$477',t:'إرث فني عائلي للأجيال القادمة',
      imgs:[[I('painting-wall'),'على الجدار',I('painting-wall-sq')],[I('painting-stone'),'حجر + معدن',I('painting-stone-sq')]],
-     spec:[["المقاس","40–50 سم"],["الوزن","3–4 كغ"],["الهيكل","معدن"],["الشاشة","10 أرقام حمراء"],["المكان","على الجدار"]]}
+     spec:[["المقاس","‎40–50‎ سم"],["الوزن","‎3–4‎ كغ"],["الهيكل","معدن"],["الشاشة","10 أرقام حمراء"],["المكان","على الجدار"]]}
   ];
 
   const DEMO=/[?&]demo\b/.test(location.search);
@@ -2707,7 +2707,7 @@ d.addEventListener('click',shut); addEventListener('keydown',e=>{ if(d.hidden) r
   RV.forEach(([el])=>el.classList.add('rv'));
   let rvOn=false;
   function revealIntro(ty){ const want=rvOn?ty>0.3:ty>=0.6; if(want===rvOn) return; rvOn=want; RV=innerWidth<=860?RV_PH:RV_PC;
-    RV.forEach(([el,d])=>{ el.style.transitionDelay=want?d+'s':'0s'; el.classList.toggle('in',want) }); try{ sceneLayout() }catch(e){} if(want&&innerWidth<=860) setTimeout(()=>{ if(rvOn) try{ sceneLayout() }catch(e){} },2200) /* once the texts have settled: a size measured while they were still arriving is checked again */ }
+    RV.forEach(([el,d])=>{ el.style.transitionDelay=want?d+'s':'0s'; el.classList.toggle('in',want) }); try{ sceneLayout() }catch(e){} if(want&&innerWidth<=860) [3400,5200,8000].forEach(t=>setTimeout(()=>{ if(rvOn&&$('iOrder').getBoundingClientRect().bottom>innerHeight-2) try{ sceneLayout() }catch(e){} },t)) /* a slow phone: if the button still does not fit, the screen is laid out once more */, setTimeout(()=>{ if(rvOn) try{ sceneLayout() }catch(e){} },2200) /* once the texts have settled: a size measured while they were still arriving is checked again */ }
   function frame(now){
     if(lenis) lenis.raf(now);
     const nowMs=Date.now(), el=(now-t0)/1000, W=innerWidth;
@@ -3350,6 +3350,7 @@ html body .ll-tile.empty .ll-vid,html body .ll-tile.empty .ll-grid img{backgroun
 .fd-body p+p{margin-top:0!important}
 @media (max-width:860px){html body .fd-body p{text-align:start!important;text-align-last:start!important;text-wrap:wrap}}
 .fd-sign small{display:block;margin-top:2px}
+.co-in,.co-f{grid-template-columns:minmax(0,1fr)}@media (max-width:374px){.co-f .co-row input{padding-inline:8px!important}.co-send{padding-inline:8px!important;font-size:11px!important;letter-spacing:.06em!important}}
 /* the gift box looks the same in every browser, iPhone Safari too */
 html body .co-f .co-gift input{-webkit-appearance:none;appearance:none;flex:none;width:20px;height:20px;margin:0;padding:0;border:1px solid rgba(10,10,10,.45);border-radius:5px;background:#fff center/14px 14px no-repeat;cursor:pointer}html body .co-f .co-gift input:checked{background-color:#0a0a0a;border-color:#0a0a0a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 /* the frame around the close button is only for people who use the keyboard */
@@ -3358,6 +3359,7 @@ html:not(.kb) .co-x:focus-visible,html:not(.kb) .fd-big button:focus-visible{out
 /* first screen: the same Order button as on the last one, standing in the row under the text */
 html body .intro .rsv-row{display:flex!important;justify-content:center;width:100%}
 html body .intro .oorder.iorder{position:static;transform:none;flex:none;font-family:var(--f-mono)!important}
+@media (orientation:landscape) and (max-height:400px){.oorder{height:36px}}
 @media (max-width:350px) and (max-height:620px){.oorder{height:36px}html body .intro #rsvForm{margin-top:-4px!important}}
 @media (max-width:860px){.oorder{padding:0 20px;font-size:11px;letter-spacing:.08em}}
 </style>

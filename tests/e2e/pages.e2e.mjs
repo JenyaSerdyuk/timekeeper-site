@@ -17,7 +17,7 @@ async function one(loc,w){
  await p.evaluate(()=>dispatchEvent(new Event('pointerdown'))); // the page holds the top for 3 s until the visitor touches it
  // CTA: the draw form is on screen at the end of the opening scene
  const cta=await p.evaluate(()=>{ const g=document.querySelector('.intro'); const y=g.offsetTop+(g.offsetHeight-innerHeight)*0.62; window._navJump=true; if(window._lenis) window._lenis.scrollTo(y,{immediate:true,force:true}); scrollTo(0,y); setTimeout(()=>window._navJump=false,150); return new Promise(ok=>setTimeout(()=>{ const f=document.querySelector('#rsvForm:not([hidden]) .rsv-row, #rsvForm a.mini-buy'); if(!f) return ok('no form'); const r=f.getBoundingClientRect(); ok(r.width>0&&r.top>=0&&r.bottom<=innerHeight&&r.left>=-1&&r.right<=innerWidth+1?'':'form off screen '+[r.top,r.bottom,r.left,r.right].map(Math.round)) },5500)) });
- if(cta) bad.push('CTA: '+cta);
+ if(/off screen/.test(cta)){ /* the button may still be rising softly on a busy machine: look again when it stands */ await p.waitForFunction(()=>{ const f=document.querySelector('#rsvForm'); return getComputedStyle(f).transform==='none'&&getComputedStyle(f).opacity==='1' },null,{timeout:12000}).catch(()=>{}); await p.waitForTimeout(300); const r=await p.evaluate(()=>{ const r=document.querySelector('#rsvForm .rsv-row').getBoundingClientRect(); return r.top>=0&&r.bottom<=innerHeight&&r.left>=-1&&r.right<=innerWidth+1 }); if(!r) bad.push('CTA: '+cta) } else if(cta) bad.push('CTA: '+cta);
  await p.evaluate(()=>{ window._sweep=setInterval(()=>window._navJump=true,10) }); // the sweep only measures the layout: scenes do not steer it
  const max=await p.evaluate(()=>document.documentElement.scrollHeight-innerHeight);
  for(let k=0;k<=24;k++){ const y=Math.round(max*k/24);

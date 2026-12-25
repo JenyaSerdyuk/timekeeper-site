@@ -3133,7 +3133,8 @@ html body .splitsec .tk-dim{position:absolute;inset:0;background:#000;opacity:0;
 #dtabs .ptile .tc-wrap{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s,transform .5s cubic-bezier(.2,.7,.2,1),filter .3s}
 #dtabs .ptile .tc-wrap.on{opacity:1}
 #dtabs .ptile .tc-mini{position:absolute;right:4%;bottom:4%;width:22%;aspect-ratio:1;display:block;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.55);box-shadow:0 4px 14px rgba(0,0,0,.5);cursor:pointer;z-index:3;transition:transform .25s,border-color .25s}
-@media (max-width:374px){#dtabs .ptile .tc-mini{bottom:27%}} /* the smallest phones: above the name, long in some languages */
+#dtabs .ptile>span span{position:static;padding:0;background:none;font-size:inherit;letter-spacing:inherit;text-decoration:none}
+@media (max-width:374px){#dtabs .ptile .tc-mini{bottom:27%} .ptile .devb{font-size:9.5px;letter-spacing:.04em;padding-left:4px;padding-right:4px;white-space:nowrap} #dtabs .ptile>span{font-size:11px;letter-spacing:.05em}} /* the smallest phones: above the name, long in some languages */
 #dtabs .ptile .tc-mini:hover{transform:scale(1.06);border-color:#fff}
 #dtabs .ptile .tc-mini img{width:100%;height:100%;object-fit:cover;display:block;filter:none!important;transform:none!important}
 #dtabs .ptile:hover .tc-wrap{transform:scale(1.04)}

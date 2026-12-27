@@ -672,6 +672,12 @@ u,.ul,.intro .launch .to-rsv,.intro .rsv-cta,.tl-lab{text-decoration-line:underl
 #uses .u p b,#uses>.cw-t p b{font-weight:600;color:#0a0a0a}
 @media (max-width:860px){#uses .u:nth-child(odd),#uses .u:nth-child(even){padding-left:0;padding-right:0}}
 .u-top .t{gap:1px;line-height:1.25}
+/* the opening line, as in films: alone on black, in the middle of the screen */
+.tyt p{top:50%!important;left:0!important;right:0!important;font-size:clamp(21px,2.35vw,38px);letter-spacing:0;line-height:1.4}
+.tyt-t{display:block;margin:0 auto;text-align:justify;text-align-last:justify;transform:scale(.985)}
+.tyt-t .w{white-space:nowrap}.tyt-t .c{opacity:0;transition:opacity .9s ease;transition-delay:calc(var(--i)*1s)}
+.tyt.in .tyt-t{transform:none;transition:transform 6.5s linear}.tyt.in .c{opacity:1}.tyt.in.out .c{opacity:0;transition-duration:.7s;transition-delay:calc(var(--o)*1s)}
+@media (prefers-reduced-motion:reduce){.tyt-t{transform:none}.tyt-t .c{opacity:1!important;transition:none!important}}
 /* tyt seconds */
 .tyt{display:grid;place-items:center;align-content:center;gap:clamp(18px,2.6vw,32px)}
 .tyt-sec{width:min(560px,78vw);height:auto;opacity:0;transition:opacity .6s}
@@ -1029,7 +1035,7 @@ html body .nav .cartb{margin-inline-end:-10px}
 <section class="splitsec intro" id="top">
   <div class="stick">
     <div class="under">
-      <div class="tyt" id="tyt"><p>take your <em>time</em></p></div>
+      <div class="tyt" id="tyt"><p><span class="tyt-t">This project was born from an inner worry about lost time</span></p></div>
       <div class="scene" id="scene" aria-hidden="true"><img id="sceneImg" src="img/w/scene.webp" alt=""><div class="scene-shade"></div></div><div class="scene-win" id="sceneWin"><svg id="sceneDigits" preserveAspectRatio="xMidYMid meet"></svg><span class="yours" id="yours">Your time</span></div>
       <div class="launch">
         <div class="top" id="lTop"><p class="ltag" id="lTag"><span class="lt-new"><span class="tl1">A philosophical art object for self‑reflection</span> <span class="tl2">It holds all the time of your life and will outlive you <span class="ul">by hundreds of years</span>. A family relic passed down from generation to generation.</span><span class="ltag3">And other philosophical meanings you will discover below</span></span><span class="lt-ref" aria-hidden="true">A philosophical art object for self-reflection. It holds all the time of your life and will outlive you <span class="ul">by hundreds of years</span>. A family relic passed down from generation to generation. And other philosophical meanings you will discover below</span></p></div>
@@ -1627,7 +1633,15 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
         const def=W-(sum+gaps*sp), ok=gaps*0.22*fs; if(def<=ok) return; const ls=Math.min(0.08*fs,(def-ok)/ch); l.forEach(o=>o.t.style.letterSpacing=ls.toFixed(2)+'px') }) }) }
   function sceneLayout(){ try{ window.tagEvenReset&&window.tagEvenReset() }catch(e){} if(!sceneLayout.hy){ sceneLayout.hy=1; try{ applyHy(); wrapWords() }catch(e){} } window.__scK=1; sceneLayout0(); try{ if(phoneFit()) sceneLayout0() }catch(e){} try{ fitScreen() }catch(e){} try{ phoneShrink() }catch(e){} try{ splitLayout() }catch(e){} if(window.__leReapply) try{ window.__leReapply() }catch(e){} try{ window.tagEven&&window.tagEven() }catch(e){} try{ posTyt() }catch(e){} try{ window.tkFitHard&&window.tkFitHard() }catch(e){}  try{ tytSnap() }catch(e){} }
   // "Take your time" sits on whole pixels (its height and its place), so it never shifts by a pixel while the curtains open
-  function tytSnap(){ const tp=$('tyt')&&$('tyt').firstElementChild; if(!tp) return; tp.style.lineHeight=''; const fs=parseFloat(getComputedStyle(tp).fontSize)||0; if(fs) tp.style.lineHeight=Math.round(fs)+'px'; const t=parseFloat(tp.style.top); if(isFinite(t)) tp.style.top=Math.round(t)+'px' }
+  /* the opening line: words and letters for the soft appearing; all its lines share one left and one right edge */
+  function tytLines(){ const t=$('tyt').querySelector('.tyt-t'); if(!t) return;
+    if(!t.dataset.s){ t.dataset.s=1; const txt=t.textContent.trim(), join=/^(ar|hi)/.test(document.documentElement.lang), W=txt.split(/\s+/), N=join?W.length:W.join('').length; let i=0; const p=t.parentNode; p.setAttribute('role','note'); p.setAttribute('aria-label',txt); t.setAttribute('aria-hidden','true'); t.textContent='';
+      const c=x=>{ const e=document.createElement('span'); e.className='c'; e.textContent=x; e.style.setProperty('--i',(i/N*1.3).toFixed(2)); e.style.setProperty('--o',(((i*7919)%97)/97*.6).toFixed(2)); i++; return e };
+      W.forEach((w,k)=>{ if(k) t.append(' '); const e=document.createElement('span'); e.className='w'; (join?[w]:[...w]).forEach(x=>e.append(c(x))); t.append(e) }) }
+    const ws=[...t.querySelectorAll('.w')], av=Math.min(innerWidth-2*Math.max(28,innerWidth*.09),760); t.style.width=av+'px'; t.style.textAlignLast='left'; t.style.textAlign='left';
+    const lines=()=>new Set(ws.map(w=>Math.round(w.getBoundingClientRect().top))).size, n=Math.max(2,lines()); let a=Math.max(...ws.map(w=>w.offsetWidth)), b=av; while(b-a>1){ const m=(a+b)/2; t.style.width=m+'px'; if(lines()<=n) b=m; else a=m }
+    t.style.width=Math.ceil(b)+'px'; t.style.textAlignLast=''; t.style.textAlign='' }
+  function tytSnap(){ const tp=$('tyt')&&$('tyt').firstElementChild; if(!tp) return; tp.style.lineHeight=''; const fs=parseFloat(getComputedStyle(tp).fontSize)||0; if(fs) tp.style.lineHeight=Math.round(fs*1.4)+'px'; tytLines(); const t=parseFloat(tp.style.top); if(isFinite(t)) tp.style.top=Math.round(t)+'px' }
   /* computer, black loading screen: the seconds stay where they will be; "Take your time" stands to their right, its capital letters as tall as the digits */
   function posTyt(){ const ty=$('tyt'), tp=ty&&ty.firstElementChild; if(!tp) return; const K=['left','right','fontSize','textAlign','whiteSpace','lineHeight'];
     if(true){ /* "Take your time" stays above the digits, as before (the line to the right of them is switched off) */ if(tp.dataset.pc){ K.forEach(k=>tp.style[k]=''); delete tp.dataset.pc; sceneLayout0() } return }
@@ -2624,10 +2638,12 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   // the next block arrives with its top right under the fixed header, so its title is fully visible
   const iNext=()=>{ const nx=GI.el.nextElementSibling, nv=$('nav'); const y=nx?nx.getBoundingClientRect().top+scrollY:GI.el.offsetTop+GI.el.offsetHeight; return Math.round(y-(nv?nv.offsetHeight:0)) };
   let iDone=false;
+  const FILM={wait:350,out:4700,go:6050};
+  function film(p,now){ const c=$('tyt').classList; if(p<0.3){ if(c.contains('in')) c.remove('in','out'); return } if(!IS.blk) return; const t=now-IS.arr; if(t>=FILM.wait) c.add('in'); if(t>=FILM.out) c.add('out') }
   // the opening waits (a moment at most) until the fonts are in and the screen has its final layout, so nothing moves while it plays
   if(!window.__tkSettled){ const set=()=>{ if(window.__tkSettled) return; window.__tkSettled=true; try{ sceneLayout() }catch(e){} if(iGo.p!=null){ const d=iGo.p; iGo.p=null; requestAnimationFrame(()=>iGo(d)) } };
     const ld=new Promise(r=>{ if(document.readyState==='complete') r(); else addEventListener('load',()=>r()) }); Promise.all([document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve(),ld]).then(()=>setTimeout(set,250)); setTimeout(set,3000) }
-  function iGo(dir){ if(reduce||IS.a) return; if(!window.__tkSettled){ iGo.p=dir; return } const v=prog(GI.el);
+  function iGo(dir){ if(reduce||IS.a) return; if(dir>0&&IS.blk&&performance.now()-IS.arr<900) return; /* the rest of the first swipe never skips the opening line */ if(!window.__tkSettled){ iGo.p=dir; return } const v=prog(GI.el);
     // after the painting has appeared once: one gesture up closes TIME straight over the painting, one gesture down opens it again
     if(iDone){ if(dir>0){ IS.back=false; if(v<0.995) iTo(secY(GI,1),2200) } else if(v>0.005){ IS.back=true; iTo(secY(GI,0),1500) } return }
     if(dir>0){ if(v<0.44) iTo(secY(GI,0.46),1500); else if(v<0.995) iTo(secY(GI,1),1190) }
@@ -2635,7 +2651,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
   function stepIntro(now){
     if(IS.a){ if(IS.a.y0==null) IS.a.y0=scrollY; const k=Math.min(1,(now-IS.a.t0)/IS.a.dur); jumpTo(IS.a.y0+(IS.a.y1-IS.a.y0)*sm(k)); if(k>=1){ IS.blk=Math.abs(IS.a.y1-secY(GI,0.46))<2; IS.a=null; IS.arr=now; IS.ga=true; setTimeout(()=>{ if(!IS.a&&!window._menuGo) window._navJump=false },60) } }
     // black screen with the counter: 1 s after it settles, if nothing was touched, the painting and its texts come in by themselves
-    if(!IS.a&&IS.blk&&!iDone){ if(Math.abs(scrollY-secY(GI,0.46))>4) IS.blk=false; else if(now-Math.max(IS.arr,lastIn)>=150){ IS.blk=false; iGo(1) } /* the painting starts to show 1 s after the black screen settles */ }
+    if(!IS.a&&IS.blk&&!iDone){ if(Math.abs(scrollY-secY(GI,0.46))>4) IS.blk=false; else if(now-IS.arr>=FILM.go){ IS.blk=false; iGo(1) } /* the opening line has been read and its letters are gone */ }
     // coming back up from the page below: however fast the flick, the page stops exactly on the painting (it never flies on to black or TIME)
     // and before that it stops on the white block right under the painting, fully white (never half painting, half text)
     { const yN=iNext(); if(!IS.a&&!window._navJump&&IS.py!=null&&IS.py>=yN-1&&scrollY<yN-1&&scrollY>secY(GI,1)+2){ killFling(); jumpTo(yN); IS.ga=true; IS.td=true; IS.arr=now; IS.py=yN; if(lenis) lenis.stop() } }
@@ -2650,7 +2666,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     if(IS.a||!z||IS.ga) return; const v=prog(GI.el), idle=now-Math.max(lastIn,IS.arr);
     // never left between two scenes (e.g. after a reload or a finger drag): settle on the nearest one
     if(idle>300&&v<0.995&&Math.abs(v)>0.004&&(iDone||Math.abs(v-0.46)>0.004)){ const t=iDone?(v<0.5?0:1):(v<0.23?0:(v<0.73?0.46:1)); iTo(secY(GI,t),900) } }
-  addEventListener('wheel',e=>{ const n=performance.now(), a=Math.abs(e.deltaY); const sg=Math.sign(e.deltaY), fresh=n-IS.lastW>180||(a>=3&&a>IS.lastAbs*1.25+1)||(sg&&IS.sg&&sg!==IS.sg); IS.lastW=n; IS.lastAbs=a; if(sg) IS.sg=sg;
+  addEventListener('wheel',e=>{ const n=performance.now(), a=Math.abs(e.deltaY); const sg=Math.sign(e.deltaY), fresh=n-IS.lastW>180||(a>=3&&a>IS.lastAbs*1.25+1)||(sg&&IS.sg&&sg!==IS.sg); if(n-IS.lastW>180) IS.g0=n; /* a new swipe */ IS.lastW=n; IS.lastAbs=a; if(sg) IS.sg=sg;
     if(e.ctrlKey) return; const atP=Math.abs(scrollY-secY(GI,1))<=3;
     // standing on the painting: up = the painting goes back (a scene), down = the page simply scrolls on
     if(reduce) return; if(fresh&&!IS.a&&atP&&e.deltaY<0){ IS.ga=false; IS.z=true; lockOn(); iGo(-1); return }
@@ -2659,7 +2675,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
       if(fresh&&!IS.a&&inR&&e.deltaY>0&&scrollY<yN-3){ IS.ga=false; IS.z=true; lockOn(); iTo(yN,1500); return }
       if(fresh&&!IS.a&&inR&&e.deltaY<0&&scrollY>P1+3){ IS.ga=false; IS.z=true; lockOn(); iTo(P1,1500); return } }
     if(fresh&&IS.ga&&!IS.a){ IS.ga=false; if(!(scrollY<secY(GI,1)-1)){ IS.z=false; lockOff(); if(lenis&&e.deltaY>0) lenis.scrollTo(scrollY+e.deltaY); return } }
-    if(!IS.z) return; if(fresh&&a>0&&!IS.a) iGo(e.deltaY>0?1:-1) },{passive:true});
+    if(!IS.z) return; if(fresh&&a>0&&!IS.a&&!(e.deltaY>0&&IS.blk&&IS.g0<IS.arr)) iGo(e.deltaY>0?1:-1) },{passive:true});
   addEventListener('touchstart',e=>{ IS.ty0=e.touches[0]?e.touches[0].clientY:null; IS.td=false },{passive:true});
   addEventListener('touchmove',e=>{ if(reduce||IS.td||IS.ty0==null||!e.touches[0]) return; const d=IS.ty0-e.touches[0].clientY; if(!IS.z){ if(IS.a||Math.abs(d)<=14) return; const P1=secY(GI,1), yN=iNext(), atP=Math.abs(scrollY-P1)<=3, inR=scrollY>=P1-3&&scrollY<=yN+3;
       if(atP&&d<0){ IS.td=true; IS.z=true; lockOn(); iGo(-1) } else if(inR&&d>0&&scrollY<yN-3){ IS.td=true; IS.z=true; lockOn(); iTo(yN,1500) } else if(inR&&d<0&&scrollY>P1+3){ IS.td=true; IS.z=true; lockOn(); iTo(P1,1500) } return } if(Math.abs(d)>14){ IS.td=true; if(!IS.a) iGo(d>0?1:-1) } },{passive:true});
@@ -2739,7 +2755,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
     // phone: when the browser bar hides, the strip under the scene shows the scene's own colour (white while TIME is closed, dark after), never a white band
     { const ib=o<0.5?'#fff':'#0a0a0a'; if(frame.ibg!==ib){ frame.ibg=ib; intro.style.background=ib } }
     const ty=iDone?1:clamp((p-0.58)/0.24); if(ty>=1&&!reduce) iDone=true; $('tyt').style.opacity=1-ty; { const m=ty>0.5; if(m!==frame.ym){ frame.ym=m; $('yours').classList.toggle('on-metal',m) } } $('tyt').style.visibility=ty>=1?'hidden':'visible'; $('yours').style.opacity=String(ty); /* "Your time" is not on the black screen: it appears together with the painting (phone and computer) */
-    $('tyt').firstElementChild.style.transform='translateY(-100%) scale('+(1+0.06*ty)+')'; $('tyt').firstElementChild.style.opacity=1-clamp(ty*1.8); document.querySelector('.intro .launch').style.opacity=clamp((ty-0.4)/0.08); revealIntro(ty);
+    film(p,now); { const so=ty>=1?'':String(ty); if(so!==frame.so){ frame.so=so; $('sceneWin').style.opacity=so } } $('tyt').firstElementChild.style.transform='translateY(-50%)'; $('tyt').firstElementChild.style.opacity=1-clamp(ty*1.8); document.querySelector('.intro .launch').style.opacity=clamp((ty-0.4)/0.08); revealIntro(ty);
     $('iL').style.transform='translateX('+(-o*(seams[0]+4))+'px)'; { const co=String(Math.max(0,1-o*14)); if(co!==frame.ci){ frame.ci=co; document.querySelectorAll('.intro .half .cap').forEach(c=>c.style.opacity=co) } }
     $('iR').style.transform='translateX('+(o*(W-seams[0]+4))+'px)'; { const d=IS.back?String(clamp(1-o)):'0'; if(d!==frame.idm){ frame.idm=d; $('iDim').style.opacity=d } }
     if(o>0.6 && !launched){ launched={t:now,ms:nowMs}; if(!tkStart){ tkStart=nowMs+600; try{ localStorage.setItem('tk_start',String(tkStart)) }catch(e){} } }
@@ -2784,7 +2800,7 @@ items.forEach(function(it){it.at.onload=function(){it.s=null; draw(it,Math.max(0
 
 
     { const key=Math.round(scrollY)+'|'+(+p).toFixed(4)+'|'+(+q).toFixed(4); if(key!==frame.lk){ frame.lk=key; frame.still=0 } else frame.still=(frame.still||0)+1;
-      window._tkBusy=frame.still<45||now-window._tkWake<1200||!!(lenis&&lenis.isScrolling)||!!IS.a||!!OS.a||(typeof PG!=='undefined'&&!!PG.a)||(typeof autoGo!=='undefined'&&!!autoGo)||!!(launched&&now-launched.t<3000) }
+      window._tkBusy=frame.still<45||IS.blk||now-window._tkWake<1200||!!(lenis&&lenis.isScrolling)||!!IS.a||!!OS.a||(typeof PG!=='undefined'&&!!PG.a)||(typeof autoGo!=='undefined'&&!!autoGo)||!!(launched&&now-launched.t<3000) }
     tkLoop(frame);
   }
   requestAnimationFrame(frame);
